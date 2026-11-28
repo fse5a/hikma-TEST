@@ -27,6 +27,45 @@
   new MutationObserver(mountToggle).observe(document.body, {childList: true, subtree: true});
   mountToggle();
 
+
+  // ---------- تنبيه الأذكار (اختياري، إشعار نص بس بدون صوت، بيظهر بس لما القسم الديني يكون مفتوح) ----------
+  const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  async function pushState() { try { const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch { return null; } }
+  async function pushOn() {
+    const k = await fetch('/api/push-subscribe').then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!k?.publicKey) { HX.toast('التنبيهات لسه مش متفعلة على السيرفر'); return false; }
+    if (await Notification.requestPermission() !== 'granted') { HX.toast('لازم تسمح بالإشعارات من المتصفح'); return false; }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(k.publicKey)});
+    const r = await fetch('/api/push-subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint, tzOffset: new Date().getTimezoneOffset()})}).catch(() => null);
+    if (!r?.ok) { await sub.unsubscribe().catch(() => {}); HX.toast('مقدرناش نفعّل التنبيه، جرّب بعدين'); return false; }
+    return true;
+  }
+  async function pushOff() {
+    const sub = await pushState(); if (!sub) return;
+    await fetch('/api/push-subscribe', {method: 'DELETE', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint})}).catch(() => {});
+    await sub.unsubscribe().catch(() => {});
+  }
+  function mountPush() {
+    const has = document.getElementById('hxPushOn');
+    if (!religious() || !pushOk()) { has?.closest('.field')?.remove(); return; }
+    const body = document.querySelector('#settingsOverlay .dialog-body');
+    if (!body || has) return;
+    const f = document.createElement('div'); f.className = 'field';
+    f.innerHTML = '<label><input type="checkbox" id="hxPushOn" style="width:24px;height:24px;min-height:0;vertical-align:middle;margin-inline-end:8px"> تنبيه أذكار الصباح والمساء</label><p class="voice-note">إشعار نص بس من غير صوت، مرة الصبح ومرة بالليل. بتقدر تقفله في أي وقت.</p>';
+    body.insertBefore(f, body.querySelector('#testVoice') || null);
+    pushState().then(sub => { const c = document.getElementById('hxPushOn'); if (c) c.checked = Boolean(sub); });
+  }
+  document.addEventListener('change', async e => {
+    if (e.target.id !== 'hxPushOn') return;
+    const c = e.target; c.disabled = true;
+    try { if (c.checked) { if (!(await pushOn())) c.checked = false; else HX.toast('اتفعّل تنبيه الأذكار'); } else { await pushOff(); HX.toast('اتقفل تنبيه الأذكار'); } } finally { c.disabled = false; }
+  });
+  new MutationObserver(mountPush).observe(document.body, {childList: true, subtree: true});
+  HX.on && HX.on('religious', () => setTimeout(mountPush, 0));
+  mountPush();
+
   // ---------- أذكار الصباح والمساء ----------
   const ADHKAR = {
     morning: ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.', 'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.', 'سبحان الله وبحمده، مئة مرة.', 'أعوذ بكلمات الله التامات من شر ما خلق، ثلاث مرات.', 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم، ثلاث مرات.'],

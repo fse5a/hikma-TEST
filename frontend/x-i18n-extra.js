@@ -11,5 +11,13 @@
     zh: {"قصة باسمك": "有你名字的故事", "قصة قصيرة اسم الطفل بطلها": "以孩子为主角的短故事"}
   };
   for (const k of Object.keys(P)) Object.assign(I.dictionaries[k] ||= {}, P[k]);
+  const Q = {
+    en: {"تنبيه أذكار الصباح والمساء": "Morning and evening adhkar reminder", "إشعار نص بس من غير صوت، مرة الصبح ومرة بالليل. بتقدر تقفله في أي وقت.": "Text-only notification with no sound, once in the morning and once in the evening. You can turn it off any time."},
+    fr: {"تنبيه أذكار الصباح والمساء": "Rappel des adhkar du matin et du soir", "إشعار نص بس من غير صوت، مرة الصبح ومرة بالليل. بتقدر تقفله في أي وقت.": "Notification texte sans son, une fois le matin et une fois le soir. Désactivable à tout moment."},
+    es: {"تنبيه أذكار الصباح والمساء": "Recordatorio de adhkar de mañana y tarde", "إشعار نص بس من غير صوت، مرة الصبح ومرة بالليل. بتقدر تقفله في أي وقت.": "Notificación de solo texto, sin sonido, una vez por la mañana y otra por la noche. Puedes desactivarla cuando quieras."},
+    de: {"تنبيه أذكار الصباح والمساء": "Erinnerung an Morgen- und Abend-Adhkar", "إشعار نص بس من غير صوت، مرة الصبح ومرة بالليل. بتقدر تقفله في أي وقت.": "Nur-Text-Benachrichtigung ohne Ton, einmal morgens und einmal abends. Jederzeit abschaltbar."},
+    zh: {"تنبيه أذكار الصباح والمساء": "早晚祈念词提醒", "إشعار نص بس من غير صوت، مرة الصبح ومرة بالليل. بتقدر تقفله في أي وقت.": "纯文字通知,无声音,早晚各一次。可随时关闭。"}
+  };
+  for (const k of Object.keys(Q)) Object.assign(I.dictionaries[k] ||= {}, Q[k]);
   I.setLanguage(I.language);
 })();

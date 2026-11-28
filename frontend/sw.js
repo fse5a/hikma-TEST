@@ -56,3 +56,19 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// تنبيه الأذكار: الإشعار بيوصل فاضي والنص بيتكتب هنا حسب وقت جهاز المستخدم. نص بس، من غير صوت.
+self.addEventListener('push', (event) => {
+  const morning = new Date().getHours() < 12;
+  event.waitUntil(self.registration.showNotification(morning ? 'أذكار الصباح' : 'أذكار المساء', {
+    body: morning ? 'وقت أذكار الصباح. افتح حكمة لو حابب.' : 'وقت أذكار المساء. افتح حكمة لو حابب.',
+    icon: './icon-192.png', badge: './icon-192.png', tag: 'hikma-adhkar', silent: true, lang: 'ar', dir: 'rtl'
+  }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(list => {
+    const open = list.find(c => 'focus' in c);
+    return open ? open.focus() : self.clients.openWindow('./');
+  }));
+});
