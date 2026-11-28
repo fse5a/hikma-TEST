@@ -7,12 +7,12 @@
   const SKIN_VOICES = {
     hikma: {voice: 'Aoede', rate: 0.95},
     cat: {voice: 'Fenrir', rate: 1.05},
-    felix: {voice: 'Achird', rate: 1.05},
+    felix: {voice: 'Achird', rate: 1.1},
     bot: {voice: 'Zephyr', rate: 0.95},
     doraemon: {voice: 'Puck', rate: 1.05},
     mickey: {voice: 'Charon', rate: 0.95},
-    anbu: {voice: 'Orus', rate: 0.95},
-    uchiha: {voice: 'Kore', rate: 0.95},
+    anbu: {voice: 'Orus', rate: 0.92},
+    uchiha: {voice: 'Kore', rate: 0.9},
     zelda: {voice: 'Leda', rate: 1},
     doom: {voice: 'Charon', rate: 0.9}
   };

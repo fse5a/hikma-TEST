@@ -1,35 +1,65 @@
 // تعبيرات الشخصيات: لما حاجة بتحصل (خلّصت قصة، إجابة صح أو غلط، تفكير)، صورة الشخصية بتتبدّل لتعبير مرسوم لحظات وبعدين ترجع.
-// البومة ليها تعبيراتها في x-owl.js. أي شخصية من غير صور تعبيرات (دووم وفيليكس) بتفضل بصورتها العادية.
+// البومة ليها تعبيراتها في x-owl.js. دووم من غير تعبيرات (قرار صاحب المشروع) فبيفضل بصورته العادية.
+// الترتيب: تعبيرات شخصية الشخصية الأول (expr8p)، وبعدها المجموعة العامة القديمة (expr8) كاحتياطي أو لو الشخصية مش بتظهر الحالة دي.
 (() => {
-  const SKINS = ['cat', 'bot', 'doraemon', 'mickey'];
+  const SKINS4 = ['cat', 'bot'];
+  // 6 شخصيات: مجموعة بشخصيتها (ترحيب، تفكير، إجابة صح، احتفال، غلط، استماع، نعاس، تشجيع) ومجموعة عامة احتياطية
+  const SKINS8 = ['uchiha', 'zelda', 'felix', 'doraemon', 'mickey', 'anbu'];
+  const SKINS = [...SKINS4, ...SKINS8];
+  const OLD = {greet: 'happy', think: 'thinking', right: 'happy', celebrate: 'celebrate', wrong: 'tryagain', listen: 'thinking', sleep: 'thinking', cheer: 'happy'};
+  // لكل شخصية: الحالة اللي بتتعرض لكل موقف ('p' = تعبير شخصيتها، 'o' = المجموعة القديمة)، ومدة الظهور وتأخير الرد
+  const PERS = {
+    uchiha: {delay: 450, hold: 1.4, pick: {celebrate: 'p:right', cheer: 'p:cheer', wrong: 'p:wrong'}, rare: 'celebrate'},
+    anbu: {delay: 120, hold: 0.9, pick: {}},
+    zelda: {delay: 250, hold: 1.2, pick: {}},
+    felix: {delay: 0, hold: 1.1, pick: {}},
+    mickey: {delay: 0, hold: 1.1, pick: {}},
+    doraemon: {delay: 0, hold: 1, pick: {}}
+  };
   const root = document.documentElement;
   const skin = () => root.dataset.skin || 'hikma';
-  const url = (s, e) => `assets/mascots/expr/${s}-${e}.webp`;
+  const dir = (s, set) => set === 'p' ? 'expr8p' : 'expr8';
+  const url = (s, e, set = 'p') => SKINS8.includes(s) ? `assets/mascots/${dir(s, set)}/${s}-${e}.webp` : `assets/mascots/expr/${s}-${OLD[e] || e}.webp`;
   const base = s => `assets/mascots/${s}.webp`;
   const targets = () => [...document.querySelectorAll('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl img')];
-  let timer = 0, current = '';
+  let timer = 0, wait = 0, current = '', last = '';
   function restore() {
     const s = skin();
-    targets().forEach(el => { if (/\/expr\//.test(el.getAttribute('src') || '')) el.src = base(s); });
+    targets().forEach(el => { if (/\/expr(8p?)?\//.test(el.getAttribute('src') || '')) el.src = base(s); });
     current = '';
   }
-  function show(expr, ms) {
+  // اختيار الحالة والمجموعة حسب شخصية الشخصية
+  function choose(s, expr) {
+    const p = PERS[s]; const rule = p && p.pick[expr];
+    if (rule) { const [set, e] = rule.split(':'); return {set, e}; }
+    return {set: 'p', e: expr};
+  }
+  function show(expr, ms, opts = {}) {
     const s = skin();
     if (!SKINS.includes(s)) return;
-    targets().forEach(el => { el.src = url(s, expr); });
-    current = expr; clearTimeout(timer); timer = setTimeout(restore, ms);
+    const p = PERS[s] || {delay: 0, hold: 1};
+    const c = opts.old ? {set: 'o', e: expr} : choose(s, expr);
+    const run = () => {
+      const u = url(s, c.e, c.set), u2 = url(s, c.e, 'o');
+      targets().forEach(el => { el.onerror = () => { el.onerror = null; el.src = u2; }; el.src = u; });
+      current = c.e; last = c.set + ':' + c.e; clearTimeout(timer); timer = setTimeout(restore, (ms || 2500) * p.hold);
+    };
+    clearTimeout(wait);
+    if (p.delay) wait = setTimeout(run, p.delay); else run();
   }
-  const preload = () => { const s = skin(); if (!SKINS.includes(s)) return; ['happy', 'thinking', 'tryagain', 'celebrate'].forEach(e => { const i = new Image(); i.src = url(s, e); }); };
+  const preload = () => { const s = skin(); if (!SKINS.includes(s)) return; ['greet', 'think', 'right', 'celebrate', 'wrong', 'listen', 'sleep', 'cheer'].forEach(e => { const i = new Image(); i.src = url(s, e); }); };
   setTimeout(preload, 3000);
   new MutationObserver(preload).observe(root, {attributes: true, attributeFilter: ['data-skin']});
   addEventListener('hikma:finished', () => show('celebrate', 4500));
-  addEventListener('hikma:wrong', () => show('tryagain', 2800));
-  addEventListener('hikma:thinking', () => show('thinking', 2500));
+  addEventListener('hikma:wrong', () => show('wrong', 2800));
+  addEventListener('hikma:thinking', () => show('think', 2500));
   if (window.HX?.on) {
-    HX.on('quiz', e => show(e.detail?.ok ? 'happy' : 'tryagain', 2800));
-    HX.on('quizdone', e => show(e.detail?.score === e.detail?.total ? 'celebrate' : 'happy', 3500));
-    HX.on('stars', () => show('happy', 2500));
+    HX.on('quiz', e => show(e.detail?.ok ? 'right' : 'wrong', 2800));
+    HX.on('quizdone', e => { const perfect = e.detail?.score === e.detail?.total; const s = skin(); if (PERS[s]?.rare && perfect) show(PERS[s].rare, 4500); else show(perfect ? 'celebrate' : 'cheer', 3500); });
+    HX.on('stars', () => show('cheer', 2500));
+    HX.on('barmounted', () => show('listen', 2500));
+    HX.on('timerdone', () => show('celebrate', 3500));
   }
-  document.addEventListener('click', e => { if (e.target.closest?.('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl')) show('happy', 2200); });
-  window.HikmaSkinExpr = {show, restore, skins: SKINS, get current() { return current; }};
+  document.addEventListener('click', e => { if (e.target.closest?.('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl')) show('greet', 2200); });
+  window.HikmaSkinExpr = {show, restore, skins: SKINS, skins8: SKINS8, pers: PERS, get current() { return current; }, get last() { return last; }};
 })();
