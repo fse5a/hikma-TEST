@@ -1,7 +1,7 @@
 // تعبيرات الشخصيات: لما حاجة بتحصل (خلّصت قصة، إجابة صح أو غلط، تفكير)، صورة الشخصية بتتبدّل لتعبير مرسوم لحظات وبعدين ترجع.
 // البومة ليها تعبيراتها في x-owl.js. أي شخصية من غير صور تعبيرات (دووم وفيليكس) بتفضل بصورتها العادية.
 (() => {
-  const SKINS = ['cat', 'bot', 'doraemon', 'mickey', 'anbu', 'uchiha', 'zelda'];
+  const SKINS = ['cat', 'bot', 'doraemon', 'mickey'];
   const root = document.documentElement;
   const skin = () => root.dataset.skin || 'hikma';
   const url = (s, e) => `assets/mascots/expr/${s}-${e}.webp`;

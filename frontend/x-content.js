@@ -236,8 +236,31 @@
   document.addEventListener('input', e => { const i = e.target.dataset?.hxNote; const s = window.hikmaReader?.story; if (i !== undefined && s) { marks(s)[Number(i)].n = e.target.value; save(); } });
   HX.addReaderTool({id: 'notes', icon: '📌', label: 'علامات', order: 15, onClick: openNotes});
 
+  // ---------- قصة باسم الطفل (قوالب جاهزة، من غير ذكاء اصطناعي ومن غير إنترنت) ----------
+  function openPersonal() {
+    const chips = Object.entries(D.interests).map(([k, v], i) => `<label class="hx-chip"><input type="radio" name="hxPInt" value="${k}"${i === 0 ? ' checked' : ''}> ${v.icon} ${v.name}</label>`).join(' ');
+    HX.dialog('hxPersonal', 'قصة باسمك', `<p class="voice-note" style="margin-top:0">اكتب اسم الطفل واختار اللي بيحبه، وهنعمل له قصة قصيرة هو بطلها. بتتحفظ في مكتبتك.</p>
+      <div class="hx-field"><label for="hxPName">اسم الطفل</label><input id="hxPName" maxlength="20" autocomplete="off" placeholder="مثلًا: سلمى"></div>
+      <fieldset class="hx-field"><legend>ولد ولا بنت؟</legend><label class="hx-chip"><input type="radio" name="hxPG" value="m" checked> ولد</label> <label class="hx-chip"><input type="radio" name="hxPG" value="f"> بنت</label></fieldset>
+      <fieldset class="hx-field"><legend>بيحب إيه؟</legend>${chips}</fieldset>
+      <div class="modal-actions"><button class="button primary" id="hxPMake" type="button">اعمل القصة</button></div>`);
+    HX.open('hxPersonal');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#hxPMake')) return;
+    const name = document.getElementById('hxPName').value.trim().replace(/[<>{}|]/g, '').slice(0, 20);
+    if (!name) { HX.toast('اكتب اسم الطفل الأول'); return; }
+    const g = document.querySelector('input[name=hxPG]:checked')?.value === 'f' ? 'f' : 'm';
+    const k = document.querySelector('input[name=hxPInt]:checked')?.value || 'animals';
+    const r = D.personal(k, name, g);
+    HX.addStory({id: 'personal-' + k + '-' + Date.now().toString(36), title: r.title, text: r.text, lang: 'ar', icon: D.interests[k].icon});
+    HX.toast('اتعملت «' + r.title + '»');
+    const d = document.getElementById('hxPersonal'); if (d?.close) d.close();
+  });
+
   // ---------- تسجيل في قائمة حكمة+ ----------
   HX.features.push({id: 'heritage', icon: '🏺', name: 'مكتبة التراث', sub: 'كليلة ودمنة وجحا وأساطير وكتب', order: 10, open: openHeritage});
   HX.features.push({id: 'branch', icon: '🔀', name: 'اختار نهايتك', sub: 'قصص تفاعلية', order: 11, open: openBranching});
+  HX.features.push({id: 'personal', icon: '🧒', name: 'قصة باسمك', sub: 'قصة قصيرة اسم الطفل بطلها', order: 12, open: openPersonal});
   importFromLocation();
 })();

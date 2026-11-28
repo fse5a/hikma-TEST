@@ -6,7 +6,7 @@ const src = p => p.evaluate(() => document.querySelector('#mascotBuddy .buddy-im
 for (const skin of ['cat', 'bot', 'doraemon', 'mickey', 'anbu', 'uchiha', 'zelda', 'doom', 'felix']) {
   const {page, errs} = await newPage(browser, {w: 1100, h: 800, seed: {activated: true, age: 'o16', a11y: false, skin, theme: 'light', unlockedSkins: unlocked}});
   await page.waitForTimeout(1200);
-  const has = !['doom', 'felix'].includes(skin);
+  const has = ['cat', 'bot', 'doraemon', 'mickey'].includes(skin);
   const before = await src(page);
   await page.evaluate(() => dispatchEvent(new Event('hikma:wrong')));
   await page.waitForTimeout(300);
