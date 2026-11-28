@@ -220,4 +220,40 @@
     catch { out.textContent = 'مقدرتش أوصف الصورة دلوقتي. ممكن تكون محتاج تسجّل دخول أو النت ضعيف. جرّب تاني.'; }
   });
   feat('describe', '🖼️', 'وصف صورة', 'قولي في الصورة إيه', 55, openDescribe);
+
+  // ---------- وضع النوم: شاشة معتمة + مؤقت، والقراءة بتقف لوحدها ----------
+  let sleepT = null, sleepEnd = 0;
+  function sleepOff(msg) {
+    clearTimeout(sleepT); sleepT = null; sleepEnd = 0;
+    document.getElementById('hxSleepDim')?.remove();
+    if (msg) HX.toast(msg);
+  }
+  HX.sleepMode = {
+    start(minutes) {
+      sleepOff();
+      const m = Math.max(1, Math.min(120, Number(minutes) || 15));
+      sleepEnd = Date.now() + m * 60000;
+      const d = document.createElement('div'); d.id = 'hxSleepDim'; d.setAttribute('role', 'button'); d.tabIndex = 0;
+      d.setAttribute('aria-label', 'اضغط عشان تصحّي الشاشة');
+      d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,10,.82);color:#9aa4c4;display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-align:center;padding:2rem';
+      d.textContent = 'وضع النوم شغال. اضغط في أي حتة عشان توقفه.';
+      d.addEventListener('click', () => sleepOff('وضع النوم اتقفل'));
+      d.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') sleepOff('وضع النوم اتقفل'); });
+      document.body.appendChild(d);
+      try { window.HikmaSkinExpr?.show('sleep', 4000); } catch {}
+      sleepT = setTimeout(() => { try { window.hikmaReader?.stop?.(); } catch {} sleepOff(); HX.toast('تصبح على خير. القراءة وقفت وموضعك اتحفظ.'); }, m * 60000);
+      return m;
+    },
+    stop: () => sleepOff(),
+    get active() { return !!sleepT; }
+  };
+  function openSleep() {
+    HX.dialog('hxSleep', 'وضع النوم', `<p class="hx-muted">افتح حكاية الأول، وبعدين اختار الوقت. الشاشة بتعتم والقراءة بتقف لوحدها. اضغط على الشاشة المعتمة في أي وقت عشان تصحّيها.</p><label for="hxSleepMin">بعد قد إيه؟</label><select id="hxSleepMin"><option value="5">5 دقايق</option><option value="15" selected>15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">60 دقيقة</option></select><div class="hx-row"><button class="hx-btn" id="hxSleepGo" type="button">ابدأ وضع النوم</button></div>`);
+    HX.open('hxSleep');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#hxSleepGo')) return;
+    HX.sleepMode.start(document.getElementById('hxSleepMin').value); HX.close('hxSleep');
+  });
+  feat('sleep', '🌙', 'وضع النوم', 'حكاية وتعتيم ومؤقت', 56, openSleep);
 })();
