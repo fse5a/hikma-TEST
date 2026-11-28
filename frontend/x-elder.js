@@ -33,18 +33,18 @@
   const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   async function pushState() { try { const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch { return null; } }
   async function pushOn() {
-    const k = await fetch('/api/push-subscribe').then(r => r.ok ? r.json() : null).catch(() => null);
+    const k = await fetch('/api/push?op=subscribe').then(r => r.ok ? r.json() : null).catch(() => null);
     if (!k?.publicKey) { HX.toast('التنبيهات لسه مش متفعلة على السيرفر'); return false; }
     if (await Notification.requestPermission() !== 'granted') { HX.toast('لازم تسمح بالإشعارات من المتصفح'); return false; }
     const reg = await navigator.serviceWorker.ready;
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(k.publicKey)});
-    const r = await fetch('/api/push-subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint, tzOffset: new Date().getTimezoneOffset()})}).catch(() => null);
+    const r = await fetch('/api/push?op=subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint, tzOffset: new Date().getTimezoneOffset()})}).catch(() => null);
     if (!r?.ok) { await sub.unsubscribe().catch(() => {}); HX.toast('مقدرناش نفعّل التنبيه، جرّب بعدين'); return false; }
     return true;
   }
   async function pushOff() {
     const sub = await pushState(); if (!sub) return;
-    await fetch('/api/push-subscribe', {method: 'DELETE', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint})}).catch(() => {});
+    await fetch('/api/push?op=subscribe', {method: 'DELETE', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({endpoint: sub.endpoint})}).catch(() => {});
     await sub.unsubscribe().catch(() => {});
   }
   function mountPush() {

@@ -2,7 +2,7 @@
 import {launch, newPage, ok, summary, startServer} from './helpers.mjs';
 const stop = await startServer(); const browser = await launch();
 const {page, errs} = await newPage(browser, {w: 1100, seed: {activated: true, age: 'o16', a11y: false, skin: 'hikma', theme: 'light'}});
-const calls = []; page.on('request', r => { if (/push-subscribe/.test(r.url())) calls.push(r.method()); });
+const calls = []; page.on('request', r => { if (/\/api\/push/.test(r.url())) calls.push(r.method()); });
 await page.evaluate(() => { document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')); document.getElementById('settingsOverlay').classList.add('open'); });
 await page.waitForTimeout(300);
 ok(!(await page.$('#hxPushOn')), 'push toggle hidden while religious section is off');
