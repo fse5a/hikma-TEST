@@ -256,4 +256,38 @@
     HX.sleepMode.start(document.getElementById('hxSleepMin').value); HX.close('hxSleep');
   });
   feat('sleep', '🌙', 'وضع النوم', 'حكاية وتعتيم ومؤقت', 56, openSleep);
+
+  // ---------- الفصل والعيلة: أرقام بس، من غير أسماء ----------
+  const GNICKS = ['أسد', 'فهد', 'صقر', 'نمر', 'دبدوب', 'أرنب', 'نسر', 'دلفين', 'فيل', 'زرافة', 'باندا', 'بطريق'];
+  const grpApi = body => window.HikmaApi.request('/api/push?op=group', {method: 'POST', body: JSON.stringify(body), timeoutMs: 15000});
+  HX.myNumbers = () => {
+    let st = {}; try { st = JSON.parse(localStorage.getItem('hikma-library-v2') || '{}'); } catch {}
+    const stars = Number(st.settings?.stars || 0), pages = (st.stories || []).reduce((a, s) => a + (Number(s.progress) || 0), 0);
+    return {pages, minutes: 0, level: Math.floor(stars / 10) + 1, score: stars};
+  };
+  function openGroup() {
+    const g = prefs.group || {};
+    HX.dialog('hxGrp', 'الفصل والعيلة', `<p class="hx-muted">بنبعت أرقام بس: النجوم والجمل اللي اتقرت والمستوى. من غير اسمك ولا إيميلك، وبلقب من القايمة. بتتمسح بعد 90 يوم من آخر استخدام. وقت القراءة لسه مش متسجّل.</p><div class="hx-row"><button class="hx-btn" id="hxGrpNewC" type="button">اعمل كود فصل</button><button class="hx-btn" id="hxGrpNewF" type="button">اعمل كود عيلة</button></div><label for="hxGrpCode">الكود</label><input id="hxGrpCode" value="${esc(g.code || '')}" maxlength="10" autocomplete="off"><label for="hxGrpNick">لقبي</label><select id="hxGrpNick">${GNICKS.map(n => `<option${n === g.nick ? ' selected' : ''}>${n}</option>`).join('')}</select><div class="hx-row"><button class="hx-btn" id="hxGrpSend" type="button">ابعت تقدّمي</button><button class="hx-btn" id="hxGrpView" type="button">شوف الترتيب</button></div><p id="hxGrpOut" class="hx-moral-text" role="status" aria-live="polite"></p>`);
+    HX.open('hxGrp');
+  }
+  document.addEventListener('click', async e => {
+    const out = document.getElementById('hxGrpOut'); if (!out || !e.target.closest('#hxGrp')) return;
+    const code = () => document.getElementById('hxGrpCode').value.trim().toUpperCase();
+    const fail = () => { out.textContent = 'مقدرتش أوصل دلوقتي. اتأكد من الكود والنت وجرّب تاني.'; };
+    try {
+      if (e.target.closest('#hxGrpNewC') || e.target.closest('#hxGrpNewF')) {
+        const r = await grpApi({action: 'create', kind: e.target.closest('#hxGrpNewF') ? 'family' : 'class'});
+        document.getElementById('hxGrpCode').value = r.code; prefs.group = {...(prefs.group || {}), code: r.code}; store();
+        out.textContent = 'الكود: ' + r.code + '. اديه للفصل أو للعيلة.';
+      } else if (e.target.closest('#hxGrpSend')) {
+        const nick = document.getElementById('hxGrpNick').value; await grpApi({action: 'report', code: code(), nick, ...HX.myNumbers()});
+        prefs.group = {code: code(), nick}; store(); out.textContent = 'اتبعت. تسلم!';
+      } else if (e.target.closest('#hxGrpView')) {
+        const r = await grpApi({action: 'view', code: code()});
+        out.textContent = r.members.length ? r.members.map((m, i) => `${i + 1}. ${m.nick}: ${m.score} نجمة، ${m.pages} جملة، مستوى ${m.level}`).join('\n') : 'لسه محدش بعت تقدّمه.';
+        out.style.whiteSpace = 'pre-line';
+      }
+    } catch { fail(); }
+  });
+  feat('group', '👨‍👩‍👧', 'الفصل والعيلة', 'ترتيب وتقدّم بالكود', 57, openGroup);
 })();
