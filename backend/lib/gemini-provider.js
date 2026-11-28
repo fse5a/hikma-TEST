@@ -206,3 +206,40 @@ export function createGeminiDiacritizationProvider(environment = process.env, fe
     }
   };
 }
+
+// ============================================================
+// وصف الصور: Gemini بيشوف الصورة ويوصفها بجمل بسيطة (للي مبيشوفش كويس). مفتاح مجاني، من غير تعرّف على الوجوه.
+// ============================================================
+export function createGeminiVisionProvider(environment = process.env, fetchImpl = fetch) {
+  const apiKey = environment.GEMINI_API_KEY;
+  if (!apiKey) return null;
+  const model = String(environment.GEMINI_VISION_MODEL || environment.GEMINI_MODEL || 'gemini-3.5-flash-lite');
+  return {
+    name: 'gemini',
+    async describe({imageBase64, mime}) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), Number(environment.UPSTREAM_TIMEOUT_MS) || 20000);
+      try {
+        const response = await fetchImpl(`${API_BASE}/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
+          body: JSON.stringify({
+            contents: [{parts: [
+              {text: 'اوصف الصورة دي لشخص مبيشوفش كويس، بالعربي المصري، في 3 إلى 5 جمل قصيرة وبسيطة. ابدأ بأهم حاجة في الصورة، وبعدين الألوان والمكان. لو فيها كلام مكتوب، اقراه زي ما هو. متحاولش تعرّف أي حد من وشه ولا تذكر أسماء، قول بس "راجل" أو "ست" أو "طفل" ووصف الملابس والتعبير. لو مش متأكد من حاجة قول إنك مش متأكد. من غير مقدمات.'},
+              {inline_data: {mime_type: mime, data: imageBase64}}
+            ]}],
+            generationConfig: {temperature: 0.2, maxOutputTokens: 400}
+          }),
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`Gemini returned ${response.status}.`);
+        const result = await response.json();
+        const text = String(result?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('') || '').trim();
+        if (!text || text.length > 4000) throw new Error('Gemini returned an invalid description.');
+        return {provider: 'gemini', text};
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+  };
+}

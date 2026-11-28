@@ -61,3 +61,16 @@ test('subscribe says not configured without keys, serves public key with them, r
     const r3 = rec(); await subscribe({method: 'POST', headers: {}, body: {endpoint: 'http://evil.example/x'}}, r3); assert.equal(r3.statusCode, 400);
   } finally { for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k]; Object.assign(process.env, saved); }
 });
+
+import describe from '../handlers/describe.js';
+test('describe: rejects bad mime, bad image, oversized image, wrong method; ok with a provider', async () => {
+  const run = async (req, deps = {}) => { const r = rec(); await describe({headers: {}, ...req}, r, {skipAuth: true, provider: {describe: async () => ({text: 'وصف', provider: 'gemini'})}, ...deps}); return r; };
+  assert.equal((await run({method: 'GET'})).statusCode, 405);
+  assert.equal((await run({method: 'POST', body: {mime: 'image/gif', image: 'AAAA'}})).statusCode, 400);
+  assert.equal((await run({method: 'POST', body: {mime: 'image/png', image: ''}})).statusCode, 400);
+  assert.equal((await run({method: 'POST', body: {mime: 'image/png', image: 'A'.repeat(3_600_000)}})).statusCode, 400);
+  assert.equal((await run({method: 'POST', body: {mime: 'image/png', image: 'AAAA'}}, {provider: null})).statusCode, 503);
+  const ok = await run({method: 'POST', body: {mime: 'image/jpeg', image: 'data:image/jpeg;base64,AAAA'}});
+  assert.equal(ok.statusCode, 200); assert.equal(ok.payload.text, 'وصف');
+  assert.equal((await run({method: 'POST', body: {mime: 'image/jpeg', image: 'AAAA'}}, {provider: {describe: async () => { throw new Error('x'); }}})).statusCode, 502);
+});

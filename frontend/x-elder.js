@@ -198,4 +198,26 @@
     HX.open('hxAdhPrompt');
   }, 3500);
   document.addEventListener('click', e => { const g = e.target.closest('#hxAdhPromptGo'); if (g) { HX.close('hxAdhPrompt'); openAdhkar(g.dataset.w); } });
+
+  // ---------- وصف الصور (Gemini، بعد موافقة المستخدم) ----------
+  function openDescribe() {
+    HX.dialog('hxDesc', 'وصف صورة', `<p class="hx-muted">صوّر أو اختار صورة وهقولك فيها إيه. الصورة بتتبعت لخدمة Gemini من جوجل عشان توصفها، ومبنخزنهاش. في الخطة المجانية ممكن جوجل تستخدم الصور لتحسين خدماتها، فمتبعتش صورة فيها بيانات خاصة.</p><label for="hxDescFile">الصورة</label><input id="hxDescFile" type="file" accept="image/*"><div class="hx-row"><button class="hx-btn" id="hxDescGo" type="button">قولي فيها إيه</button></div><p id="hxDescOut" class="hx-moral-text" role="status" aria-live="polite"></p>`);
+    HX.open('hxDesc');
+  }
+  const descShrink = file => new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8).split(',')[1]); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad')); };
+    img.src = url;
+  });
+  HX.describeImage = async file => { const image = await descShrink(file); const r = await window.HikmaApi.request('/api/push?op=describe', {method: 'POST', body: JSON.stringify({image, mime: 'image/jpeg'}), timeoutMs: 30000}); return String(r.text || ''); };
+  document.addEventListener('click', async e => {
+    if (!e.target.closest('#hxDescGo')) return;
+    const out = document.getElementById('hxDescOut'), f = document.getElementById('hxDescFile')?.files?.[0];
+    if (!f) { out.textContent = 'اختار صورة الأول.'; return; }
+    out.textContent = 'ثانية واحدة...';
+    try { const t = await HX.describeImage(f); out.textContent = t; if (t) speak(t); }
+    catch { out.textContent = 'مقدرتش أوصف الصورة دلوقتي. ممكن تكون محتاج تسجّل دخول أو النت ضعيف. جرّب تاني.'; }
+  });
+  feat('describe', '🖼️', 'وصف صورة', 'قولي في الصورة إيه', 55, openDescribe);
 })();

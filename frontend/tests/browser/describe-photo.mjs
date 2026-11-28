@@ -1,0 +1,25 @@
+// وصف الصورة: الموافقة ظاهرة، مفيش طلب قبل الضغط، والنتيجة بتظهر من API متحاكي (من غير مفتاح ولا صوت سحابي)
+import {launch, newPage, ok, summary, startServer} from './helpers.mjs';
+const stop = await startServer(); const browser = await launch();
+const {page, errs} = await newPage(browser, {w: 1100, seed: {activated: true, age: 'o16', a11y: false, skin: 'hikma', theme: 'light'}});
+let calls = 0, body = null;
+await page.route('**/api/push?op=describe', r => { calls++; body = r.request().postDataJSON(); r.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify({ok: true, text: 'ده كوباية شاي على ترابيزة خشب.'})}); });
+await page.evaluate(() => { HX.say = () => {}; });
+ok(await page.evaluate(() => !!HX.features.find(f => f.id === 'describe')), 'describe feature registered');
+await page.evaluate(() => HX.features.find(f => f.id === 'describe').open()); await page.waitForTimeout(200);
+const txt = await page.evaluate(() => document.getElementById('hxDesc').textContent);
+ok(/Gemini/.test(txt) && /مبنخزنهاش/.test(txt), 'privacy note names Gemini and says nothing is stored');
+ok(calls === 0, 'nothing sent before the user presses the button');
+await page.click('#hxDescGo'); await page.waitForTimeout(200);
+ok(calls === 0 && /اختار صورة/.test(await page.textContent('#hxDescOut')), 'no photo chosen: asks for one, nothing sent');
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+await page.setInputFiles('#hxDescFile', {name: 'a.png', mimeType: 'image/png', buffer: png});
+await page.click('#hxDescGo'); await page.waitForTimeout(800);
+ok(calls === 1 && body.mime === 'image/jpeg' && body.image.length > 10, 'one request with a small JPEG');
+ok(/كوباية شاي/.test(await page.textContent('#hxDescOut')), 'description shown');
+await page.unroute('**/api/push?op=describe');
+await page.route('**/api/push?op=describe', r => r.fulfill({status: 502, contentType: 'application/json', body: JSON.stringify({ok: false, error: {code: 'describe_provider_failed', message: 'x'}})}));
+await page.click('#hxDescGo'); await page.waitForTimeout(800);
+ok(/مقدرتش أوصف/.test(await page.textContent('#hxDescOut')), 'friendly message on failure');
+ok(errs.filter(e => !/502|Failed to load resource/.test(e)).length === 0, 'no errors ' + errs.join('|'));
+await browser.close(); stop && stop(); process.exit(summary('describe-photo') ? 1 : 0);
