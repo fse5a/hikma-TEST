@@ -290,4 +290,65 @@
     } catch { fail(); }
   });
   feat('group', '👨‍👩‍👧', 'الفصل والعيلة', 'ترتيب وتقدّم بالكود', 57, openGroup);
+
+  // ---------- لوحة الصدارة العامة (اختيارية): لقب من قايمة + نجوم وأيام ومستوى بس، ومفيش إرسال قبل "أيوه" ----------
+  const BNICKS = ['أسد', 'فهد', 'صقر', 'نمر', 'دبدوب', 'أرنب', 'نسر', 'دلفين', 'فيل', 'زرافة', 'باندا', 'بطريق'];
+  const boardApi = body => window.HikmaApi.request('/api/push?op=board', {method: 'POST', body: JSON.stringify(body), timeoutMs: 15000});
+  const bd = () => prefs.board || {};
+  const bnum = () => { const n = HX.myNumbers(); let streak = 0; try { streak = Number(HX.streak?.() || 0); } catch {} return {score: n.score, streak, level: n.level}; };
+  async function boardJoin(idx) {
+    const player = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+    const r = await boardApi({action: 'join', player, nick: idx, ...bnum()});
+    prefs.board = {joined: true, player, nick: r.nick, asked: true}; store(); return r.nick;
+  }
+  async function boardLeave() {
+    const b = bd(); if (b.player) { try { await boardApi({action: 'leave', player: b.player}); } catch {} }
+    prefs.board = {joined: false, asked: true}; store();
+  }
+  async function boardReport() { const b = bd(); if (b.joined && b.player) { try { await boardApi({action: 'report', player: b.player, ...bnum()}); } catch {} } }
+  HX.board = {join: boardJoin, leave: boardLeave, report: boardReport, joined: () => !!bd().joined};
+  addEventListener('hikma:finished', () => setTimeout(boardReport, 1500));
+  setTimeout(boardReport, 6000);
+  const nickOptions = () => BNICKS.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+  function boardAsk() {
+    if (bd().asked || document.getElementById('hxBoardAsk')) return;
+    const d = document.createElement('div'); d.id = 'hxBoardAsk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'لوحة الصدارة');
+    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:84px;z-index:9000;background:var(--paper,#fff);color:var(--ink,#111);border:2px solid currentColor;border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:440px;margin-inline:auto';
+    d.innerHTML = `<strong>تحب تدخل لوحة الصدارة؟</strong><p class="hx-muted">هتتنافس مع كل اللي بيقرأوا في حكمة. بنعرض لقب من قايمة (زي أسد 1234) ونجومك وأيام القراءة ومستواك بس. من غير اسم ولا إيميل. ومفيش حاجة بتتبعت قبل ما تقول أيوه. تقدر تخرج أي وقت من الإعدادات.</p><label for="hxBoardNick">اختار لقبك</label><select id="hxBoardNick">${nickOptions()}</select><div class="hx-row"><button class="hx-btn" id="hxBoardYes" type="button">أيوه، ادخلني</button><button class="hx-btn" id="hxBoardNo" type="button">لا، شكرًا</button></div><p id="hxBoardMsg" role="status" aria-live="polite"></p>`;
+    document.body.appendChild(d);
+  }
+  document.addEventListener('click', async e => {
+    if (e.target.closest('#hxBoardNo')) { prefs.board = {joined: false, asked: true}; store(); document.getElementById('hxBoardAsk')?.remove(); return; }
+    if (e.target.closest('#hxBoardYes')) {
+      const msg = document.getElementById('hxBoardMsg');
+      try { const nick = await boardJoin(Number(document.getElementById('hxBoardNick').value)); document.getElementById('hxBoardAsk')?.remove(); HX.toast('دخلت اللوحة بلقب ' + nick); }
+      catch { if (msg) msg.textContent = 'مقدرتش أدخلك دلوقتي. جرّب تاني بعدين.'; }
+    }
+  });
+  // السؤال بيظهر مرة واحدة بعد ما المستخدم يفعّل الموقع، ومش في وضع الاختبار الآلي
+  setTimeout(() => { if ((!navigator.webdriver || localStorage.getItem('hikma-force-board-prompt')) && !document.body.classList.contains('hikma-reading') && JSON.parse(localStorage.getItem('hikma-library-v2') || '{}').settings?.activated) boardAsk(); }, 8000);
+  function mountBoardToggle() {
+    const body = document.querySelector('#settingsOverlay .dialog-body');
+    if (!body) return; const ex = document.getElementById('hxBoardOn'); if (ex) { ex.checked = !!bd().joined; return; }
+    const f = document.createElement('div'); f.className = 'field';
+    f.innerHTML = `<label><input type="checkbox" id="hxBoardOn" style="width:24px;height:24px;min-height:0;vertical-align:middle;margin-inline-end:8px"${bd().joined ? ' checked' : ''}> الدخول في لوحة الصدارة العامة</label><p class="voice-note">بنعرض لقب من قايمة ونجومك وأيامك ومستواك بس. لو قفلتها بنمسح بياناتك من اللوحة.</p>`;
+    body.insertBefore(f, body.querySelector('#testVoice') || null);
+  }
+  document.addEventListener('click', () => setTimeout(mountBoardToggle, 80)); setTimeout(mountBoardToggle, 1500);
+  document.addEventListener('change', async e => {
+    if (e.target.id !== 'hxBoardOn') return;
+    if (!e.target.checked) { await boardLeave(); HX.toast('خرجت من لوحة الصدارة ومسحنا بياناتك منها'); return; }
+    e.target.checked = false; prefs.board = {...bd(), asked: false}; boardAsk();
+  });
+  async function openBoard() {
+    HX.dialog('hxGBoard', 'لوحة الصدارة العامة', '<p class="hx-muted">ثانية...</p>'); HX.open('hxGBoard');
+    let rows = [], failed = false; try { await boardReport(); rows = (await boardApi({action: 'view'})).top || []; } catch { failed = true; }
+    const me = bd().nick;
+    const list = rows.map((m, i) => `<li${m.nick === me ? ' style="font-weight:900"' : ''}>${i + 1}. ${esc(m.nick)}: ${Number(m.score) || 0} نجمة، ${Number(m.streak) || 0} يوم متتالي، مستوى ${Number(m.level) || 1}</li>`).join('');
+    const body = failed ? '<p>مقدرتش أجيب اللوحة دلوقتي. جرّب تاني.</p>' : (list ? `<ol class="hx-list">${list}</ol>` : '<p>لسه محدش دخل اللوحة.</p>');
+    HX.dialog('hxGBoard', 'لوحة الصدارة العامة', body + (bd().joined ? '' : '<div class="hx-row"><button class="hx-btn" id="hxBoardJoinNow" type="button">ادخل اللوحة</button></div>'));
+    HX.open('hxGBoard');
+  }
+  document.addEventListener('click', e => { if (e.target.closest('#hxBoardJoinNow')) { HX.close('hxGBoard'); prefs.board = {...bd(), asked: false}; boardAsk(); } });
+  feat('gboard', '🏆', 'لوحة الصدارة العامة', 'نافس كل القرّاء', 59, openBoard);
 })();

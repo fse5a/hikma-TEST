@@ -8,7 +8,7 @@ for (const sk of all) {
   ok(sk === 'hikma' ? src.includes('owl/logo') : src.includes(`mascots/${sk}.webp`), `${sk}: header icon matches the skin (${src})`);
   if (sk === 'felix') {
     const v = await r.page.evaluate(() => { window.hikmaBackendHealth = {integrations: {showcaseVoice: 'configured'}}; const a = HikmaSpeak.skinVoice(); window.hikmaReader = {story: {id: 'myth-thor'}}; const b = HikmaSpeak.skinVoice(); window.hikmaReader = {story: {id: 'bk-twain-fence'}}; const c = HikmaSpeak.skinVoice(); return [a, b, c]; });
-    ok(v[0] === 'Achird' && v[1] === 'Eleven' && v[2] === 'Achird', 'showcase voice only for flagged stories ' + JSON.stringify(v));
+    ok(v[0] === 'Gacrux' && v[1] === 'Eleven' && v[2] === 'Gacrux', 'showcase voice only for flagged stories ' + JSON.stringify(v));
   }
   ok(r.errs.length === 0, 'no errors ' + r.errs.join('|'));
   await r.ctx.close();

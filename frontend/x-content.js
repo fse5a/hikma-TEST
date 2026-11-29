@@ -12,6 +12,13 @@
     const h = D.heritage.find(x => x.id === 'cart-doraemon'), s = state.stories.find(x => x.id === 'cart-doraemon');
     if (h && s && s.text !== h.text && /مشهد من خيالنا/.test(h.text) && !/مشهد من خيالنا/.test(s.text)) { s.text = h.text; save(); }
   })();
+  // تحديث قصص اتحسّنت (فيها أحداث وحوار): بنبدّل النص القديم المحفوظ عند المستخدم بالنص الجديد
+  (function refreshImprovedStories() {
+    ['lol-swain', 'cart-naruto'].forEach(id => {
+      const h = D.heritage.find(x => x.id === id), s = state.stories.find(x => x.id === id);
+      if (h && s && s.text !== h.text && /الحوارات هنا من خيالنا/.test(h.text) && !/الحوارات هنا من خيالنا/.test(s.text)) { s.text = h.text; s.progress = 0; save(); }
+    });
+  })();
   function seedRealStories() {
     // لو المكتبة فاضية نرجّع القصص الجاهزة دايمًا (حتى لو العلامة متسجلة)
     if (state.settings.realStoriesV2 && state.stories.length) return;

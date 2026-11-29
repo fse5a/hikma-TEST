@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import board from '../handlers/board.js';
+const rec = () => ({statusCode: 0, payload: null, status(c) { this.statusCode = c; return this; }, json(p) { this.payload = p; return this; }});
+const P = 'abcdef0123456789abcdef01';
+const run = async (body, db, method = 'POST') => { const r = rec(); await board({method, headers: {}, body}, r, {skipQuota: true, db}); return r; };
+test('board: validation and privacy', async () => {
+  const calls = []; const db = async (path, init = {}) => { calls.push({path, init}); return path.includes('select') ? [{nick: 'أسد 1234', score: 5, streak: 2, level: 1}] : null; };
+  assert.equal((await run({}, db, 'GET')).statusCode, 405);
+  assert.equal((await run({action: 'x'}, db)).statusCode, 400);
+  assert.equal((await run({action: 'join', player: 'short', nick: 0}, db)).statusCode, 400);
+  assert.equal((await run({action: 'join', player: P, nick: 99}, db)).statusCode, 400);
+  assert.equal((await run({action: 'join', player: P, nick: 'محمد'}, db)).statusCode, 400, 'free text rejected');
+  assert.equal((await run({action: 'view'}, undefined)).statusCode, 503);
+  const j = await run({action: 'join', player: P, nick: 0, score: -4, streak: 'x', level: 99999}, db);
+  assert.equal(j.statusCode, 200); assert.match(j.payload.nick, /^أسد \d{4}$/);
+  const row = JSON.parse(calls.at(-1).init.body); assert.deepEqual([row.score, row.streak, row.level], [0, 0, 1000]);
+  assert.deepEqual(Object.keys(row).sort(), ['level', 'nick', 'player', 'score', 'streak', 'updated_at']);
+  const rep = await run({action: 'report', player: P, score: 9, streak: 3, level: 2}, db); assert.equal(rep.statusCode, 200);
+  assert.equal(calls.at(-1).init.method, 'PATCH', 'report never inserts');
+  const v = await run({action: 'view'}, db); assert.equal(v.statusCode, 200); assert.ok(!('player' in v.payload.top[0]), 'view never exposes player ids');
+  assert.equal((await run({action: 'leave', player: P}, db)).statusCode, 200); assert.equal(calls.at(-1).init.method, 'DELETE');
+  assert.equal((await run({action: 'view'}, async () => { throw new Error('x'); })).statusCode, 502);
+});

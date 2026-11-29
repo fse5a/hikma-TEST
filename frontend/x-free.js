@@ -21,7 +21,8 @@
     HX.dialog('hxTr', 'ترجمة القصة على جهازك', `<p class="voice-note" style="margin-top:0">الترجمة بتحصل جوه المتصفح ومفيش نص بيتبعت لأي سيرفر ولا بتكلّف حاجة.</p>
       <div class="hx-field"><label for="hxTrLang">ترجم إلى</label><select id="hxTrLang">${LANGS.filter(([c]) => c !== from).map(([c, n]) => `<option value="${c}">${n}</option>`).join('')}</select></div>
       <div class="hx-row"><button class="button primary" id="hxTrGo" type="button">🌐 ترجم</button></div>
-      <p class="hx-feedback" id="hxTrMsg" role="status">${supported() ? '' : 'الترجمة على الجهاز محتاجة Chrome أو Edge حديث على الكمبيوتر (إصدار ١٣٨ فما فوق). الترجمة السحابية لـ٦ لغات موجودة في قائمة اللغة داخل القصة.'}</p>
+      <p class="hx-feedback" id="hxTrMsg" role="status">${supported() ? '' : 'متصفحك مفيهوش ترجمة على الجهاز. تقدر تترجم بخدمة مجانية على الإنترنت.'}</p>
+      <div id="hxTrOnlineBox"${supported() ? ' hidden' : ''}><p class="voice-note">تنبيه: لو ضغطت الزرار ده، نص القصة هيتبعت لخدمة ترجمة مجانية على الإنترنت (MyMemory). متضغطش لو القصة فيها حاجة خاصة.</p><div class="hx-row"><button class="button secondary" id="hxTrOnline" type="button">ترجم بالإنترنت (مجانًا)</button></div></div>
       <div id="hxTrOut" hidden><textarea id="hxTrText" class="hx-link" rows="8" aria-label="النص المترجم" readonly></textarea><div class="hx-row"><button class="button secondary" id="hxTrSay" type="button">🔊 اسمع</button><button class="button secondary" id="hxTrSave" type="button">➕ احفظها كقصة</button></div></div>`);
     HX.open('hxTr');
   }
@@ -29,7 +30,7 @@
     const s = window.hikmaReader?.story;
     if (e.target.closest('#hxTrGo') && s) {
       const msg = document.getElementById('hxTrMsg'), to = document.getElementById('hxTrLang').value, from = s.lang || 'ar';
-      if (!supported()) { msg.textContent = 'المتصفح ده مش بيدعم الترجمة على الجهاز. جرّب Chrome على الكمبيوتر.'; return; }
+      if (!supported()) { msg.textContent = 'متصفحك مفيهوش ترجمة على الجهاز. استخدم الزرار اللي تحت (بيبعت النص لخدمة مجانية).'; document.getElementById('hxTrOnlineBox').hidden = false; return; }
       try {
         const avail = await Translator.availability({sourceLanguage: from, targetLanguage: to});
         if (avail === 'unavailable') { msg.textContent = 'الزوج ده من اللغات مش متاح على جهازك.'; return; }
@@ -40,6 +41,17 @@
         document.getElementById('hxTrText').value = out; document.getElementById('hxTrText').dir = ['ar', 'ur', 'he', 'fa'].includes(to) ? 'rtl' : 'ltr';
         document.getElementById('hxTrOut').hidden = false; msg.textContent = 'تمت الترجمة.';
       } catch (err) { msg.textContent = 'الترجمة فشلت على جهازك: ' + (err?.message || 'جرّب لغة تانية'); }
+    }
+    if (e.target.closest('#hxTrOnline') && s) {
+      const msg = document.getElementById('hxTrMsg'), to = document.getElementById('hxTrLang').value;
+      msg.textContent = 'بنترجم بالإنترنت...';
+      try {
+        const r = await window.HikmaApi.translate(s.text, to); const out = String(r.translatedText || '').trim();
+        if (!out) throw new Error('empty');
+        lastResult = {to, text: out, title: s.title};
+        document.getElementById('hxTrText').value = out; document.getElementById('hxTrText').dir = ['ar', 'ur', 'he', 'fa'].includes(to) ? 'rtl' : 'ltr';
+        document.getElementById('hxTrOut').hidden = false; msg.textContent = 'تمت الترجمة.';
+      } catch { msg.textContent = 'الخدمة المجانية مش شغالة دلوقتي أو مفيش إنترنت. جرّب بعد شوية.'; }
     }
     if (e.target.closest('#hxTrSay') && lastResult) HX.speak(lastResult.text, {lang: lastResult.to === 'ar' ? 'ar' : 'en', rate: 0.9});
     if (e.target.closest('#hxTrSave') && lastResult) {

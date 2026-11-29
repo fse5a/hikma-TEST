@@ -33,7 +33,7 @@
     if (window.HikmaMascotLines) window.HikmaMascotLines.pose([img, ...document.querySelectorAll('.reader-owl img')]);
     else { img.classList.remove('jump'); void img.offsetWidth; img.classList.add('jump'); }
     if (talk && !document.body.classList.contains('hikma-reading')) {
-      try { window.HikmaSpeak.speak(text, {lang: 'ar'}); } catch {}
+      try { window.HikmaSpeak.speak(text, {lang: 'ar', maxWaitMs: 1800, maxAgeMs: 4000}); } catch {}
     }
   }
   const next = list => list[(turn++) % list.length];

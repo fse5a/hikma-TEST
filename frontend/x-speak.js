@@ -7,7 +7,7 @@
   const SKIN_VOICES = {
     hikma: {voice: 'Aoede', rate: 0.95},
     cat: {voice: 'Fenrir', rate: 1.05},
-    felix: {voice: 'Achird', rate: 1.1},
+    felix: {voice: 'Gacrux', rate: 1},
     bot: {voice: 'Zephyr', rate: 0.95},
     doraemon: {voice: 'Puck', rate: 1.05},
     mickey: {voice: 'Algenib', rate: 0.95},
@@ -93,6 +93,7 @@
     const lang = opts.lang === 'en' ? 'en' : 'ar';
     if (!opts.queue) stop();
     const my = token;
+    const startedAt = Date.now();
     const p = profile();
     const rate = (opts.rate || 1) * (p.rate || 1);
     const fallback = () => {
@@ -105,6 +106,7 @@
     window.hikmaCloudBlob(clean, lang, p.voice).then(async blob => {
       clearTimeout(timer);
       if (my !== token && !opts.queue) return;
+      if (opts.maxAgeMs && Date.now() - startedAt > opts.maxAgeMs) return; // رد متأخر: المستخدم غالبًا مشي لحتة تانية
       await playBlob(blob, my, rate, opts.onend);
     }).catch(err => {
       clearTimeout(timer);

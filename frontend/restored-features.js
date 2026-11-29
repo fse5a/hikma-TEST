@@ -183,9 +183,9 @@
   // القسم 3: التصفح والتأثيرات الصوتية (النطق والنغمات)
   // ============================================================
   // بينطق جملة قصيرة للمستخدم بصوت الجهاز
-  function say(text, language = 'ar-EG') {
+  function say(text, language = 'ar-EG', extra = {}) {
     if (!text) return;
-    window.HikmaSpeak.speak(text, {lang: language.startsWith('en') ? 'en' : 'ar', rate: SPEECH_SETTINGS.clampRate(settings.announcementRate)});
+    window.HikmaSpeak.speak(text, {lang: language.startsWith('en') ? 'en' : 'ar', rate: SPEECH_SETTINGS.clampRate(settings.announcementRate), ...extra});
   }
 
   // نغمة قصيرة مميزة لكل سكن
@@ -1074,7 +1074,7 @@
     target.classList.remove('mascot-talk');
     void target.getBoundingClientRect();
     target.classList.add('mascot-talk');
-    say(pool[settings.mascotTurn]);
+    say(pool[settings.mascotTurn], 'ar-EG', {maxWaitMs: 1800, maxAgeMs: 4000}); // الشخصية تتكلم فورًا: لو الصوت السحابي اتأخر نكمل بصوت الجهاز ومنقولش بعد ما المستخدم يمشي
   }
   document.addEventListener('click', mascotSpeak);
   document.addEventListener('keydown', mascotSpeak);
