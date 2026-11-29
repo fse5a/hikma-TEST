@@ -134,7 +134,7 @@
     } catch { HX.toast('الرسم التلقائي مش مدعوم هنا'); }
   }
   HX.scene = scene;
-  HX.addReaderTool({id: 'draw', icon: '✨', label: 'ارسم لي القصة', order: 44, onClick: autoDraw});
+  // أداة الرسم التلقائي اتشالت: ممنوع أي رسم متولّد بالكود في الموقع
 
   // ---------- 30) تذكير يومي ----------
   const rem = () => HX.prefs.reminder || (HX.prefs.reminder = {on: false, time: '18:00', last: ''});

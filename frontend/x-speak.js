@@ -12,7 +12,7 @@
     doraemon: {voice: 'Puck', rate: 1.05},
     mickey: {voice: 'Algenib', rate: 0.95},
     anbu: {voice: 'Orus', rate: 0.92},
-    uchiha: {voice: 'Kore', rate: 0.9},
+    uchiha: {voice: 'Schedar', rate: 0.88},
     zelda: {voice: 'Leda', rate: 1},
     doom: {voice: 'Charon', rate: 0.9}
   };

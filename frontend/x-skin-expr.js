@@ -68,6 +68,7 @@
     HX.on('barmounted', () => show('listen', 2500));
     HX.on('timerdone', () => show('celebrate', 3500));
   }
-  document.addEventListener('click', e => { if (e.target.closest?.('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl')) show('greet', 2200); });
+  const TAP = ['greet', 'cheer', 'think', 'right', 'celebrate', 'listen']; let tapN = 0; // كل ضغطة تعبير مختلف (كان دايمًا نفس الصورة)
+  document.addEventListener('click', e => { if (e.target.closest?.('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl')) show(TAP[tapN++ % TAP.length], 2200); });
   window.HikmaSkinExpr = {show, restore, skins: SKINS, skins8: SKINS8, pers: PERS, get current() { return current; }, get last() { return last; }};
 })();

@@ -46,15 +46,11 @@
 
   // ---------- 17) حديقة حكمة ----------
   const FLOWERS = ['#e8728a', '#f2b632', '#8b6cd8', '#4aa3df', '#f08a4b', '#5fbf7a'];
+  const PLANT_ICONS = ['star', 'heart', 'book', 'moon', 'music', 'globe'];
   function gardenSvg() {
     const plants = HX.profile.plants.slice(-24);
-    const cols = 6, w = 330, h = 40 + Math.ceil(Math.max(1, plants.length) / cols) * 70;
-    const items = plants.map((pl, i) => {
-      const x = 30 + (i % cols) * 54, y = h - 22 - Math.floor(i / cols) * 66, col = FLOWERS[pl.kind % 6], sz = 9 + (i % 3) * 2;
-      if (pl.kind % 6 === 5) return `<g><rect x="${x - 2}" y="${y - 30}" width="4" height="30" fill="#6b4a2b"/><circle cx="${x}" cy="${y - 36}" r="16" fill="#3f9b57"/><circle cx="${x - 9}" cy="${y - 28}" r="10" fill="#4aa86a"/></g>`;
-      return `<g><path d="M${x} ${y} V${y - 28}" stroke="#3f9b57" stroke-width="3"/><circle cx="${x}" cy="${y - 32}" r="${sz}" fill="${col}"/><circle cx="${x}" cy="${y - 32}" r="${sz / 3}" fill="#fff6c9"/></g>`;
-    }).join('');
-    return `<svg class="hx-garden" viewBox="0 0 ${w} ${h}" role="img" aria-label="حديقة فيها ${HX.profile.plants.length} نبتة"><rect width="${w}" height="${h}" rx="18" fill="color-mix(in srgb, var(--mint) 80%, #cfeecf)"/><rect y="${h - 16}" width="${w}" height="16" fill="#79b46a" opacity=".6"/>${items}</svg>`;
+    const items = plants.map(pl => `<img src="assets/icons/${PLANT_ICONS[pl.kind % 6]}.webp" alt="" width="40" height="40" decoding="async" loading="lazy" style="margin:4px">`).join('');
+    return `<div class="hx-garden" role="img" aria-label="${HX.profile.plants.length} قصة خلّصتها" style="display:flex;flex-wrap:wrap;justify-content:center;padding:10px;border-radius:18px;background:color-mix(in srgb, var(--mint) 80%, transparent)">${items || '<span class="hx-muted">لسه مفيش قصص مخلّصة</span>'}</div>`;
   }
 
   // ---------- 20) شهادة إنجاز ----------
