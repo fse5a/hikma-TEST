@@ -47,8 +47,15 @@
     clearTimeout(wait);
     if (p.delay) wait = setTimeout(run, p.delay); else run();
   }
-  const preload = () => { const s = skin(); if (!SKINS.includes(s)) return; ['greet', 'think', 'right', 'celebrate', 'wrong', 'listen', 'sleep', 'cheer'].forEach(e => { const i = new Image(); i.src = url(s, e); }); };
-  setTimeout(preload, 3000);
+  const kept = [];
+  const preload = () => { const s = skin(); if (!SKINS.includes(s)) return; ['greet', 'cheer', 'think', 'right', 'celebrate', 'wrong', 'listen', 'sleep'].forEach(e => { const i = new Image(); i.decoding = 'async'; i.src = url(s, e); kept.push(i); i.decode?.().catch(() => {}); }); if (kept.length > 40) kept.splice(0, kept.length - 40); };
+  setTimeout(preload, 300);
+  // الشخصية بتتحرك لوحدها كل شوية (مش بس لما تتضغط): تعبير خفيف لو المستخدم مش في قراءة ولا في نافذة مفتوحة
+  const idleOk = () => !document.hidden && !document.body.classList.contains('hikma-reading') && !document.querySelector('.overlay.open, dialog[open]') && !window.hikmaReader?.story;
+  const IDLE = ['greet', 'cheer', 'think', 'listen'];
+  let idleN = 0;
+  function idleLoop() { setTimeout(() => { if (idleOk() && SKINS.includes(skin())) show(IDLE[idleN++ % IDLE.length], 2200); idleLoop(); }, 22000 + Math.random() * 14000); }
+  if (!navigator.webdriver || localStorage.getItem('hikma-force-idle')) idleLoop();
   new MutationObserver(preload).observe(root, {attributes: true, attributeFilter: ['data-skin']});
   addEventListener('hikma:finished', () => show('celebrate', 4500));
   addEventListener('hikma:wrong', () => show('wrong', 2800));
