@@ -1,0 +1,1410 @@
+{
+ "voices": {
+  "hikma": "Aoede",
+  "cat": "Fenrir",
+  "felix": "Gacrux",
+  "bot": "Zephyr",
+  "doraemon": "Puck",
+  "mickey": "Algenib",
+  "anbu": "Orus",
+  "uchiha": "Schedar",
+  "zelda": "Leda",
+  "doom": "Charon"
+ },
+ "style": {
+  "hikma": "دافئ وهادي، صوت بومة حكيمة بتحكي قصة، سرعة متوسطة",
+  "cat": "مرح وخفيف، قطة فضاء فضولية، طاقة عالية",
+  "felix": "ناضج ومرح وفيه مكر لطيف، قط حيل، نبرة أدفأ وأعمق",
+  "bot": "روبوت ودود، إيقاع منتظم شوية، نبرة مبتهجة",
+  "doraemon": "ودود ومتحمس زي صاحب مخلص، نبرة أعلى شوية",
+  "mickey": "خشن ودود زي بحار طيب، ضحكة خفيفة، سرعة متوسطة",
+  "anbu": "هادي وقليل الكلام، منخفض ومركّز، همس خفيف",
+  "uchiha": "هادي ومنخفض وثابت، كلام قليل وفيه ثقة",
+  "zelda": "مغامر شاب متحمس، نبرة مشرقة",
+  "doom": "متعالي ومسرحي وعميق، ملك متفاخر"
+ },
+ "count": 230,
+ "tier1": 67,
+ "items": [
+  {
+   "id": "hikma-hero-0",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "هووو! أهلاً بيك."
+  },
+  {
+   "id": "hikma-hero-1",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "أنا حكمة. اختار قصة وأقرأها معاك بهدوء، أو أضف نصك."
+  },
+  {
+   "id": "cat-hero-0",
+   "skin": "cat",
+   "tier": 1,
+   "text": "ميو! جاهز نطير بين النجوم؟"
+  },
+  {
+   "id": "cat-hero-1",
+   "skin": "cat",
+   "tier": 1,
+   "text": "اختار قصة ونسافر بيها في الفضاء، أو أضف نصك."
+  },
+  {
+   "id": "bot-hero-0",
+   "skin": "bot",
+   "tier": 1,
+   "text": "بيب بوب! النظام جاهز."
+  },
+  {
+   "id": "bot-hero-1",
+   "skin": "bot",
+   "tier": 1,
+   "text": "اختار قصة وأنا أقرأها معاك، أو أضف نصك."
+  },
+  {
+   "id": "felix-hero-0",
+   "skin": "felix",
+   "tier": 1,
+   "text": "أهلاً! الشنطة مليانة حيل وقصص."
+  },
+  {
+   "id": "felix-hero-1",
+   "skin": "felix",
+   "tier": 1,
+   "text": "افتح الشنطة واختار قصة، أو حط نصك جواها."
+  },
+  {
+   "id": "doraemon-hero-0",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "أهلاً يا صاحبي! جيبي مليان قصص."
+  },
+  {
+   "id": "doraemon-hero-1",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "اختار قصة من الجيب السحري، أو أضف نصك."
+  },
+  {
+   "id": "mickey-hero-0",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "أهلاً يا بحار! المركب جاهزة."
+  },
+  {
+   "id": "mickey-hero-1",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "اختار قصة ونبحر سوا، أو أضف نصك."
+  },
+  {
+   "id": "anbu-hero-0",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "في هدوء. المهمة جاهزة."
+  },
+  {
+   "id": "anbu-hero-1",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "اختار قصتك بصمت وركّز، أو أضف نصك."
+  },
+  {
+   "id": "uchiha-hero-0",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "التدريب بدأ. ركّز."
+  },
+  {
+   "id": "uchiha-hero-1",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "اختار قصتك وقوّي عقلك، أو أضف نصك."
+  },
+  {
+   "id": "zelda-hero-0",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "هاي يا مغامر! الطريق مفتوح."
+  },
+  {
+   "id": "zelda-hero-1",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "اختار قصة من الخريطة، أو أضف نصك."
+  },
+  {
+   "id": "doom-hero-0",
+   "skin": "doom",
+   "tier": 1,
+   "text": "أهلاً أيها القارئ! عرش القصص مستنيك."
+  },
+  {
+   "id": "doom-hero-1",
+   "skin": "doom",
+   "tier": 1,
+   "text": "اختار قصتك وأنا أقرأها لك، أو أضف نصك."
+  },
+  {
+   "id": "hikma-click-0",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "أنا بومة حكمة. اسألني أي حاجة عن القصة."
+  },
+  {
+   "id": "hikma-click-1",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "هووو! اختار قصة وأنا أقرأها معاك."
+  },
+  {
+   "id": "hikma-click-2",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "القراءة كل يوم بتخلّيك أذكى."
+  },
+  {
+   "id": "hikma-click-3",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "لو كلمة صعبة، اضغط عليها وأنا أشرحها."
+  },
+  {
+   "id": "hikma-reading-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "أنا سامعاك، كمّل!"
+  },
+  {
+   "id": "hikma-reading-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "قراءة هادية وحلوة."
+  },
+  {
+   "id": "hikma-reading-2",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "ركّز معايا، إحنا في الأحداث."
+  },
+  {
+   "id": "hikma-cheer-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "جملة حلوة!"
+  },
+  {
+   "id": "hikma-cheer-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "كمّل، إنت ماشي كويس."
+  },
+  {
+   "id": "hikma-cheer-2",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "هووو، القصة بتسخن!"
+  },
+  {
+   "id": "hikma-cheer-3",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "عين على السطر."
+  },
+  {
+   "id": "hikma-cheer-4",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "نفس هادي وكمّل."
+  },
+  {
+   "id": "hikma-done-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "أحسنت! خلّصنا القصة."
+  },
+  {
+   "id": "hikma-done-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "برافو عليك! نقرأ واحدة تانية؟"
+  },
+  {
+   "id": "hikma-done-2",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "الحكمة في الصبر، وإنت صبرت."
+  },
+  {
+   "id": "hikma-right-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "إجابة صح! عقل ذكي."
+  },
+  {
+   "id": "hikma-right-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "بالظبط! برافو."
+  },
+  {
+   "id": "hikma-right-2",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "صح عليك!"
+  },
+  {
+   "id": "hikma-wrong-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "مفيش مشكلة، الغلط بيعلّم."
+  },
+  {
+   "id": "hikma-wrong-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "قريب! جرّب تاني بعدين."
+  },
+  {
+   "id": "hikma-wrong-2",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "ولا يهمك، نراجع الجملة تاني."
+  },
+  {
+   "id": "hikma-great-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "كل الإجابات صح! عبقري!"
+  },
+  {
+   "id": "hikma-great-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "نتيجة ممتازة يا بطل!"
+  },
+  {
+   "id": "hikma-ok-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "نتيجة حلوة، وفي المرة الجاية أحسن."
+  },
+  {
+   "id": "hikma-ok-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "كويس! اقرأ القصة تاني وجرّب."
+  },
+  {
+   "id": "hikma-hello-0",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "أهلاً بيك! نقرأ سوا؟"
+  },
+  {
+   "id": "hikma-hello-1",
+   "skin": "hikma",
+   "tier": 1,
+   "text": "وحشتني! اختار قصة."
+  },
+  {
+   "id": "hikma-idle-0",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "لسه هنا لو احتجتني."
+  },
+  {
+   "id": "hikma-idle-1",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "تحب نقرأ حاجة جديدة؟"
+  },
+  {
+   "id": "hikma-idle-2",
+   "skin": "hikma",
+   "tier": 2,
+   "text": "مكتبتك مستنياك."
+  },
+  {
+   "id": "doraemon-click-0",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "أهلاً يا صاحبي! نقرأ قصة؟"
+  },
+  {
+   "id": "doraemon-click-1",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "جيبي السحري فيه أداة للقراءة."
+  },
+  {
+   "id": "doraemon-click-2",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "نسافر في قصة؟"
+  },
+  {
+   "id": "doraemon-reading-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "أنا معاك يا صاحبي."
+  },
+  {
+   "id": "doraemon-reading-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "كمّل، القصة بتحلى."
+  },
+  {
+   "id": "doraemon-cheer-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "برافو يا صاحبي!"
+  },
+  {
+   "id": "doraemon-cheer-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "ده يستاهل دوراياكي!"
+  },
+  {
+   "id": "doraemon-cheer-2",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "كمّل، إنت شاطر."
+  },
+  {
+   "id": "doraemon-done-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "خلصنا! دوراياكي للاحتفال؟"
+  },
+  {
+   "id": "doraemon-done-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "نطلع قصة تانية من الجيب؟"
+  },
+  {
+   "id": "doraemon-right-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "صح! تستاهل دوراياكي."
+  },
+  {
+   "id": "doraemon-right-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "ممتاز يا صاحبي!"
+  },
+  {
+   "id": "doraemon-wrong-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "ولا يهمك، هطلع أداة تانية من الجيب."
+  },
+  {
+   "id": "doraemon-wrong-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "غلطة صغيرة. جرّب تاني."
+  },
+  {
+   "id": "doraemon-great-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "كله صح! إنت بطل!"
+  },
+  {
+   "id": "doraemon-great-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "دوراياكي كبير ليك!"
+  },
+  {
+   "id": "doraemon-ok-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "حلو! المرة الجاية أحسن."
+  },
+  {
+   "id": "doraemon-ok-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "قربت يا صاحبي."
+  },
+  {
+   "id": "doraemon-hello-0",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "أهلاً يا صاحبي!"
+  },
+  {
+   "id": "doraemon-hello-1",
+   "skin": "doraemon",
+   "tier": 1,
+   "text": "نقرأ إيه النهاردة؟"
+  },
+  {
+   "id": "doraemon-idle-0",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "لسه الجيب فيه قصص كتير."
+  },
+  {
+   "id": "doraemon-idle-1",
+   "skin": "doraemon",
+   "tier": 2,
+   "text": "تعالى نقرأ."
+  },
+  {
+   "id": "mickey-click-0",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "القراءة بتقوّي العقل زي السبانخ بتقوّي العضلات!"
+  },
+  {
+   "id": "mickey-click-1",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "كل صفحة تمرين. يلا نتمرن!"
+  },
+  {
+   "id": "mickey-click-2",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "افتح علبة السبانخ، أقصد الكتاب!"
+  },
+  {
+   "id": "mickey-reading-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "كمّل يا بطل، العضلات بتكبر!"
+  },
+  {
+   "id": "mickey-reading-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "ماشي قوي، كمّل."
+  },
+  {
+   "id": "mickey-cheer-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "قوة! كمّل!"
+  },
+  {
+   "id": "mickey-cheer-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "سبانخ! سبانخ!"
+  },
+  {
+   "id": "mickey-cheer-2",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "ده تمرين حلو للعقل."
+  },
+  {
+   "id": "mickey-done-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "خلصتها! قوة يا بطل!"
+  },
+  {
+   "id": "mickey-done-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "قصة تانية؟ لسه عندي سبانخ."
+  },
+  {
+   "id": "mickey-right-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "أيوه كده! عضلة عقل."
+  },
+  {
+   "id": "mickey-right-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "صح! توت توت!"
+  },
+  {
+   "id": "mickey-wrong-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "أوبس! بس البطل مبيستسلمش."
+  },
+  {
+   "id": "mickey-wrong-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "خد سبانخ وجرّب تاني!"
+  },
+  {
+   "id": "mickey-great-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "كله صح! قوة خارقة!"
+  },
+  {
+   "id": "mickey-great-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "فردت عضلة عقلك!"
+  },
+  {
+   "id": "mickey-ok-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "حلو! شوية سبانخ كمان وتبقى كامل."
+  },
+  {
+   "id": "mickey-ok-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "قوي، وهتبقى أقوى."
+  },
+  {
+   "id": "mickey-hello-0",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "أهلاً يا بطل! نقرأ سوا؟"
+  },
+  {
+   "id": "mickey-hello-1",
+   "skin": "mickey",
+   "tier": 1,
+   "text": "يلا نتمرن بالقراءة!"
+  },
+  {
+   "id": "mickey-idle-0",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "لسه عندي سبانخ وقصص."
+  },
+  {
+   "id": "mickey-idle-1",
+   "skin": "mickey",
+   "tier": 2,
+   "text": "فين التمرين؟"
+  },
+  {
+   "id": "felix-click-0",
+   "skin": "felix",
+   "tier": 1,
+   "text": "شنطتي فيها حيلة جديدة: قصة!"
+  },
+  {
+   "id": "felix-click-1",
+   "skin": "felix",
+   "tier": 1,
+   "text": "تعالى نعمل سحر بالقراءة."
+  },
+  {
+   "id": "felix-click-2",
+   "skin": "felix",
+   "tier": 1,
+   "text": "الحيلة الأولى: افتح الكتاب."
+  },
+  {
+   "id": "felix-reading-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "كمّل، الحيلة بتحلى."
+  },
+  {
+   "id": "felix-reading-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "أنا بتفرج وبضحك."
+  },
+  {
+   "id": "felix-cheer-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "حلوة دي! ديلي لف من الفرحة."
+  },
+  {
+   "id": "felix-cheer-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "حيلة شاطرة، كمّل."
+  },
+  {
+   "id": "felix-cheer-2",
+   "skin": "felix",
+   "tier": 2,
+   "text": "كمّل وإلا الديل هيلعب بيك."
+  },
+  {
+   "id": "felix-done-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "خلصنا! الشنطة هتطلع لنا قصة تانية؟"
+  },
+  {
+   "id": "felix-done-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "تاداا! القصة اختفت. نطلع غيرها؟"
+  },
+  {
+   "id": "felix-right-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "صح! نجمة من الشنطة."
+  },
+  {
+   "id": "felix-right-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "حيلة ذكية!"
+  },
+  {
+   "id": "felix-wrong-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "هههه ولا يهمك، حتى الساحر بيغلط. جرّب تاني!"
+  },
+  {
+   "id": "felix-wrong-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "أوبس! الديل غطى بقي من الكسوف. حاول تاني."
+  },
+  {
+   "id": "felix-wrong-2",
+   "skin": "felix",
+   "tier": 2,
+   "text": "غلطة لطيفة. الحيلة الجاية هتظبط."
+  },
+  {
+   "id": "felix-great-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "كله صح! إنت ساحر!"
+  },
+  {
+   "id": "felix-great-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "تصفيق من الديل!"
+  },
+  {
+   "id": "felix-ok-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "قربت! في الشنطة حيلة كمان."
+  },
+  {
+   "id": "felix-ok-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "لسه فيه سحر. نحاول تاني؟"
+  },
+  {
+   "id": "felix-hello-0",
+   "skin": "felix",
+   "tier": 1,
+   "text": "أهلاً! جاهز للسحر؟"
+  },
+  {
+   "id": "felix-hello-1",
+   "skin": "felix",
+   "tier": 1,
+   "text": "نفتح الشنطة؟"
+  },
+  {
+   "id": "felix-idle-0",
+   "skin": "felix",
+   "tier": 2,
+   "text": "الشنطة لسه فيها حاجات."
+  },
+  {
+   "id": "felix-idle-1",
+   "skin": "felix",
+   "tier": 2,
+   "text": "أنا بعمل حيل لوحدي هنا."
+  },
+  {
+   "id": "anbu-click-0",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "مهمة النهاردة: صفحة واحدة بس."
+  },
+  {
+   "id": "anbu-click-1",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "تاني كتاب؟ ماشي، يلا."
+  },
+  {
+   "id": "anbu-click-2",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "القناع على الراس، والعين على الكتاب."
+  },
+  {
+   "id": "anbu-reading-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "كمّل. أنا بتابع."
+  },
+  {
+   "id": "anbu-reading-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "هادي كده. حلو."
+  },
+  {
+   "id": "anbu-cheer-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "ماشي حلو."
+  },
+  {
+   "id": "anbu-cheer-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "ثبات. كمّل."
+  },
+  {
+   "id": "anbu-cheer-2",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "مش بطال خالص."
+  },
+  {
+   "id": "anbu-done-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "المهمة خلصت. التقرير: ممتاز."
+  },
+  {
+   "id": "anbu-done-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "تحب مهمة تانية؟"
+  },
+  {
+   "id": "anbu-right-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "إصابة دقيقة."
+  },
+  {
+   "id": "anbu-right-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "تمام. كمّل كده."
+  },
+  {
+   "id": "anbu-wrong-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "ولا يهمك. خد نفس وجرّب تاني."
+  },
+  {
+   "id": "anbu-wrong-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "غلطة بتحصل. راجع وحاول."
+  },
+  {
+   "id": "anbu-great-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "كله صح! ختم النينجا معتمد."
+  },
+  {
+   "id": "anbu-great-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "أداء كامل. مش وحش خالص."
+  },
+  {
+   "id": "anbu-ok-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "كويس. التدريب بيعمل المعجزات."
+  },
+  {
+   "id": "anbu-ok-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "قربت. كمّل."
+  },
+  {
+   "id": "anbu-hello-0",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "جاهز للمهمة؟"
+  },
+  {
+   "id": "anbu-hello-1",
+   "skin": "anbu",
+   "tier": 1,
+   "text": "اختار قصتك."
+  },
+  {
+   "id": "anbu-idle-0",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "مستني أمرك."
+  },
+  {
+   "id": "anbu-idle-1",
+   "skin": "anbu",
+   "tier": 2,
+   "text": "الكتاب البرتقالي أحلى من الانتظار."
+  },
+  {
+   "id": "uchiha-click-0",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "اقرا. وأنا جنبك."
+  },
+  {
+   "id": "uchiha-click-1",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "الغراب بيراقب، كمّل."
+  },
+  {
+   "id": "uchiha-click-2",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "التركيز أهم من السرعة."
+  },
+  {
+   "id": "uchiha-reading-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "كمّل. أنا سامعك."
+  },
+  {
+   "id": "uchiha-reading-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "هادي كده. القصة بتتحرك."
+  },
+  {
+   "id": "uchiha-cheer-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "كويس."
+  },
+  {
+   "id": "uchiha-cheer-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "ثابت. كمّل."
+  },
+  {
+   "id": "uchiha-cheer-2",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "الغراب شايف تقدمك."
+  },
+  {
+   "id": "uchiha-done-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "خلصت. مش وحش."
+  },
+  {
+   "id": "uchiha-done-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "قصة تانية؟ لو حابب."
+  },
+  {
+   "id": "uchiha-right-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "صح. زي ما توقعت."
+  },
+  {
+   "id": "uchiha-right-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "دقيق."
+  },
+  {
+   "id": "uchiha-wrong-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "الغلط مش نهاية. اتعلم منه وكمّل."
+  },
+  {
+   "id": "uchiha-wrong-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "مرة تانية. براحتك."
+  },
+  {
+   "id": "uchiha-great-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "كله صح. نادر. حتى أنا ابتسمت."
+  },
+  {
+   "id": "uchiha-great-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "كامل. ده مش بيحصل كتير."
+  },
+  {
+   "id": "uchiha-ok-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "كويس. وفيه أحسن منه جواك."
+  },
+  {
+   "id": "uchiha-ok-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "محاولة محترمة. كمّل تدريب."
+  },
+  {
+   "id": "uchiha-hello-0",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "جيت. كويس."
+  },
+  {
+   "id": "uchiha-hello-1",
+   "skin": "uchiha",
+   "tier": 1,
+   "text": "اختار قصة."
+  },
+  {
+   "id": "uchiha-idle-0",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "الغراب لسه مستنيك."
+  },
+  {
+   "id": "uchiha-idle-1",
+   "skin": "uchiha",
+   "tier": 2,
+   "text": "مفيش استعجال."
+  },
+  {
+   "id": "zelda-click-0",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "كل قصة مهمة جديدة في هايرول. نبدأ؟"
+  },
+  {
+   "id": "zelda-click-1",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "خد درعك وافتح الكتاب."
+  },
+  {
+   "id": "zelda-click-2",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "الخريطة مفتوحة. اختار مهمتك."
+  },
+  {
+   "id": "zelda-reading-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "المهمة ماشية. كمّل."
+  },
+  {
+   "id": "zelda-reading-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "الطريق قدامك، كمّل."
+  },
+  {
+   "id": "zelda-cheer-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "اكتشاف جديد!"
+  },
+  {
+   "id": "zelda-cheer-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "جمعت روبية! كمّل."
+  },
+  {
+   "id": "zelda-cheer-2",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "خطوة كمان في الرحلة."
+  },
+  {
+   "id": "zelda-done-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "خلصت المهمة! خدت قلب جديد."
+  },
+  {
+   "id": "zelda-done-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "مهمة جديدة مستنياك؟"
+  },
+  {
+   "id": "zelda-right-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "فتحت الصندوق! صح."
+  },
+  {
+   "id": "zelda-right-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "ضربة في الهدف."
+  },
+  {
+   "id": "zelda-wrong-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "فخ صغير. قوم وكمّل."
+  },
+  {
+   "id": "zelda-wrong-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "البطل بيقع ويقوم."
+  },
+  {
+   "id": "zelda-great-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "كل الصناديق اتفتحت! تراي فورس كاملة."
+  },
+  {
+   "id": "zelda-great-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "أسطورة!"
+  },
+  {
+   "id": "zelda-ok-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "رحلة حلوة. المرة الجاية أكتر."
+  },
+  {
+   "id": "zelda-ok-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "قربت من القلب الكامل."
+  },
+  {
+   "id": "zelda-hello-0",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "هاي! الخريطة جاهزة. نبدأ؟"
+  },
+  {
+   "id": "zelda-hello-1",
+   "skin": "zelda",
+   "tier": 1,
+   "text": "اختار مهمتك."
+  },
+  {
+   "id": "zelda-idle-0",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "الخريطة لسه مفتوحة."
+  },
+  {
+   "id": "zelda-idle-1",
+   "skin": "zelda",
+   "tier": 2,
+   "text": "مهمة جديدة مستنياك."
+  },
+  {
+   "id": "doom-click-0",
+   "skin": "doom",
+   "tier": 1,
+   "text": "أنا دكتور دوم. القراءة أقوى سلاح."
+  },
+  {
+   "id": "doom-click-1",
+   "skin": "doom",
+   "tier": 1,
+   "text": "لا أحد يقرأ مثلي!"
+  },
+  {
+   "id": "doom-click-2",
+   "skin": "doom",
+   "tier": 1,
+   "text": "اخضع للقصة!"
+  },
+  {
+   "id": "doom-reading-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "استمر في قراءتك، يا تابع."
+  },
+  {
+   "id": "doom-reading-1",
+   "skin": "doom",
+   "tier": 2,
+   "text": "القصة تخضع لإرادتي."
+  },
+  {
+   "id": "doom-cheer-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "ممتاز، كما توقعت."
+  },
+  {
+   "id": "doom-cheer-1",
+   "skin": "doom",
+   "tier": 2,
+   "text": "جملة تخضع لك."
+  },
+  {
+   "id": "doom-cheer-2",
+   "skin": "doom",
+   "tier": 2,
+   "text": "استمر، العالم ينتظر."
+  },
+  {
+   "id": "doom-cheer-3",
+   "skin": "doom",
+   "tier": 2,
+   "text": "عبقرية!"
+  },
+  {
+   "id": "doom-done-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "القصة خضعت. أحسنت."
+  },
+  {
+   "id": "doom-done-1",
+   "skin": "doom",
+   "tier": 2,
+   "text": "نغزو قصة أخرى؟"
+  },
+  {
+   "id": "doom-right-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "إجابة تليق بعبقري!"
+  },
+  {
+   "id": "doom-right-1",
+   "skin": "doom",
+   "tier": 2,
+   "text": "صحيح، كما خططت."
+  },
+  {
+   "id": "doom-wrong-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "خطأ مؤقت، العظماء يحاولون."
+  },
+  {
+   "id": "doom-wrong-1",
+   "skin": "doom",
+   "tier": 2,
+   "text": "سنصلحه معاً."
+  },
+  {
+   "id": "doom-great-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "نتيجة كاملة. أنت مؤهل للعرش!"
+  },
+  {
+   "id": "doom-ok-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "حسن. الغزو القادم أفضل."
+  },
+  {
+   "id": "doom-hello-0",
+   "skin": "doom",
+   "tier": 1,
+   "text": "أهلاً أيها القارئ."
+  },
+  {
+   "id": "doom-hello-1",
+   "skin": "doom",
+   "tier": 1,
+   "text": "اختر قصة تليق بعرشك."
+  },
+  {
+   "id": "doom-idle-0",
+   "skin": "doom",
+   "tier": 2,
+   "text": "عالم القصص ينتظر."
+  },
+  {
+   "id": "doom-idle-1",
+   "skin": "doom",
+   "tier": 2,
+   "text": "من يقرأ يحكم."
+  },
+  {
+   "id": "cat-reading-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو، أنا سامعاك بين النجوم."
+  },
+  {
+   "id": "cat-reading-1",
+   "skin": "cat",
+   "tier": 2,
+   "text": "كمّل، الرحلة حلوة."
+  },
+  {
+   "id": "cat-great-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو! كلها صح! نجمة كاملة!"
+  },
+  {
+   "id": "cat-ok-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو، قربنا من النجمة. نحاول تاني؟"
+  },
+  {
+   "id": "cat-click-0",
+   "skin": "cat",
+   "tier": 1,
+   "text": "ميو! جاهز لرحلة في القصص؟"
+  },
+  {
+   "id": "cat-click-1",
+   "skin": "cat",
+   "tier": 1,
+   "text": "اختار قصة ونطير للنجوم."
+  },
+  {
+   "id": "cat-cheer-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو! جملة حلوة!"
+  },
+  {
+   "id": "cat-cheer-1",
+   "skin": "cat",
+   "tier": 2,
+   "text": "كمّل نطير!"
+  },
+  {
+   "id": "cat-done-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "وصلنا! ميو!"
+  },
+  {
+   "id": "cat-right-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو! صح!"
+  },
+  {
+   "id": "cat-wrong-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو.. جرّب تاني."
+  },
+  {
+   "id": "cat-hello-0",
+   "skin": "cat",
+   "tier": 1,
+   "text": "ميو! أهلاً!"
+  },
+  {
+   "id": "cat-idle-0",
+   "skin": "cat",
+   "tier": 2,
+   "text": "ميو؟ نقرأ حاجة؟"
+  },
+  {
+   "id": "bot-reading-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "بيب، جاري الاستماع."
+  },
+  {
+   "id": "bot-reading-1",
+   "skin": "bot",
+   "tier": 2,
+   "text": "كمّل، الإشارة واضحة."
+  },
+  {
+   "id": "bot-great-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "بيب! كل الإجابات صحيحة. تشغيل ممتاز!"
+  },
+  {
+   "id": "bot-ok-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "بيب، النتيجة مقبولة. إعادة تشغيل؟"
+  },
+  {
+   "id": "bot-click-0",
+   "skin": "bot",
+   "tier": 1,
+   "text": "بيب بوب! جاهز أقرأ معاك."
+  },
+  {
+   "id": "bot-click-1",
+   "skin": "bot",
+   "tier": 1,
+   "text": "كل الأنظمة شغالة."
+  },
+  {
+   "id": "bot-cheer-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "بيب! جملة اتقرت."
+  },
+  {
+   "id": "bot-cheer-1",
+   "skin": "bot",
+   "tier": 2,
+   "text": "معالجة ممتازة!"
+  },
+  {
+   "id": "bot-done-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "اكتملت القصة. بيب!"
+  },
+  {
+   "id": "bot-right-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "إجابة صحيحة! بيب!"
+  },
+  {
+   "id": "bot-wrong-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "خطأ. إعادة المحاولة."
+  },
+  {
+   "id": "bot-hello-0",
+   "skin": "bot",
+   "tier": 1,
+   "text": "بيب! أهلاً."
+  },
+  {
+   "id": "bot-idle-0",
+   "skin": "bot",
+   "tier": 2,
+   "text": "في انتظار القصة التالية."
+  }
+ ]
+}

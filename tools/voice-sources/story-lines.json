@@ -1,0 +1,1557 @@
+{
+ "narrator_voice": "Aoede",
+ "style_narrator": "راوي دافئ وهادي بيحكي حكاية لطفل ومراهق، سرعة متوسطة، من غير مبالغة",
+ "style_dialogue": "كل جملة حوار بصوتها وبانفعال الشخصية، أقوى شوية من الراوي",
+ "count": 172,
+ "tier1": 77,
+ "items": [
+  {
+   "id": "story-her-dove-0",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان في الغابة شجرة كبيرة، وتحتها حبّ كثير.",
+   "speak": "كان في الغابة شجرة كبيرة، وتحتها حبّ كثير.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-dove-1",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "نزل عليه سرب من الحمام، ونزلت معهم حمامة اسمها المطوّقة.",
+   "speak": "نزل عليه سرب من الحمام، ونزلت معهم حمامة اسمها المطوّقة.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-dove-2",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فجأة وقع الجميع في شبكة صيّاد.",
+   "speak": "فجأة وقع الجميع في شبكة صيّاد.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-dove-3",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "صاح الحمام خائفًا وكل واحدة تحاول الطيران لوحدها.",
+   "speak": "صاح الحمام خائفًا وكل واحدة تحاول الطيران لوحدها.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-dove-4",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قالت المطوّقة: لو حاولنا كل واحدة لوحدها فلن ننجو، فلنطر كلنا معًا في نفس اللحظة.",
+   "speak": "قالت المطوّقة: لو حاولنا كل واحدة لوحدها فلن ننجو، فلنطر كلنا معًا في نفس اللحظة.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-dove-5",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "رفعت الحمامات الشبكة كلها وطارت بها بعيدًا.",
+   "speak": "رفعت الحمامات الشبكة كلها وطارت بها بعيدًا.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-dove-6",
+   "story": "her-dove",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وجدن صديقها الفأر الذي قرض الحبال، وخرجن جميعًا سالمات.",
+   "speak": "وجدن صديقها الفأر الذي قرض الحبال، وخرجن جميعًا سالمات.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-hare-0",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان في الغابة أسد قوي يخيف الحيوانات كل يوم.",
+   "speak": "كان في الغابة أسد قوي يخيف الحيوانات كل يوم.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-1",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "اجتمعت الحيوانات وقال كبيرها: «لنرسل له حيوانًا واحدًا كل يوم، فيشبع ولا يطاردنا.",
+   "speak": "اجتمعت الحيوانات وقال كبيرها: لنرسل له حيوانًا واحدًا كل يوم، فيشبع ولا يطاردنا.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-2",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» وافق الأسد، وجاء الدور على أرنب ذكي.",
+   "speak": "وافق الأسد، وجاء الدور على أرنب ذكي.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-3",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال الأرنب لنفسه: «لن أمشي بسرعة، فعندي خطة.",
+   "speak": "قال الأرنب لنفسه: لن أمشي بسرعة، فعندي خطة.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-4",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» تأخر في الطريق عمدًا، وعندما وصل كان الأسد غاضبًا جدًا وزأر: «لماذا تأخرت أيها الأرنب؟",
+   "speak": "تأخر في الطريق عمدًا، وعندما وصل كان الأسد غاضبًا جدًا وزأر: لماذا تأخرت أيها الأرنب؟",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-5",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» قال الأرنب وهو يرتجف: «يا مولاي، أسد آخر أوقفني في الطريق، وقال إنه ملك الغابة وليس أنت!",
+   "speak": "قال الأرنب وهو يرتجف: يا مولاي، أسد آخر أوقفني في الطريق، وقال إنه ملك الغابة وليس أنت!",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-6",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» غضب الأسد وصاح: «أين هو؟",
+   "speak": "غضب الأسد وصاح: أين هو؟",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-7",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "خذني إليه الآن!",
+   "speak": "خذني إليه الآن!",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-8",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» أخذ الأرنب الأسد إلى بئر عميق وقال: «هو هناك يا مولاي، بالأسفل.",
+   "speak": "أخذ الأرنب الأسد إلى بئر عميق وقال: هو هناك يا مولاي، بالأسفل.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-9",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» نظر الأسد فرأى صورته في الماء، وظنها الأسد الآخر، فزأر عليها وقفز، وسقط في البئر.",
+   "speak": "نظر الأسد فرأى صورته في الماء، وظنها الأسد الآخر، فزأر عليها وقفز، وسقط في البئر.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-10",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وعادت الغابة آمنة، وقال الأرنب للحيوانات: «العقل أقوى من القوة.",
+   "speak": "وعادت الغابة آمنة، وقال الأرنب للحيوانات: العقل أقوى من القوة.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-11",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» (الحوارات هنا من خيالنا، والحكاية من كليلة ودمنة.",
+   "speak": "(الحوارات هنا من خيالنا، والحكاية من كليلة ودمنة.",
+   "tier": 1
+  },
+  {
+   "id": "story-her-hare-12",
+   "story": "her-hare",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": ")",
+   "speak": ")",
+   "tier": 1
+  },
+  {
+   "id": "story-her-turtle-0",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "عاشت سلحفاة بجوار بحيرة تجفّ مع الأيام.",
+   "speak": "عاشت سلحفاة بجوار بحيرة تجفّ مع الأيام.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-turtle-1",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان لها صديقتان من البط.",
+   "speak": "كان لها صديقتان من البط.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-turtle-2",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قالت البطّتان: سننقلك إلى بحيرة كبيرة.",
+   "speak": "قالت البطّتان: سننقلك إلى بحيرة كبيرة.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-turtle-3",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "أمسكتا عودًا من الخشب، وقالت السلحفاة: امسكي العود بفمك ولا تتكلمي أبدًا.",
+   "speak": "أمسكتا عودًا من الخشب، وقالت السلحفاة: امسكي العود بفمك ولا تتكلمي أبدًا.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-turtle-4",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "طارت البطتان فوق القرى، وضحك الناس وقالوا: يا للعجب، سلحفاة تطير!",
+   "speak": "طارت البطتان فوق القرى، وضحك الناس وقالوا: يا للعجب، سلحفاة تطير!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-turtle-5",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "غضبت السلحفاة وأرادت أن ترد عليهم، ففتحت فمها فسقطت.",
+   "speak": "غضبت السلحفاة وأرادت أن ترد عليهم، ففتحت فمها فسقطت.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-turtle-6",
+   "story": "her-turtle",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "تعلمت أن الكلام في الوقت الغلط يكلّف كتير.",
+   "speak": "تعلمت أن الكلام في الوقت الغلط يكلّف كتير.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-0",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان نجّار يقطع خشبة كبيرة، ووضع في شقّها وتدًا صغيرًا ليفتحها.",
+   "speak": "كان نجّار يقطع خشبة كبيرة، ووضع في شقّها وتدًا صغيرًا ليفتحها.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-1",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ذهب النجار ليستريح.",
+   "speak": "ذهب النجار ليستريح.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-2",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "جاء قرد فضولي وجلس على الخشبة وأمسك الوتد.",
+   "speak": "جاء قرد فضولي وجلس على الخشبة وأمسك الوتد.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-3",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال القرد: ما هذا؟",
+   "speak": "قال القرد: ما هذا؟",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-4",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "سأشدّه!",
+   "speak": "سأشدّه!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-5",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "شدّ الوتد بقوة، فانزلق ذيله بين الخشبتين وانغلقتا عليه.",
+   "speak": "شدّ الوتد بقوة، فانزلق ذيله بين الخشبتين وانغلقتا عليه.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-6",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "صرخ القرد من الألم.",
+   "speak": "صرخ القرد من الألم.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-monkey-7",
+   "story": "her-monkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ولما عاد النجار ضحك وقال: من يتدخل فيما لا يعنيه يلقَ ما لا يرضيه.",
+   "speak": "ولما عاد النجار ضحك وقال: من يتدخل فيما لا يعنيه يلقَ ما لا يرضيه.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-0",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "باع جحا بيته لجاره، لكنه اشترط أن يبقى له مسمار واحد في الحائط.",
+   "speak": "باع جحا بيته لجاره، لكنه اشترط أن يبقى له مسمار واحد في الحائط.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-1",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وافق الجار وهو يضحك.",
+   "speak": "وافق الجار وهو يضحك.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-2",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي الصباح جاء جحا يزور مسماره، وجلس تحته.",
+   "speak": "وفي الصباح جاء جحا يزور مسماره، وجلس تحته.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-3",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي اليوم الثاني جاء ومعه ضيوفه ليعلّق عليه عباءته.",
+   "speak": "وفي اليوم الثاني جاء ومعه ضيوفه ليعلّق عليه عباءته.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-4",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال الجار: يا جحا، تعبت من الزوار!",
+   "speak": "قال الجار: يا جحا، تعبت من الزوار!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-5",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فقال جحا: أنا لم أطلب إلا المسمار.",
+   "speak": "فقال جحا: أنا لم أطلب إلا المسمار.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-nail-6",
+   "story": "her-juha-nail",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وأخيرًا فهم الجار أن الاتفاق الصغير قد يصير مشكلة كبيرة، فاشترى المسمار من جحا بمبلغ جيد.",
+   "speak": "وأخيرًا فهم الجار أن الاتفاق الصغير قد يصير مشكلة كبيرة، فاشترى المسمار من جحا بمبلغ جيد.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-donkey-0",
+   "story": "her-juha-donkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "خرج جحا مع ابنه وحماره إلى السوق.",
+   "speak": "خرج جحا مع ابنه وحماره إلى السوق.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-donkey-1",
+   "story": "her-juha-donkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "سار الاثنان بجانب الحمار، فقال الناس: ما أغباهما، عندهما حمار ولا يركبانه!",
+   "speak": "سار الاثنان بجانب الحمار، فقال الناس: ما أغباهما، عندهما حمار ولا يركبانه!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-donkey-2",
+   "story": "her-juha-donkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ركب جحا الحمار، فقال الناس: يا له من أب قاسٍ يترك ابنه يمشي!",
+   "speak": "ركب جحا الحمار، فقال الناس: يا له من أب قاسٍ يترك ابنه يمشي!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-donkey-3",
+   "story": "her-juha-donkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "نزل جحا وركب ابنه، فقال الناس: ابن لا يحترم أباه!",
+   "speak": "نزل جحا وركب ابنه، فقال الناس: ابن لا يحترم أباه!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-donkey-4",
+   "story": "her-juha-donkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ركب الاثنان معًا، فقال الناس: يا للقسوة على الحمار!",
+   "speak": "ركب الاثنان معًا، فقال الناس: يا للقسوة على الحمار!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-donkey-5",
+   "story": "her-juha-donkey",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ضحك جحا وقال لابنه: يا بني، لن نرضي كل الناس، فافعل ما تراه صوابًا.",
+   "speak": "ضحك جحا وقال لابنه: يا بني، لن نرضي كل الناس، فافعل ما تراه صوابًا.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-0",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في ليلة مظلمة، كان جحا يبحث عن شيء تحت عمود الإنارة في الشارع.",
+   "speak": "في ليلة مظلمة، كان جحا يبحث عن شيء تحت عمود الإنارة في الشارع.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-1",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "جاء جاره وسأله: ماذا تبحث يا جحا؟",
+   "speak": "جاء جاره وسأله: ماذا تبحث يا جحا؟",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-2",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال: مفتاحي ضاع.",
+   "speak": "قال: مفتاحي ضاع.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-3",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بحث الجار معه وقتًا طويلًا ولم يجدا شيئًا.",
+   "speak": "بحث الجار معه وقتًا طويلًا ولم يجدا شيئًا.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-4",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "سأله الجار: هل أنت متأكد أنك أضعته هنا؟",
+   "speak": "سأله الجار: هل أنت متأكد أنك أضعته هنا؟",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-5",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال جحا: لا، أضعته في البيت.",
+   "speak": "قال جحا: لا، أضعته في البيت.",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-6",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال الجار: وليه تبحث هنا؟",
+   "speak": "قال الجار: وليه تبحث هنا؟",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-7",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال جحا: لأن هنا نور!",
+   "speak": "قال جحا: لأن هنا نور!",
+   "tier": 2
+  },
+  {
+   "id": "story-her-juha-key-8",
+   "story": "her-juha-key",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ضحك الجار وقال: ابحث دائمًا في المكان الصحيح، لا في المكان السهل.",
+   "speak": "ضحك الجار وقال: ابحث دائمًا في المكان الصحيح، لا في المكان السهل.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-0",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في صباح يوم إجازة، عاقبت العمّة بولي ابنها توم سوير بأن يطلي سور الحوش بالجير الأبيض.",
+   "speak": "في صباح يوم إجازة، عاقبت العمّة بولي ابنها توم سوير بأن يطلي سور الحوش بالجير الأبيض.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-1",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان السور طويلًا، وكان توم حزينًا لأن أصحابه سيمرّون ويضحكون عليه.",
+   "speak": "كان السور طويلًا، وكان توم حزينًا لأن أصحابه سيمرّون ويضحكون عليه.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-2",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "جاء صديقه بن يأكل تفاحة ويسخر منه.",
+   "speak": "جاء صديقه بن يأكل تفاحة ويسخر منه.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-3",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فجأة تظاهر توم بأن الطلاء متعة كبيرة، وقال: هل كل ولد يحصل على فرصة طلاء سور؟",
+   "speak": "فجأة تظاهر توم بأن الطلاء متعة كبيرة، وقال: هل كل ولد يحصل على فرصة طلاء سور؟",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-4",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "تعجب بن وطلب أن يجرب.",
+   "speak": "تعجب بن وطلب أن يجرب.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-5",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "رفض توم أولًا، ثم وافق بعد أن أعطاه بن تفاحته.",
+   "speak": "رفض توم أولًا، ثم وافق بعد أن أعطاه بن تفاحته.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-6",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وجاء أولاد كثيرون، وكل واحد دفع شيئًا ليطلي دورًا.",
+   "speak": "وجاء أولاد كثيرون، وكل واحد دفع شيئًا ليطلي دورًا.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-7",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي آخر النهار كان السور أبيض لامعًا، وجيوب توم مليئة بالكنوز الصغيرة.",
+   "speak": "وفي آخر النهار كان السور أبيض لامعًا، وجيوب توم مليئة بالكنوز الصغيرة.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-twain-fence-8",
+   "story": "bk-twain-fence",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فهم توم أن الناس يريدون الشيء أكثر إذا ظنوا أنه صعب أو نادر.",
+   "speak": "فهم توم أن الناس يريدون الشيء أكثر إذا ظنوا أنه صعب أو نادر.",
+   "tier": 2
+  },
+  {
+   "id": "story-lol-swain-0",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في مدينة نوكسوس وُلد جيريكو سواين لعائلة نبيلة، وكانت حياته ستكون مريحة لو أراد.",
+   "speak": "في مدينة نوكسوس وُلد جيريكو سواين لعائلة نبيلة، وكانت حياته ستكون مريحة لو أراد.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-1",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "لكنه اختار الجيش.",
+   "speak": "لكنه اختار الجيش.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-2",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في ليلة قبل معركة كبيرة قال لجنوده: «ما يهمني من أي بيت جئتم.",
+   "speak": "في ليلة قبل معركة كبيرة قال لجنوده: ما يهمني من أي بيت جئتم.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-3",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "من يقف معي في الصف فهو نوكسي مثلي.",
+   "speak": "من يقف معي في الصف فهو نوكسي مثلي.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-4",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ضحك جندي شاب وقال: «حتى لو كنت من بلد آخر يا سيدي؟",
+   "speak": "ضحك جندي شاب وقال: حتى لو كنت من بلد آخر يا سيدي؟",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-5",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» أجاب سواين: «حتى لو كنت من بلد آخر.",
+   "speak": "أجاب سواين: حتى لو كنت من بلد آخر.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-6",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "القوة الحقيقية أن نقف معًا.",
+   "speak": "القوة الحقيقية أن نقف معًا.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-7",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» صار قائدًا مشهورًا، لكن الإمبراطور بومان دارك ويل كان يحارب في أماكن كثيرة ويلاحق الكنوز السحرية.",
+   "speak": "صار قائدًا مشهورًا، لكن الإمبراطور بومان دارك ويل كان يحارب في أماكن كثيرة ويلاحق الكنوز السحرية.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-8",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي معركة بلاسيديوم في إيونيا هُزم الجيش، وأصيب سواين إصابة بالغة وفقد ذراعه.",
+   "speak": "وفي معركة بلاسيديوم في إيونيا هُزم الجيش، وأصيب سواين إصابة بالغة وفقد ذراعه.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-9",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وهو بين الحياة والموت، اقترب منه غراب.",
+   "speak": "وهو بين الحياة والموت، اقترب منه غراب.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-10",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "سمع صوتًا في رأسه يقول: «سأعطيك القوة لتنقذ بلدك.",
+   "speak": "سمع صوتًا في رأسه يقول: سأعطيك القوة لتنقذ بلدك.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-11",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ارتجف سواين وهمس: «لن أكون عبدًا لأحد.",
+   "speak": "ارتجف سواين وهمس: لن أكون عبدًا لأحد.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-12",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» لكنه رأى في تلك القوة طريقًا لإنقاذ نوكسوس، فقبلها وهو ممسك بإرادته.",
+   "speak": "لكنه رأى في تلك القوة طريقًا لإنقاذ نوكسوس، فقبلها وهو ممسك بإرادته.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-13",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بعد سنوات من التحضير صار حاكم نوكسوس، وأنشأ نظامًا من ثلاثة قادة حتى لا يحكم شخص واحد وحده.",
+   "speak": "بعد سنوات من التحضير صار حاكم نوكسوس، وأنشأ نظامًا من ثلاثة قادة حتى لا يحكم شخص واحد وحده.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-14",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وسأل أحد مستشاريه: «هل ما نفعله يستحق ثمنه؟",
+   "speak": "وسأل أحد مستشاريه: هل ما نفعله يستحق ثمنه؟",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-15",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» نظر سواين من النافذة إلى المدينة وقال: «هذا هو السؤال الذي لا ينتهي.",
+   "speak": "نظر سواين من النافذة إلى المدينة وقال: هذا هو السؤال الذي لا ينتهي.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-16",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» (الحوارات هنا من خيالنا، مش من العمل.",
+   "speak": "(الحوارات هنا من خيالنا، مش من العمل.",
+   "tier": 1
+  },
+  {
+   "id": "story-lol-swain-17",
+   "story": "lol-swain",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": ")",
+   "speak": ")",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-0",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "نوبيتا ولد طيب لكنه كسول، ودرجاته ضعيفة ويقع في مشاكل كثيرة.",
+   "speak": "نوبيتا ولد طيب لكنه كسول، ودرجاته ضعيفة ويقع في مشاكل كثيرة.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-1",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في يوم يأتيه من المستقبل قط آلي أزرق اسمه دورايمون، أرسله حفيد نوبيتا ليساعده.",
+   "speak": "في يوم يأتيه من المستقبل قط آلي أزرق اسمه دورايمون، أرسله حفيد نوبيتا ليساعده.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-2",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في جيب دورايمون السحري أدوات عجيبة، مثل الباب السحري وجهاز الطيران الصغير.",
+   "speak": "في جيب دورايمون السحري أدوات عجيبة، مثل الباب السحري وجهاز الطيران الصغير.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-3",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كثيرًا ما يستخدم نوبيتا الأدوات ليهرب من التعب، فتنتهي الأمور بمشاكل أكبر.",
+   "speak": "كثيرًا ما يستخدم نوبيتا الأدوات ليهرب من التعب، فتنتهي الأمور بمشاكل أكبر.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-4",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ومع الوقت يتعلم أن الأداة لا تحل محل المجهود، وأن الصداقة الحقيقية هي التي تشجعك على أن تتحسن بنفسك.",
+   "speak": "ومع الوقت يتعلم أن الأداة لا تحل محل المجهود، وأن الصداقة الحقيقية هي التي تشجعك على أن تتحسن بنفسك.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-5",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "مشهد من خيالنا (مش من العمل): في الغرفة قال نوبيتا: «يا دورايمون، عندي امتحان بكرة ومش عارف أذاكر!",
+   "speak": "مشهد من خيالنا (مش من العمل): في الغرفة قال نوبيتا: يا دورايمون، عندي امتحان بكرة ومش عارف أذاكر!",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-6",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ضحك دورايمون وقال: «مفيش أداة تذاكر بدالك.",
+   "speak": "ضحك دورايمون وقال: مفيش أداة تذاكر بدالك.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-7",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "تعالى نذاكر سوا خطوة خطوة.",
+   "speak": "تعالى نذاكر سوا خطوة خطوة.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-8",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» فتنهد نوبيتا وقال: «طيب، بس لو تعبت هتجيبلي الدوراياكي؟",
+   "speak": "فتنهد نوبيتا وقال: طيب، بس لو تعبت هتجيبلي الدوراياكي؟",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-9",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» رد دورايمون: «اتفقنا، بعد ما تخلص أول صفحة.",
+   "speak": "رد دورايمون: اتفقنا، بعد ما تخلص أول صفحة.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-doraemon-10",
+   "story": "cart-doraemon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» وفي الليلة دي، تحت ضوء القمر، كتب نوبيتا أول صفحة بنفسه.",
+   "speak": "وفي الليلة دي، تحت ضوء القمر، كتب نوبيتا أول صفحة بنفسه.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-0",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ناروتو أوزوماكي ولد ياباني في قرية الورق المخفية.",
+   "speak": "ناروتو أوزوماكي ولد ياباني في قرية الورق المخفية.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-1",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان يعيش وحيدًا، وكثير من الناس يتجنبونه.",
+   "speak": "كان يعيش وحيدًا، وكثير من الناس يتجنبونه.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-2",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي كل يوم كان يقف أمام الجميع ويقول: «أنا سأصير الهوكاجي، وستحترمونني كلكم!",
+   "speak": "وفي كل يوم كان يقف أمام الجميع ويقول: أنا سأصير الهوكاجي، وستحترمونني كلكم!",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-3",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ضحك الأولاد، لكنه لم يتراجع.",
+   "speak": "ضحك الأولاد، لكنه لم يتراجع.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-4",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "دخل ناروتو فريقًا مع ساسكي وساكورا، ودربهم المعلم كاكاشي.",
+   "speak": "دخل ناروتو فريقًا مع ساسكي وساكورا، ودربهم المعلم كاكاشي.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-5",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في أول تدريب علّق كاكاشي جرسين وقال: «من يأخذ جرسًا ينجح.",
+   "speak": "في أول تدريب علّق كاكاشي جرسين وقال: من يأخذ جرسًا ينجح.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-6",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "لكن جرسين فقط لثلاثة!",
+   "speak": "لكن جرسين فقط لثلاثة!",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-7",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ركض ناروتو وحده فخسر.",
+   "speak": "ركض ناروتو وحده فخسر.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-8",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال له ساسكي بغضب: «أنت لا تفكر!",
+   "speak": "قال له ساسكي بغضب: أنت لا تفكر!",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-9",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» وقالت ساكورا: «توقفوا عن الشجار، لنعمل معًا.",
+   "speak": "وقالت ساكورا: توقفوا عن الشجار، لنعمل معًا.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-10",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» اتفق الثلاثة على خطة، وتعاونوا، فأمسكوا الجرسين.",
+   "speak": "اتفق الثلاثة على خطة، وتعاونوا، فأمسكوا الجرسين.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-11",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ابتسم كاكاشي وقال: «الآن فهمتم.",
+   "speak": "ابتسم كاكاشي وقال: الآن فهمتم.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-12",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الفريق أهم من الجرس.",
+   "speak": "الفريق أهم من الجرس.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-13",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ومن يومها عرف ناروتو أن القوة لا تأتي بالموهبة وحدها، بل بالتدريب كل يوم والعمل مع الفريق ورفض الاستسلام.",
+   "speak": "ومن يومها عرف ناروتو أن القوة لا تأتي بالموهبة وحدها، بل بالتدريب كل يوم والعمل مع الفريق ورفض الاستسلام.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-14",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي رحلته صار له أصدقاء كثيرون، وبدأ الناس يحترمونه بأفعاله لا بكلامه.",
+   "speak": "وفي رحلته صار له أصدقاء كثيرون، وبدأ الناس يحترمونه بأفعاله لا بكلامه.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-15",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "(الحوارات هنا من خيالنا، مش من العمل.",
+   "speak": "(الحوارات هنا من خيالنا، مش من العمل.",
+   "tier": 1
+  },
+  {
+   "id": "story-cart-naruto-16",
+   "story": "cart-naruto",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": ")",
+   "speak": ")",
+   "tier": 1
+  },
+  {
+   "id": "story-bk-babylon-0",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في مدينة بابل القديمة كان صانع الأسلحة بانسير غنيًا جدًا، وكان صديقه كوبي يتساءل: لماذا أنا أعمل كثيرًا ولا أبقي شيئًا؟",
+   "speak": "في مدينة بابل القديمة كان صانع الأسلحة بانسير غنيًا جدًا، وكان صديقه كوبي يتساءل: لماذا أنا أعمل كثيرًا ولا أبقي شيئًا؟",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-1",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ذهب إلى معلم اسمه الكاتب الحكيم وسأله.",
+   "speak": "ذهب إلى معلم اسمه الكاتب الحكيم وسأله.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-2",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "قال المعلم: ابدأ بقاعدة واحدة بسيطة.",
+   "speak": "قال المعلم: ابدأ بقاعدة واحدة بسيطة.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-3",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "من كل عشرة قطع تكسبها، احتفظ بقطعة واحدة لنفسك ولا تنفقها أبدًا.",
+   "speak": "من كل عشرة قطع تكسبها، احتفظ بقطعة واحدة لنفسك ولا تنفقها أبدًا.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-4",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "اعتبرها أول أجر تدفعه لنفسك.",
+   "speak": "اعتبرها أول أجر تدفعه لنفسك.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-5",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "استمر كوبي على ذلك أشهرًا، وبعد وقت صار عنده مبلغ صغير.",
+   "speak": "استمر كوبي على ذلك أشهرًا، وبعد وقت صار عنده مبلغ صغير.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-6",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ثم تعلم أن يضع المال ليعمل له عند أهل الخبرة، وأن يحميه من الوعود السريعة بالربح الكبير.",
+   "speak": "ثم تعلم أن يضع المال ليعمل له عند أهل الخبرة، وأن يحميه من الوعود السريعة بالربح الكبير.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-babylon-7",
+   "story": "bk-babylon",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وهكذا صار الادخار عادة، ثم صارت العادة ثروة هادئة.",
+   "speak": "وهكذا صار الادخار عادة، ثم صارت العادة ثروة هادئة.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-0",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الكتاب بيحكي عن شخص تأثر برأيين مختلفين عن الفلوس.",
+   "speak": "الكتاب بيحكي عن شخص تأثر برأيين مختلفين عن الفلوس.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-1",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بيطلع منه كذا درس بسيط.",
+   "speak": "بيطلع منه كذا درس بسيط.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-2",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الدرس الأول: اتعلم عن الفلوس بدري، لأن المدرسة نادرًا بتعلّمنا نتعامل معاها.",
+   "speak": "الدرس الأول: اتعلم عن الفلوس بدري، لأن المدرسة نادرًا بتعلّمنا نتعامل معاها.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-3",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الدرس التاني: فرّق بين الأصل والعبء.",
+   "speak": "الدرس التاني: فرّق بين الأصل والعبء.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-4",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الأصل بيحط فلوس في جيبك، والعبء بياخد منها.",
+   "speak": "الأصل بيحط فلوس في جيبك، والعبء بياخد منها.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-5",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الدرس التالت: ما تشتغلش عشان الراتب بس، فكّر كمان إزاي مهاراتك تبني حاجة بتفضل معاك.",
+   "speak": "الدرس التالت: ما تشتغلش عشان الراتب بس، فكّر كمان إزاي مهاراتك تبني حاجة بتفضل معاك.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-6",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الدرس الرابع: الخوف من الخسارة طبيعي، بس لو سيطر عليك هيمنعك تجرب.",
+   "speak": "الدرس الرابع: الخوف من الخسارة طبيعي، بس لو سيطر عليك هيمنعك تجرب.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-rich-dad-7",
+   "story": "bk-rich-dad",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الدرس الخامس: اتعلم باستمرار واسأل ناس عندها خبرة قبل ما تقرر.",
+   "speak": "الدرس الخامس: اتعلم باستمرار واسأل ناس عندها خبرة قبل ما تقرر.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-kotler-0",
+   "story": "bk-kotler",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فيليب كوتلر يُلقَّب بأبي التسويق الحديث.",
+   "speak": "فيليب كوتلر يُلقَّب بأبي التسويق الحديث.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-kotler-1",
+   "story": "bk-kotler",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فكرة كتابه الأولى أن التسويق مش مجرد إعلان أو بيع، لكنه فهم احتياجات الناس وتقديم قيمة لهم تخليهم يختاروك.",
+   "speak": "فكرة كتابه الأولى أن التسويق مش مجرد إعلان أو بيع، لكنه فهم احتياجات الناس وتقديم قيمة لهم تخليهم يختاروك.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-kotler-2",
+   "story": "bk-kotler",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بيقول إن الشركة تبدأ بسؤال: مين عميلي وإيه اللي محتاجه؟",
+   "speak": "بيقول إن الشركة تبدأ بسؤال: مين عميلي وإيه اللي محتاجه؟",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-kotler-3",
+   "story": "bk-kotler",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بعدين تقسم السوق لفئات، وتختار الفئة المناسبة، وتحدد صورة واضحة للمنتج في ذهن العميل.",
+   "speak": "بعدين تقسم السوق لفئات، وتختار الفئة المناسبة، وتحدد صورة واضحة للمنتج في ذهن العميل.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-kotler-4",
+   "story": "bk-kotler",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وبعد كده تظبط عناصر التسويق الأربعة: المنتج، السعر، المكان، والترويج.",
+   "speak": "وبعد كده تظبط عناصر التسويق الأربعة: المنتج، السعر، المكان، والترويج.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-kotler-5",
+   "story": "bk-kotler",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وفي النهاية، العلاقة الطويلة مع العميل أهم من بيعة واحدة.",
+   "speak": "وفي النهاية، العلاقة الطويلة مع العميل أهم من بيعة واحدة.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-idris-0",
+   "story": "bk-idris",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "عبد الكريم فلاح بسيط في قرية مصرية.",
+   "speak": "عبد الكريم فلاح بسيط في قرية مصرية.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-idris-1",
+   "story": "bk-idris",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بعد صلاة العشاء يمشي في الزقاق وهو غاضب ويشتم الأولاد اللي بيضايقوه.",
+   "speak": "بعد صلاة العشاء يمشي في الزقاق وهو غاضب ويشتم الأولاد اللي بيضايقوه.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-idris-2",
+   "story": "bk-idris",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بيفكر إنه عايز يقضي ليلة حلوة يرتاح فيها بعيد عن الهم، بس يكتشف إنه مفيش في جيبه ولا قرش.",
+   "speak": "بيفكر إنه عايز يقضي ليلة حلوة يرتاح فيها بعيد عن الهم، بس يكتشف إنه مفيش في جيبه ولا قرش.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-idris-3",
+   "story": "bk-idris",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بيفكر في فقره وفي كثرة الأولاد في بيته وبيوت جيرانه.",
+   "speak": "بيفكر في فقره وفي كثرة الأولاد في بيته وبيوت جيرانه.",
+   "tier": 2
+  },
+  {
+   "id": "story-bk-idris-4",
+   "story": "bk-idris",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "القصة بتعرض لحظة إنسانية بسيطة بتكشف حياة الفقراء، وإن أرخص ليلة هي اللي الفقير يقدر عليها.",
+   "speak": "القصة بتعرض لحظة إنسانية بسيطة بتكشف حياة الفقراء، وإن أرخص ليلة هي اللي الفقير يقدر عليها.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-icarus-0",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في جزيرة كريت كان الصانع الماهر ديدالوس محبوسًا هو وابنه إيكاروس.",
+   "speak": "في جزيرة كريت كان الصانع الماهر ديدالوس محبوسًا هو وابنه إيكاروس.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-1",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "نظر ديدالوس إلى الطيور وقال لنفسه: «إذا كان الجو لهم، فلماذا لا يكون لنا؟",
+   "speak": "نظر ديدالوس إلى الطيور وقال لنفسه: إذا كان الجو لهم، فلماذا لا يكون لنا؟",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-2",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» جمع الريش وربطه بالشمع، وصنع جناحين له وجناحين لابنه.",
+   "speak": "جمع الريش وربطه بالشمع، وصنع جناحين له وجناحين لابنه.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-3",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ثم وقف أمام ابنه وقال: «يا بني، لا تطر منخفضًا فيبلل البحر ريشك، ولا ترتفع كثيرًا فتذيب الشمس الشمع.",
+   "speak": "ثم وقف أمام ابنه وقال: يا بني، لا تطر منخفضًا فيبلل البحر ريشك، ولا ترتفع كثيرًا فتذيب الشمس الشمع.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-4",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "سر خلفي ولا تبتعد.",
+   "speak": "سر خلفي ولا تبتعد.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-5",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ابتسم إيكاروس وقال: «حاضر يا أبي، لن أنسى.",
+   "speak": "ابتسم إيكاروس وقال: حاضر يا أبي، لن أنسى.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-6",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» ثم طار الاثنان فوق البحر، وصاح إيكاروس فرحًا: «انظر يا أبي، أنا أطير!",
+   "speak": "ثم طار الاثنان فوق البحر، وصاح إيكاروس فرحًا: انظر يا أبي، أنا أطير!",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-7",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "أنا أطير!",
+   "speak": "أنا أطير!",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-8",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» نسي الولد النصيحة وارتفع أعلى وأعلى نحو الشمس.",
+   "speak": "نسي الولد النصيحة وارتفع أعلى وأعلى نحو الشمس.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-9",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "صرخ الأب من بعيد: «إيكاروس!",
+   "speak": "صرخ الأب من بعيد: إيكاروس!",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-10",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "انزل!",
+   "speak": "انزل!",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-11",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "الشمس حارة!",
+   "speak": "الشمس حارة!",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-12",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» لكن الصوت لم يصل.",
+   "speak": "لكن الصوت لم يصل.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-13",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ذاب الشمع وتساقط الريش، فسقط إيكاروس في البحر، وأنقذه الصيادون.",
+   "speak": "ذاب الشمع وتساقط الريش، فسقط إيكاروس في البحر، وأنقذه الصيادون.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-14",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "بكى الأب وقال: «النصيحة كانت تحميك يا بني.",
+   "speak": "بكى الأب وقال: النصيحة كانت تحميك يا بني.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-15",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "» وتعلم الابن أن الحماس يحتاج إلى عقل.",
+   "speak": "وتعلم الابن أن الحماس يحتاج إلى عقل.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-16",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "(الحوارات هنا من خيالنا، والأسطورة قديمة.",
+   "speak": "(الحوارات هنا من خيالنا، والأسطورة قديمة.",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-icarus-17",
+   "story": "myth-icarus",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": ")",
+   "speak": ")",
+   "tier": 1
+  },
+  {
+   "id": "story-myth-thor-0",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "استيقظ ثور، إله الرعد، فوجد أن مطرقته السحرية اختفت.",
+   "speak": "استيقظ ثور، إله الرعد، فوجد أن مطرقته السحرية اختفت.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-1",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "غضب كثيرًا وقال لصديقه لوكي: بدونها لن يخاف مني العمالقة!",
+   "speak": "غضب كثيرًا وقال لصديقه لوكي: بدونها لن يخاف مني العمالقة!",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-2",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "ذهب لوكي يبحث، وعرف أن ملك العمالقة هو من أخذها وخبّأها، وطلب أن تتزوجه الإلهة فريا مقابل المطرقة.",
+   "speak": "ذهب لوكي يبحث، وعرف أن ملك العمالقة هو من أخذها وخبّأها، وطلب أن تتزوجه الإلهة فريا مقابل المطرقة.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-3",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "رفضت فريا.",
+   "speak": "رفضت فريا.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-4",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "فكر الآلهة في خطة طريفة: يلبس ثور ثوب العروس ووجهه مغطى، ويذهب مع لوكي إلى العمالقة.",
+   "speak": "فكر الآلهة في خطة طريفة: يلبس ثور ثوب العروس ووجهه مغطى، ويذهب مع لوكي إلى العمالقة.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-5",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "في الوليمة أكل العريس الكثير، فتعجب الملك.",
+   "speak": "في الوليمة أكل العريس الكثير، فتعجب الملك.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-6",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وعندما أحضروا المطرقة لتبارك العروس، أمسكها ثور وضحك وأعادها إلى مكانها.",
+   "speak": "وعندما أحضروا المطرقة لتبارك العروس، أمسكها ثور وضحك وأعادها إلى مكانها.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-thor-7",
+   "story": "myth-thor",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "وانتصر الآلهة بالحيلة وروح الدعابة.",
+   "speak": "وانتصر الآلهة بالحيلة وروح الدعابة.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-0",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "كان رع، إله الشمس، أقوى الآلهة لأن له اسمًا سريًا لا يعرفه أحد.",
+   "speak": "كان رع، إله الشمس، أقوى الآلهة لأن له اسمًا سريًا لا يعرفه أحد.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-1",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "أرادت إيزيس، الذكية، أن تعرف هذا الاسم لتساعد الناس.",
+   "speak": "أرادت إيزيس، الذكية، أن تعرف هذا الاسم لتساعد الناس.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-2",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "رأت أن رع كبر وصار يسيل منه الماء، فأخذت قطرة منه وصنعت منها ثعبانًا صغيرًا وتركته في طريقه.",
+   "speak": "رأت أن رع كبر وصار يسيل منه الماء، فأخذت قطرة منه وصنعت منها ثعبانًا صغيرًا وتركته في طريقه.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-3",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "لدغ الثعبان رع فتألم كثيرًا ولم يستطع أحد علاجه.",
+   "speak": "لدغ الثعبان رع فتألم كثيرًا ولم يستطع أحد علاجه.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-4",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "جاءت إيزيس وقالت: أستطيع أن أشفيك، لكن أحتاج إلى اسمك السري.",
+   "speak": "جاءت إيزيس وقالت: أستطيع أن أشفيك، لكن أحتاج إلى اسمك السري.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-5",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "أعطاها الاسم بعد أن اشتد عليه الألم.",
+   "speak": "أعطاها الاسم بعد أن اشتد عليه الألم.",
+   "tier": 2
+  },
+  {
+   "id": "story-myth-isis-6",
+   "story": "myth-isis",
+   "role": "narrator",
+   "voice": "Aoede",
+   "text": "عالجته إيزيس، وصارت تعرف سرًا كبيرًا، واستخدمته في حماية الناس.",
+   "speak": "عالجته إيزيس، وصارت تعرف سرًا كبيرًا، واستخدمته في حماية الناس.",
+   "tier": 2
+  }
+ ]
+}
