@@ -21,7 +21,7 @@
   const settings = () => (typeof state !== 'undefined' && state.settings) || {};
   const profile = () => SKIN_VOICES[document.documentElement.dataset.skin || settings().skin] || SKIN_VOICES.hikma;
   let token = 0, audio = null, audioUrl = null, capFn = () => 1;
-  let cloudDownUntil = 0;
+  let cloudDownUntil = Number(localStorage.getItem('hikma-cloud-down') || 0); // الحد المجاني للصوت السحابي صغير (10 طلبات في اليوم)، فلما يخلص بنوقف الطلبات ساعات
   const cloudAllowed = () => navigator.onLine && Date.now() > cloudDownUntil && window.hikmaBackendHealth?.integrations?.speech === 'configured' && (settings().voiceSource || 'cloud') !== 'device' && typeof window.hikmaCloudBlob === 'function';
 
   function stop() {
@@ -87,6 +87,10 @@
   }
 
   // ------- الدالة الرئيسية -------
+  // مقاطع صوت جاهزة (اتسجّلت مرة واحدة بأصوات الشخصيات): لو النص مطابق لسطر معروف بنشغّل الملف من غير أي طلب للسيرفر
+  let clips = null;
+  fetch('assets/voice/manifest.json').then(r => r.ok ? r.json() : null).then(j => { clips = j; }).catch(() => {});
+  const clipFor = clean => { if (!clips) return null; const id = clips[document.documentElement.dataset.skin || settings().skin || 'hikma']?.[clean]; return id ? 'assets/voice/' + id + '.mp3' : null; };
   function speak(text, opts = {}) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (!clean) return false;
@@ -101,7 +105,18 @@
       if (lang === 'ar' && piperAllowed()) { speakPiper(clean, {rate, onend: opts.onend}).then(ok => { if (!ok && (my === token || opts.queue)) speakDevice(clean, {...opts, lang, rate}); }); return; }
       speakDevice(clean, {...opts, lang, rate});
     };
+    const clipUrl = opts.lang === 'en' ? null : clipFor(clean);
+    if (clipUrl) {
+      fetch(clipUrl).then(r => { if (!r.ok) throw new Error('clip'); return r.blob(); }).then(async blob => {
+        if (my !== token && !opts.queue) return;
+        if (opts.maxAgeMs && Date.now() - startedAt > opts.maxAgeMs) return;
+        await playBlob(blob, my, 1, opts.onend);
+      }).catch(() => { if (my === token || opts.queue) { if (cloudAllowed()) speakCloud(); else fallback(); } });
+      return true;
+    }
     if (!cloudAllowed()) { fallback(); return true; }
+    return speakCloud();
+    function speakCloud() {
     const timer = setTimeout(() => { if (my === token && !audio) { token++; fallback(); } }, opts.maxWaitMs || 7000);
     window.hikmaCloudBlob(clean, lang, p.voice).then(async blob => {
       clearTimeout(timer);
@@ -110,10 +125,11 @@
       await playBlob(blob, my, rate, opts.onend);
     }).catch(err => {
       clearTimeout(timer);
-      if (/demo|quota|429|503|502/.test(String(err?.message || err?.code || ''))) cloudDownUntil = Date.now() + 60000;
+      if (/demo|quota|429|503|502/.test(String(err?.message || err?.code || ''))) { cloudDownUntil = Date.now() + (/quota|429|speech_provider_failed|unavailable/i.test(String(err?.message || err?.code || '')) ? 3 * 3600000 : 60000); try { localStorage.setItem('hikma-cloud-down', String(cloudDownUntil)); } catch {} }
       if (my === token || opts.queue) fallback();
     });
     return true;
+    }
   }
 
   // تجهيز السطور الثابتة لكل شخصية (بتتخزّن مرة واحدة)

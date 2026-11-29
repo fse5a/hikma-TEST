@@ -14,7 +14,7 @@
   })();
   // تحديث قصص اتحسّنت (فيها أحداث وحوار): بنبدّل النص القديم المحفوظ عند المستخدم بالنص الجديد
   (function refreshImprovedStories() {
-    ['lol-swain', 'cart-naruto'].forEach(id => {
+    ['lol-swain', 'cart-naruto', 'myth-icarus', 'her-hare'].forEach(id => {
       const h = D.heritage.find(x => x.id === id), s = state.stories.find(x => x.id === id);
       if (h && s && s.text !== h.text && /الحوارات هنا من خيالنا/.test(h.text) && !/الحوارات هنا من خيالنا/.test(s.text)) { s.text = h.text; s.progress = 0; save(); }
     });

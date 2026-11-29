@@ -38,8 +38,10 @@
     }, 2800 + Math.random() * 3200);
   }
   // الأوضاع التانية بتتحمّل بعد ما الصفحة تهدا، علشان الفتح يبقى أسرع
-  ['neutral', 'happy', 'thoughtful', 'reading'].forEach(n => { const i = new Image(); i.src = P(n); });
-  setTimeout(() => POSES.forEach(n => { const i = new Image(); i.src = P(n); }), 6000);
+  // الصور بتتحمّل بس لما السكن بومة، والباقي بعد ما الصفحة تهدا (كان بيحمّل كل البوم حتى لو السكن شخصية تانية)
+  const owlSkin = () => (document.documentElement.dataset.skin || 'hikma') === 'hikma';
+  setTimeout(() => { if (owlSkin()) ['neutral', 'happy', 'thoughtful', 'reading'].forEach(n => { const i = new Image(); i.src = P(n); }); }, 800);
+  setTimeout(() => { if (owlSkin()) POSES.forEach(n => { const i = new Image(); i.src = P(n); }); }, 12000);
   const skinIsHikma = () => (root.dataset.skin || 'hikma') === 'hikma';
   new MutationObserver(() => { if (skinIsHikma()) paint(pose); }).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-skin']});
   const HXon = (n, f) => window.HX?.on ? window.HX.on(n, f) : null;

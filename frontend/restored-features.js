@@ -1629,7 +1629,7 @@
   }
   window.hikmaPauseReading = pauseReading;
   // قراءة بعدة أصوات: الراوي بصوت الشخصية والحوار (اللي بين « ») بصوت تاني. للقصص اللي فيها حوار بس، ومن الأصوات المجانية الموجودة.
-  const DIALOGUE_VOICE = {'cart-naruto': 'Puck', 'lol-swain': 'Charon'};
+  const DIALOGUE_VOICE = {'cart-naruto': 'Puck', 'lol-swain': 'Charon', 'myth-icarus': 'Orus', 'her-hare': 'Puck'};
   function voiceChunks(text, narrator, storyId) {
     const dv = DIALOGUE_VOICE[storyId];
     if (!dv || lang !== 'ar' || dv === narrator || !/«[^»]+»/.test(text)) return splitSpeechChunks(text).map(c => ({chunk: c, voice: narrator}));
