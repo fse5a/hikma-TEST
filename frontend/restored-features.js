@@ -1638,6 +1638,7 @@
   const squash = t => String(t || '').replace(/[\s«»"]/g, '');
   function storyClipSegs(storyId, text) {
     if (lang !== 'ar' || !storyClipMap || !storyClipMap[storyId]) return null;
+    try { if (localStorage.getItem('hikma-no-story-clips')) return null; } catch {}
     const k = squash(text); const hit = storyClipMap[storyId].find(e => e.k === k);
     return hit ? hit.s : null;
   }

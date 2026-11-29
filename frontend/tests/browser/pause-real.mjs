@@ -18,7 +18,7 @@ async function setup(mode, delay = 0) {
     if (window.speechSynthesis) { speechSynthesis.speak = () => { window.__dev.speak++; }; speechSynthesis.cancel = () => { window.__dev.cancel++; }; }
     const P = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__aud.includes(this)) window.__aud.push(this); return P.apply(this, arguments); };
   });
-  await page.reload(); await page.waitForTimeout(800);
+  await page.evaluate(() => localStorage.setItem('hikma-no-story-clips', '1')); await page.reload(); await page.waitForTimeout(800);
   await page.evaluate(() => { window.hikmaBackendHealth = {integrations: {speech: 'configured'}}; state.settings.voiceSource = 'cloud'; });
   await page.getByText('اقرأ القصة').nth(1).click(); await page.waitForTimeout(800);
   return {page, ctx, errs};

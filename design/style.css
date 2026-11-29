@@ -1110,3 +1110,7 @@ html[data-skin][data-hc=off][data-theme=dark] .dialog input, html[data-skin][dat
 @media (max-width: 760px) { .reader-grid { grid-template-columns: 1fr; } .reading-text { font-size: 22px; padding: 18px; } :root[data-mode=kids] .reading-text { font-size: 24px; } .reader-grid .voice-panel { max-height: none; } }
 .reader-grid .rate-presets { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 4px !important; }
 .reader-grid .rate-presets .button { width: auto; margin: 0; padding: 8px 2px; font-size: 12px; white-space: nowrap; min-width: 0; }
+
+/* رسومات القصص المرسومة */
+.story-scene-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin: 0 0 10px; background: rgba(128, 128, 128, .12); }
+.story-scene-hero { display: block; width: 100%; max-height: 240px; object-fit: cover; border-radius: 14px; margin: 0 0 12px; background: rgba(128, 128, 128, .12); }

@@ -3,6 +3,7 @@ import {launch, newPage, ok, summary, startServer} from './helpers.mjs';
 const stop = await startServer(); const browser = await launch();
 const {page, errs} = await newPage(browser, {w: 1100, h: 800, seed: {activated: true, age: 'o16', a11y: false, skin: 'hikma', theme: 'light'}});
 function wav(sec) { const sr = 8000, n = sr * sec, b = Buffer.alloc(44 + n); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40); b.fill(128, 44); return b.toString('base64'); }
+await page.evaluate(() => localStorage.setItem('hikma-no-story-clips', '1')); await page.reload(); await page.waitForTimeout(1200);
 let calls = 0;
 await page.route('**/api/**', async route => {
   const u = route.request().url();
