@@ -1649,10 +1649,11 @@
         return fetchSpeechChunk(chunk, voice, configuredProvider, offline, chunkStart);
       });
       // نجهّز الجملتين الجاية في الخلفية علشان مفيش وقفة بين الجمل
-      if (!offline) for (let k = 1; k <= 2; k++) {
-        const nextText = lines[lineIndex + k];
-        if (nextText) splitSpeechChunks(nextText).forEach(c => fetchSpeechChunk(c, voice, configuredProvider, false, 0).catch(() => {}));
-      }
+      // لحد 5 جمل قدّام (أو حوالي 700 حرف)، أول اتنين فورًا والباقي بفاصل صغير علشان الخدمة المجانية ما تتخنقش
+      if (!offline) { let ahead = 0, n = 0; for (let k = 1; k <= 5 && ahead < 700; k++) {
+        const nextText = lines[lineIndex + k]; if (!nextText) break; ahead += nextText.length;
+        splitSpeechChunks(nextText).forEach(c => { const d = Math.max(0, n++ - 1) * 700; setTimeout(() => { if (myToken === naturalToken) fetchSpeechChunk(c, voice, configuredProvider, false, 0).catch(() => {}); }, d); });
+      } }
       items.forEach(it => it.catch(() => {}));
       await items[0];
       if (myToken !== naturalToken) return; // اليوزر وقّف القراءة وإحنا بنجهّز الصوت
