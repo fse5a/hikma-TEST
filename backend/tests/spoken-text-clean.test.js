@@ -48,5 +48,5 @@ test('no provider or client file contains a spoken instruction prefix', () => {
 });
 
 test('audio cache key changed so audio made with the old prompt is never reused', () => {
-  assert.match(readFileSync(new URL('../lib/audio-cache.js', import.meta.url), 'utf8'), /v2-clean-prompt/);
+  assert.match(readFileSync(new URL('../lib/audio-cache.js', import.meta.url), 'utf8'), /v3-audio-quality/);
 });

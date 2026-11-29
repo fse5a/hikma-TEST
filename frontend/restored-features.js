@@ -1447,7 +1447,7 @@
 
   // بيولّد مفتاح تخزين الصوت
   async function speechCacheKey(provider, voice, language, text) {
-    const payload = JSON.stringify(['v2-clean-prompt', provider, voice, language, text, settings.rate, settings.pitch]);
+    const payload = JSON.stringify(['v3-audio-quality', provider, voice, language, text, settings.rate, settings.pitch]);
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
     return `speech-${[...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('')}`;
   }

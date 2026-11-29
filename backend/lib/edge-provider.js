@@ -345,7 +345,7 @@ function synthesizeEdge({text, language, voice, rate, pitch}, timeoutMs = 20000)
   });
   const date = new Date().toString();
   const configMessage = `Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\nX-Timestamp:${date}\r\n\r\n` +
-    JSON.stringify({context: {synthesis: {audio: {metadataoptions: {sentenceBoundaryEnabled: 'false', wordBoundaryEnabled: 'true'}, outputFormat: 'audio-24khz-48kbitrate-mono-mp3'}}}});
+    JSON.stringify({context: {synthesis: {audio: {metadataoptions: {sentenceBoundaryEnabled: 'false', wordBoundaryEnabled: 'true'}, outputFormat: 'audio-24khz-96kbitrate-mono-mp3'}}}});
   const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>` +
     `<voice name='${voiceName}'><prosody pitch='${pitchHz}' rate='${ratePct}' volume='+0%'>${escapeXml(text)}</prosody></voice></speak>`;
   const ssmlMessage = `Content-Type:application/ssml+xml\r\nPath:ssml\r\nX-RequestId:${connectId}\r\nX-Timestamp:${date}\r\n\r\n${ssml}`;
