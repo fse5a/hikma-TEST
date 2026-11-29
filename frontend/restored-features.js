@@ -1628,6 +1628,21 @@
     $('#readerMessage').textContent = 'القراءة واقفة. اضغط للمتابعة.';
   }
   window.hikmaPauseReading = pauseReading;
+  // قراءة بعدة أصوات: الراوي بصوت الشخصية والحوار (اللي بين « ») بصوت تاني. للقصص اللي فيها حوار بس، ومن الأصوات المجانية الموجودة.
+  const DIALOGUE_VOICE = {'cart-naruto': 'Puck', 'lol-swain': 'Charon'};
+  function voiceChunks(text, narrator, storyId) {
+    const dv = DIALOGUE_VOICE[storyId];
+    if (!dv || lang !== 'ar' || dv === narrator || !/«[^»]+»/.test(text)) return splitSpeechChunks(text).map(c => ({chunk: c, voice: narrator}));
+    const out = []; let last = 0;
+    for (const m of text.matchAll(/«[^»]+»/g)) {
+      if (m.index > last) splitSpeechChunks(text.slice(last, m.index)).forEach(c => out.push({chunk: c, voice: narrator}));
+      splitSpeechChunks(m[0]).forEach(c => out.push({chunk: c, voice: dv}));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) splitSpeechChunks(text.slice(last)).forEach(c => out.push({chunk: c, voice: narrator}));
+    return out.filter(x => /\S/.test(x.chunk));
+  }
+  window.__hikmaVoiceChunks = voiceChunks;
   async function speakNaturally() {
     if (!story) return;
     const myToken = ++naturalToken; naturalPending = true;
@@ -1635,7 +1650,8 @@
     const selectedVoice = settings.voiceSource.startsWith('friend:') ? settings.voiceSource.slice(7) : '';
     const voice = selectedVoice || window.HikmaSpeak?.skinVoice?.() || (lang === 'ar' ? 'neural-ar' : 'neural-en');
     const sourceText = lines[lineIndex] || story.text;
-    const chunks = splitSpeechChunks(sourceText);
+    const vchunks = voiceChunks(sourceText, voice, story.id);
+    const chunks = vchunks.map(x => x.chunk);
     const speechHealth = window.hikmaBackendHealth?.integrations?.speech;
     const configuredProvider = window.hikmaBackendHealth?.providers?.speech || 'worker';
     const offline = !navigator.onLine;
@@ -1643,16 +1659,16 @@
     cloudStatus(offline ? 'بلا اتصال: سيُستخدم الصوت المحفوظ إن وُجد، وإلا صوت الجهاز.' : workerConfigured ? 'جارٍ تجهيز الصوت...' : 'جارٍ التحقق من الصوت الخلفي...');
     try {
       let searchFrom = 0;
-      const items = chunks.map(chunk => {
+      const items = vchunks.map(({chunk, voice: cv}) => {
         const chunkStart = Math.max(0, sourceText.indexOf(chunk, searchFrom));
         searchFrom = chunkStart + chunk.length;
-        return fetchSpeechChunk(chunk, voice, configuredProvider, offline, chunkStart);
+        return fetchSpeechChunk(chunk, cv, configuredProvider, offline, chunkStart);
       });
       // نجهّز الجملتين الجاية في الخلفية علشان مفيش وقفة بين الجمل
       // لحد 5 جمل قدّام (أو حوالي 700 حرف)، أول اتنين فورًا والباقي بفاصل صغير علشان الخدمة المجانية ما تتخنقش
       if (!offline) { let ahead = 0, n = 0; for (let k = 1; k <= 5 && ahead < 700; k++) {
         const nextText = lines[lineIndex + k]; if (!nextText) break; ahead += nextText.length;
-        splitSpeechChunks(nextText).forEach(c => { const d = Math.max(0, n++ - 1) * 700; setTimeout(() => { if (myToken === naturalToken) fetchSpeechChunk(c, voice, configuredProvider, false, 0).catch(() => {}); }, d); });
+        voiceChunks(nextText, voice, story.id).forEach(({chunk: c, voice: cv}) => { const d = Math.max(0, n++ - 1) * 700; setTimeout(() => { if (myToken === naturalToken) fetchSpeechChunk(c, cv, configuredProvider, false, 0).catch(() => {}); }, d); });
       } }
       items.forEach(it => it.catch(() => {}));
       await items[0];
