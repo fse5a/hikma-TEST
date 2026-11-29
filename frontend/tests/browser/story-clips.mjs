@@ -16,7 +16,8 @@ const man = JSON.parse(fs.readFileSync(new URL('../../assets/voice/stories.json'
 for (const segs of Object.values(man)) for (const e of segs) for (const [id] of e.s) ok(fs.existsSync(new URL(`../../assets/voice/${id}.mp3`, import.meta.url)), 'file ' + id);
 console.log(JSON.stringify(r).slice(0, 600));
 ok(r.stories >= 11, 'stories found ' + r.stories);
-ok(r.hit > 0, 'some paragraphs matched');
+ok(r.hit === r.paras, 'every library paragraph has a clip: ' + r.hit + '/' + r.paras);
+ok(h.hit === h.t, 'every heritage sentence has a clip: ' + h.hit + '/' + h.t);
 const reqs = []; page.on('request', q => reqs.push(q.url()));
 await page.route('**/api/**', route => route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify({ok: true, mode: 'production', integrations: {speech: 'configured'}})}));
 await page.evaluate(() => { window.hikmaBackendHealth = {integrations: {speech: 'configured'}}; state.settings.voiceSource = 'cloud'; chooseStory('cart-naruto'); });

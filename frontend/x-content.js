@@ -18,6 +18,7 @@
       const h = D.heritage.find(x => x.id === id), s = state.stories.find(x => x.id === id);
       if (h && s && s.text !== h.text && /الحوارات هنا من خيالنا/.test(h.text) && !/الحوارات هنا من خيالنا/.test(s.text)) { s.text = h.text; s.progress = 0; save(); }
     });
+    ['lol-swain', 'cart-naruto', 'myth-icarus', 'her-hare'].forEach(id => { const s = state.stories.find(x => x.id === id); if (s && /(الحوارات هنا من خيالنا[^)]*?)\.\)/.test(s.text)) { s.text = s.text.replace(/(الحوارات هنا من خيالنا[^)]*?)\.\)/, '$1)'); save(); } });
   })();
   function seedRealStories() {
     // لو المكتبة فاضية نرجّع القصص الجاهزة دايمًا (حتى لو العلامة متسجلة)
