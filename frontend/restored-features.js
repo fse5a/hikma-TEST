@@ -1545,6 +1545,8 @@
     const k = `${voice}|${lang}|${chunk}`;
     if (!speechInflight.has(k)) {
       const pr = (async () => {
+        const clipId = lang === 'ar' ? clipByChunk.get(chunk) : null;
+        if (clipId) { try { const r = await fetch('assets/voice/' + clipId + '.mp3'); if (r.ok) return {blob: await r.blob(), words: null, text: chunk}; } catch {} }
         let cachedEntry = null;
         for (const providerName of [configuredProvider, 'edge']) {
           if (cachedEntry) break;
@@ -1611,7 +1613,7 @@
           prewarmed.add(st.id);
           const first = window.hikmaReader.lines?.[window.hikmaReader.lineIndex ?? 0];
           const voice = window.HikmaSpeak?.skinVoice?.() || (lang === 'ar' ? 'neural-ar' : 'neural-en');
-          if (first) setTimeout(() => splitSpeechChunks(first).forEach(c => fetchSpeechChunk(c, voice, window.hikmaBackendHealth?.providers?.speech || 'worker', false, 0).catch(() => {})), 300);
+          if (first) setTimeout(() => voiceChunks(first, voice, st.id).forEach(({chunk: c, voice: cv}) => fetchSpeechChunk(c, cv, window.hikmaBackendHealth?.providers?.speech || 'worker', false, 0).catch(() => {})), 300);
         }
       } catch {}
       return out;
@@ -1630,7 +1632,19 @@
   window.hikmaPauseReading = pauseReading;
   // قراءة بعدة أصوات: الراوي بصوت الشخصية والحوار (اللي بين « ») بصوت تاني. للقصص اللي فيها حوار بس، ومن الأصوات المجانية الموجودة.
   const DIALOGUE_VOICE = {'cart-naruto': 'Puck', 'lol-swain': 'Charon', 'myth-icarus': 'Orus', 'her-hare': 'Puck'};
+  // قصص بصوت جاهز: لو الفقرة مطابقة لملف مسجّل بنشغّل الملفات بالترتيب من غير أي طلب للسيرفر
+  let storyClipMap = null; const clipByChunk = new Map();
+  fetch('assets/voice/stories.json').then(r => r.ok ? r.json() : null).then(j => { storyClipMap = j; }).catch(() => {});
+  const squash = t => String(t || '').replace(/[\s«»"]/g, '');
+  function storyClipSegs(storyId, text) {
+    if (lang !== 'ar' || !storyClipMap || !storyClipMap[storyId]) return null;
+    const k = squash(text); const hit = storyClipMap[storyId].find(e => e.k === k);
+    return hit ? hit.s : null;
+  }
+  window.__hikmaStoryClipSegs = storyClipSegs;
   function voiceChunks(text, narrator, storyId) {
+    const segs = storyClipSegs(storyId, text);
+    if (segs) return segs.map(([id, t]) => { clipByChunk.set(t, id); return {chunk: t, voice: narrator}; });
     const dv = DIALOGUE_VOICE[storyId];
     if (!dv || lang !== 'ar' || dv === narrator || !/«[^»]+»/.test(text)) return splitSpeechChunks(text).map(c => ({chunk: c, voice: narrator}));
     const out = []; let last = 0;
@@ -1666,7 +1680,7 @@
       });
       // نجهّز الجملتين الجاية في الخلفية علشان مفيش وقفة بين الجمل
       // لحد 5 جمل قدّام (أو حوالي 700 حرف)، أول اتنين فورًا والباقي بفاصل صغير علشان الخدمة المجانية ما تتخنقش
-      if (!offline) { let ahead = 0, n = 0; for (let k = 1; k <= 5 && ahead < 700; k++) {
+      if (!offline) { let ahead = 0, n = 0; for (let k = 1; k <= 2 && ahead < 500; k++) {
         const nextText = lines[lineIndex + k]; if (!nextText) break; ahead += nextText.length;
         voiceChunks(nextText, voice, story.id).forEach(({chunk: c, voice: cv}) => { const d = Math.max(0, n++ - 1) * 700; setTimeout(() => { if (myToken === naturalToken) fetchSpeechChunk(c, cv, configuredProvider, false, 0).catch(() => {}); }, d); });
       } }
