@@ -40,6 +40,7 @@
     const p = PERS[s] || {delay: 0, hold: 1};
     const c = opts.old ? {set: 'o', e: expr} : choose(s, expr);
     const run = () => {
+      if (skin() !== s) return; // السكن اتغيّر وإحنا مستنيين: منعرضش تعبير الشخصية القديمة
       const u = url(s, c.e, c.set), u2 = url(s, c.e, 'o');
       targets().forEach(el => { el.onerror = () => { el.onerror = null; el.src = u2; }; el.src = u; });
       current = c.e; last = c.set + ':' + c.e; clearTimeout(timer); timer = setTimeout(restore, (ms || 2500) * p.hold);
@@ -56,7 +57,7 @@
   let idleN = 0;
   function idleLoop() { setTimeout(() => { if (idleOk() && SKINS.includes(skin())) show(IDLE[idleN++ % IDLE.length], 2200); idleLoop(); }, 22000 + Math.random() * 14000); }
   if (!navigator.webdriver || localStorage.getItem('hikma-force-idle')) idleLoop();
-  new MutationObserver(preload).observe(root, {attributes: true, attributeFilter: ['data-skin']});
+  new MutationObserver(() => { clearTimeout(timer); clearTimeout(wait); current = ''; preload(); }).observe(root, {attributes: true, attributeFilter: ['data-skin']});
   addEventListener('hikma:finished', () => show('celebrate', 4500));
   addEventListener('hikma:wrong', () => show('wrong', 2800));
   addEventListener('hikma:thinking', () => show('think', 2500));
