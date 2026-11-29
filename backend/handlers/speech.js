@@ -46,9 +46,13 @@ export default async function handler(request, response) {
   // No auth, quota, or server cache is possible; the client-side per-story
   // cache in restored-features.js keeps repeat plays offline.
   if (provider && !supabaseConfigured) {
+    // Fail closed: without Supabase there is no auth or quota, so only the free Edge voice may answer.
+    // Paid or keyed providers (Gemini, Google, ElevenLabs) never run on this open path.
+    const freeProviders = providers.filter(p => p.name === 'edge');
+    if (!freeProviders.length) return sendError(response, 'speech_auth_unavailable', 'Speech needs a signed-in session on this server.', requestId, 503);
     let result;
     try {
-      result = await synthesizeWithFallback(providers, {text, language, voice, rate, pitch});
+      result = await synthesizeWithFallback(freeProviders, {text, language, voice, rate, pitch});
     } catch {
       return sendError(response, 'speech_provider_failed', 'Speech service is temporarily unavailable.', requestId, 502);
     }
@@ -81,7 +85,8 @@ export default async function handler(request, response) {
       try {
         await storePrivateAudio({...identity, provider: result.provider, audioBase64: result.audioBase64, contentType: result.contentType, words: result.words});
       } catch {
-        return sendError(response, 'audio_storage_failed', 'Private audio storage is unavailable; the generated audio was not returned.', requestId, 503);
+        // Storage hiccup: the audio is already paid for, so return it uncached instead of dropping it.
+        return sendJson(response, 200, {ok: true, requestId, mode: 'configured', cached: false, ...result});
       }
       return sendJson(response, 200, {ok: true, requestId, mode: 'configured', cached: true, ...result});
     }

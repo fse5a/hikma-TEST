@@ -505,3 +505,50 @@ test('speech falls back to the next provider when the primary one fails', async 
     }
   }
 });
+
+const SPEECH_KEYS = ['SPEECH_WORKER_URL', 'SPEECH_PROVIDER', 'SPEECH_API_KEY', 'GEMINI_API_KEY', 'GEMINI_TTS_MODEL', 'SUPABASE_URL', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'EDGE_TTS', 'VERCEL'];
+test('speech without Supabase never runs a keyed provider (fails closed)', async () => {
+  const saved = {}; for (const k of SPEECH_KEYS) saved[k] = process.env[k];
+  const realFetch = globalThis.fetch; const calls = [];
+  for (const k of SPEECH_KEYS) delete process.env[k];
+  process.env.GEMINI_API_KEY = 'gemini-test-key';
+  globalThis.fetch = async url => { calls.push(String(url)); throw new Error('no network in test'); };
+  try {
+    const response = responseRecorder();
+    await speech({method: 'POST', headers: {}, body: {text: 'مرحبا بك', voice: 'Kore', language: 'ar', rate: 1, pitch: 0}}, response);
+    assert.notEqual(response.statusCode, 200);
+    assert.ok(!calls.some(u => u.includes('generativelanguage.googleapis.com')), 'Gemini was not called on the open path');
+  } finally {
+    globalThis.fetch = realFetch;
+    for (const k of SPEECH_KEYS) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
+  }
+});
+
+test('speech returns paid audio uncached when private storage fails', async () => {
+  const saved = {}; for (const k of SPEECH_KEYS) saved[k] = process.env[k];
+  const realFetch = globalThis.fetch;
+  delete process.env.SPEECH_WORKER_URL; delete process.env.SPEECH_API_KEY;
+  process.env.SPEECH_PROVIDER = 'gemini'; process.env.GEMINI_API_KEY = 'gemini-test-key'; process.env.GEMINI_TTS_MODEL = 'gemini-test-tts';
+  process.env.SUPABASE_URL = 'https://hikma-test.supabase.co'; process.env.SUPABASE_ANON_KEY = 'public-test-anon'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'private-service-key';
+  globalThis.fetch = async url => {
+    const u = String(url);
+    if (u.endsWith('/auth/v1/user')) return {ok: true, async json() { return {id: '7b4e30b4-70e3-4d4a-8a91-c5afd62c65a6'}; }};
+    if (u.endsWith('/rest/v1/rpc/consume_api_quota')) return {ok: true, async json() { return [{allowed: true, reason: null}]; }};
+    if (u.includes('/storage/v1/object/hikma-private-audio/') && false) return {ok: true, async json() { return {}; }};
+    if (u.includes('/rest/v1/audio_cache') && !u.includes('?')) return {ok: false, status: 500, async json() { return {}; }, async text() { return 'boom'; }};
+    if (u.includes('/storage/v1/')) return {ok: false, status: 500, async json() { return {}; }, async text() { return 'boom'; }};
+    if (u.includes('/rest/v1/audio_cache')) return {ok: true, async json() { return []; }};
+    if (u.startsWith('https://generativelanguage.googleapis.com/')) return {ok: true, async json() { return {candidates: [{content: {parts: [{inlineData: {data: Buffer.alloc(9600).toString('base64')}}]}}]}; }};
+    throw new Error('Unexpected fetch: ' + u);
+  };
+  try {
+    const response = responseRecorder();
+    await speech({method: 'POST', headers: {authorization: 'Bearer valid-test-token'}, body: {text: 'مرحبا بك', voice: 'Kore', language: 'ar', rate: 1, pitch: 0}}, response);
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.payload.cached, false);
+    assert.ok(response.payload.audioBase64.length > 12);
+  } finally {
+    globalThis.fetch = realFetch;
+    for (const k of SPEECH_KEYS) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
+  }
+});
