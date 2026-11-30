@@ -14,11 +14,12 @@
   })();
   // تحديث قصص اتحسّنت (فيها أحداث وحوار): بنبدّل النص القديم المحفوظ عند المستخدم بالنص الجديد
   (function refreshImprovedStories() {
-    ['lol-swain', 'cart-naruto', 'myth-icarus', 'her-hare'].forEach(id => {
+    const IMPROVED = ['lol-swain', 'cart-naruto', 'myth-icarus', 'her-hare', 'her-juha-nail', 'her-juha-key', 'her-juha-donkey', 'her-monkey', 'her-turtle', 'her-dove', 'myth-isis', 'myth-thor', 'bk-twain-fence', 'bk-babylon', 'bk-rich-dad', 'bk-kotler', 'bk-idris'];
+    IMPROVED.forEach(id => {
       const h = D.heritage.find(x => x.id === id), s = state.stories.find(x => x.id === id);
-      if (h && s && s.text !== h.text && /الحوارات هنا من خيالنا/.test(h.text) && !/الحوارات هنا من خيالنا/.test(s.text)) { s.text = h.text; s.progress = 0; save(); }
+      if (h && s && s.text !== h.text && /من خيالنا/.test(h.text) && !/من خيالنا/.test(s.text)) { s.text = h.text; s.progress = 0; save(); }
     });
-    ['lol-swain', 'cart-naruto', 'myth-icarus', 'her-hare'].forEach(id => { const s = state.stories.find(x => x.id === id); if (s && /(الحوارات هنا من خيالنا[^)]*?)\.\)/.test(s.text)) { s.text = s.text.replace(/(الحوارات هنا من خيالنا[^)]*?)\.\)/, '$1)'); save(); } });
+    IMPROVED.forEach(id => { const s = state.stories.find(x => x.id === id); if (s && /(الحوارات هنا من خيالنا[^)]*?)\.\)/.test(s.text)) { s.text = s.text.replace(/(الحوارات هنا من خيالنا[^)]*?)\.\)/, '$1)'); save(); } });
   })();
   function seedRealStories() {
     // لو المكتبة فاضية نرجّع القصص الجاهزة دايمًا (حتى لو العلامة متسجلة)
