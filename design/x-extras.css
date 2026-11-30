@@ -260,6 +260,7 @@ body:has(#readerOverlay.open) .hx-fab b { position: absolute; width: 1px; height
   .hx-fab b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* تحديد السطر: مايغطّيش على السطر اللي جنبه لما الخط يكبر أو التباعد يضيق */
-:root[data-highlight-style=outline] #readingText .active { outline-width: 2px; outline-offset: 0; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-:root[data-focus-mode=on] .reading-text [data-line].active { box-shadow: 0 0 0 2px var(--green); }
+/* تحديد الجملة: خلفية واحدة هادية بدل صندوق على كل سطر، والباقي يفضل مقروء */
+:root[data-highlight-style=outline] #readingText .active, :root[data-highlight-style=outline] .reading-text .active { outline: 0; box-shadow: none; background: color-mix(in srgb, var(--green) 22%, transparent); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:root[data-focus-mode=on] .reading-text [data-line]:not(.active) { opacity: .55; filter: none; }
+:root[data-focus-mode=on] .reading-text [data-line].active { box-shadow: none; outline: 0; background: color-mix(in srgb, var(--green) 22%, transparent); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
