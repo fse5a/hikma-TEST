@@ -6,6 +6,9 @@
   // 6 شخصيات: مجموعة بشخصيتها (ترحيب، تفكير، إجابة صح، احتفال، غلط، استماع، نعاس، تشجيع) ومجموعة عامة احتياطية
   const SKINS8 = ['uchiha', 'zelda', 'felix', 'doraemon', 'mickey', 'anbu'];
   const SKINS = [...SKINS4, ...SKINS8];
+  // تعبيرات المشاعر (حزين، خايف، زعلان، بيضحك، متفاجئ): بتتعرض من x-mood.js لما السطر الحالي فيه حدث قوي. ليها صور expr8p.
+  const MOODS = ['sad', 'scared', 'angry', 'laughing', 'surprised'];
+  const MOOD_SKINS = ['doraemon', 'felix', 'mickey'];
   const OLD = {greet: 'happy', think: 'thinking', right: 'happy', celebrate: 'celebrate', wrong: 'tryagain', listen: 'thinking', sleep: 'thinking', cheer: 'happy'};
   // لكل شخصية: الحالة اللي بتتعرض لكل موقف ('p' = تعبير شخصيتها، 'o' = المجموعة القديمة)، ومدة الظهور وتأخير الرد
   const PERS = {
@@ -19,7 +22,7 @@
   const root = document.documentElement;
   const skin = () => root.dataset.skin || 'hikma';
   const dir = (s, set) => set === 'p' ? 'expr8p' : 'expr8';
-  const url = (s, e, set = 'p') => SKINS8.includes(s) ? `assets/mascots/${dir(s, set)}/${s}-${e}.webp` : `assets/mascots/expr/${s}-${OLD[e] || e}.webp`;
+  const url = (s, e, set = 'p') => (SKINS8.includes(s) || MOODS.includes(e)) ? `assets/mascots/${dir(s, set)}/${s}-${e}.webp` : `assets/mascots/expr/${s}-${OLD[e] || e}.webp`;
   const base = s => `assets/mascots/${s}.webp`;
   const targets = () => [...document.querySelectorAll('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl img')];
   let timer = 0, wait = 0, current = '', last = '';
@@ -42,14 +45,21 @@
     const run = () => {
       if (skin() !== s) return; // السكن اتغيّر وإحنا مستنيين: منعرضش تعبير الشخصية القديمة
       const u = url(s, c.e, c.set), u2 = url(s, c.e, 'o');
-      targets().forEach(el => { el.onerror = () => { el.onerror = null; el.src = u2; }; el.src = u; });
+      targets().forEach(el => { el.onerror = () => { el.onerror = () => { el.onerror = null; el.src = base(s); }; el.src = MOODS.includes(c.e) ? base(s) : u2; }; el.src = u; });
       current = c.e; last = c.set + ':' + c.e; clearTimeout(timer); timer = setTimeout(restore, (ms || 2500) * p.hold);
     };
     clearTimeout(wait);
     if (p.delay) wait = setTimeout(run, p.delay); else run();
   }
+  // x-mood.js بيسأل هنا الأول: لو الشخصية الحالية عندها صور مشاعر بتتعرض، وإلا بنرجع false عشان البومة ترد لو هي الظاهرة
+  function mood(name, ms) {
+    const s = skin();
+    if (!MOOD_SKINS.includes(s) || !MOODS.includes(name)) return false;
+    show(name, ms || 2500);
+    return true;
+  }
   const kept = [];
-  const preload = (all = false) => { const s = skin(); if (!SKINS.includes(s)) return; (all === true ? ['greet', 'cheer', 'think', 'right', 'celebrate', 'wrong', 'listen', 'sleep'] : ['greet', 'cheer', 'think']).forEach(e => { const i = new Image(); i.decoding = 'async'; i.src = url(s, e); kept.push(i); i.decode?.().catch(() => {}); }); if (kept.length > 40) kept.splice(0, kept.length - 40); };
+  const preload = (all = false) => { const s = skin(); if (!SKINS.includes(s)) return; (all === true ? ['greet', 'cheer', 'think', 'right', 'celebrate', 'wrong', 'listen', 'sleep', ...(MOOD_SKINS.includes(s) ? MOODS : [])] : ['greet', 'cheer', 'think']).forEach(e => { const i = new Image(); i.decoding = 'async'; i.src = url(s, e); kept.push(i); i.decode?.().catch(() => {}); }); if (kept.length > 40) kept.splice(0, kept.length - 40); };
   setTimeout(preload, 300); setTimeout(() => preload(true), 5000);
   // الشخصية بتتحرك لوحدها كل شوية (مش بس لما تتضغط): تعبير خفيف لو المستخدم مش في قراءة ولا في نافذة مفتوحة
   const idleOk = () => !document.hidden && !document.body.classList.contains('hikma-reading') && !document.querySelector('.overlay.open, dialog[open]') && !window.hikmaReader?.story;
@@ -70,5 +80,5 @@
   }
   const TAP = ['greet', 'cheer', 'think', 'right', 'celebrate', 'listen']; let tapN = 0; // كل ضغطة تعبير مختلف (كان دايمًا نفس الصورة)
   document.addEventListener('click', e => { if (e.target.closest?.('#mascotBuddy .buddy-img, .welcome img.owl, .reader-owl')) show(TAP[tapN++ % TAP.length], 2200); });
-  window.HikmaSkinExpr = {show, restore, skins: SKINS, skins8: SKINS8, pers: PERS, get current() { return current; }, get last() { return last; }};
+  window.HikmaSkinExpr = {show, restore, mood, skins: SKINS, skins8: SKINS8, pers: PERS, get current() { return current; }, get last() { return last; }};
 })();
