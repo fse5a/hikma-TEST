@@ -21,6 +21,15 @@
     });
     IMPROVED.forEach(id => { const s = state.stories.find(x => x.id === id); if (s && /(الحوارات هنا من خيالنا[^)]*?)\.\)/.test(s.text)) { s.text = s.text.replace(/(الحوارات هنا من خيالنا[^)]*?)\.\)/, '$1)'); save(); } });
   })();
+  // تحديث نص القصص اللي اتضاف فيها «وأضاف:» قبل الجملة المكمّلة للحوار (الراوي يقرأ كل تمهيد): بنبدّل النص المحفوظ لو المستخدم ما غيّرهوش
+  (function refreshVoiceSplit() {
+    const IDS = ["her-dove", "her-hare", "her-turtle", "her-monkey", "her-juha-nail", "her-juha-donkey", "bk-twain-fence", "lol-swain", "cart-naruto", "bk-babylon", "bk-rich-dad", "bk-kotler", "bk-idris", "myth-icarus", "myth-thor", "myth-isis", "cart-doraemon"];
+    const strip = t => String(t || '').replace(/وأضافت?:/g, '').replace(/[\s«»"]/g, '');
+    IDS.forEach(id => {
+      const h = D.heritage.find(x => x.id === id), s = state.stories.find(x => x.id === id);
+      if (h && s && s.text !== h.text && strip(s.text) === strip(h.text)) { s.text = h.text; save(); }
+    });
+  })();
   function seedRealStories() {
     // لو المكتبة فاضية نرجّع القصص الجاهزة دايمًا (حتى لو العلامة متسجلة)
     if (state.settings.realStoriesV2 && state.stories.length) return;

@@ -38,7 +38,7 @@ test('PDF libraries load on demand, not in the first-install shell', async () =>
 
 test('service worker keeps media between deploys and caps its size', async () => {
   const worker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(worker, /const MEDIA_CACHE = 'hikma-media-v2'/);
+  assert.match(worker, /const MEDIA_CACHE = 'hikma-media-v3'/);
   assert.match(worker, /hikma-\(shell\|code\)-/);
   assert.equal(/caches\.keys\(\).*map\(k => caches\.delete\(k\)\)/.test(worker), false);
   assert.match(worker, /MAX_MEDIA_ENTRIES/);

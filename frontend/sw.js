@@ -7,7 +7,7 @@
 const BUILD_ID = '__BUILD_ID__';
 const SHELL_CACHE = `hikma-shell-${BUILD_ID}`;
 const CODE_CACHE = `hikma-code-${BUILD_ID}`;
-const MEDIA_CACHE = 'hikma-media-v2';
+const MEDIA_CACHE = 'hikma-media-v3';
 const MAX_MEDIA_ENTRIES = 1200;
 const TRIM_MEDIA_TO = 1000;
 
@@ -35,7 +35,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const current = [SHELL_CACHE, CODE_CACHE];
     const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => (/^hikma-(shell|code)-/.test(key) && !current.includes(key)) || key === 'hikma-media-v1').map((key) => caches.delete(key)));
+    await Promise.all(keys.filter((key) => (/^hikma-(shell|code)-/.test(key) && !current.includes(key)) || /^hikma-media-v[12]$/.test(key)).map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
