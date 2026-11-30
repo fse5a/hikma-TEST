@@ -79,7 +79,7 @@
     zelda: ['هاي يا مغامر! الطريق مفتوح.', 'اختار قصة من الخريطة، أو أضف نصك.'],
     doom: ['أهلاً أيها القارئ! عرش القصص مستنيك.', 'اختار قصتك وأنا أقرأها لك، أو أضف نصك.']
   };
-  const skinImg = key => `<img class="skin-ico" src="assets/skinicons/${key}.webp" alt="" width="40" height="40">`;
+  const skinImg = key => `<img class="skin-ico" src="assets/skinicons/${key}.webp?v=2" alt="" width="40" height="40">`;
   const brandMark = document.querySelector('.brand-mark');
   const originalBrandMark = brandMark ? brandMark.innerHTML : '';
   window.originalMascotSvg = originalMascot;
