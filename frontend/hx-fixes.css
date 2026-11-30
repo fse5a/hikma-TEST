@@ -1,0 +1,26 @@
+/* hx-fixes.css: audit fixes (Dec 1, 2026). Loaded after style.css and x-extras.css. */
+
+/* 1) Desktop: owl speech bubble stays inside the sidebar, never over the "مكتبتك" heading */
+@media (min-width:1024px){
+  #mascotBuddy .buddy-bubble{inset-inline-start:auto!important;inset-inline-end:-56px!important;max-width:170px!important;white-space:normal}
+}
+
+/* 2) Phone/tablet header: brand on row 1, action icons + accessibility button together on row 2 */
+@media (max-width:1023px){
+  :root .topbar{flex-wrap:wrap;align-items:center}
+  :root .topbar .brand{flex:1 1 100%}
+  :root .topbar .top-actions{flex:1 1 0;min-width:0;width:auto}
+  :root .topbar .a11y{flex:none;margin-inline-start:0}
+}
+
+/* 3) Phone: floating "اقرأ لي الصفحة" button is a small round button above the bottom nav, away from content rows */
+@media (max-width:760px){
+  .hx-fab{width:44px;min-width:44px;min-height:44px;height:44px;padding:0;justify-content:center;
+    bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:auto;inset-inline-end:8px;opacity:.92}
+  .hx-fab b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+/* 4) Reader: reading highlight wraps cleanly across lines */
+.reading-text span[data-line]{
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:.12em .3em;border-radius:8px;line-height:inherit}

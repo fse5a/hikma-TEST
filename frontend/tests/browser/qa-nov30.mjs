@@ -13,7 +13,19 @@ const mine = r.cards.find(c => c.t.includes('<img'));
 ok(mine && mine.tag === 'قصتي' && mine.imgs === 0, 'user story titled with tags shows literal text and My story badge');
 ok(r.xss === 0, 'no script ran from title');
 const cur = r.cards.filter(c => !c.t.includes('<img'));
-ok(cur.length >= 10 && cur.every(c => c.tag === 'اختيار حكمة'), 'all built-in stories are badged Hikma pick: ' + cur.map(c => c.tag).join(',').slice(0, 80));
+// Dec 1 patch (hx-fixes.js): built-in cards carry their group label, matching the public /stories/ page
+const mism = await page.evaluate(() => {
+  const GL = {classic: 'قصص عالمية', lore: 'حكايات', myth: 'أساطير', books: 'ملخصات كتب', kalila: 'كليلة ودمنة', juha: 'جحا'};
+  const bad = [];
+  document.querySelectorAll('#library .story-card').forEach(card => {
+    const id = card.querySelector('[data-open]')?.getAttribute('data-open');
+    const tag = card.querySelector('.story-tag')?.textContent;
+    const h = HXData.heritage.find(x => x.id === id);
+    if (h && tag !== (GL[h.group] || 'اختيار حكمة')) bad.push(id + ':' + tag);
+  });
+  return bad;
+});
+ok(cur.length >= 10 && mism.length === 0, 'all built-in stories carry their group badge: ' + (mism.join(',') || cur.map(c => c.tag).join(',').slice(0, 80)));
 const txt = await page.evaluate(async () => { document.querySelector('#settingsOpen, [data-open-settings], #openSettings')?.click(); await new Promise(r => setTimeout(r, 500)); return document.body.innerText; });
 const acc = await page.evaluate(() => document.getElementById('accountSettings')?.textContent || '');
 const off = await page.evaluate(() => document.getElementById('offlineInfo')?.textContent || '');

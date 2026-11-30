@@ -170,7 +170,7 @@ export function renderStoriesIndex(stories, {origin = SITE_ORIGIN} = {}) {
 <main>
 <p class="meta"><a href="/">حكمة</a></p>
 <h1>كل القصص</h1>
-<p>${stories.length} قصة من مكتبة حكمة، كل واحدة بنص كامل.</p>
+<p>${stories.length} قصة من مكتبة حكمة، كل واحدة بنص كامل. 11 منها في مكتبتك مباشرة عند فتح التطبيق، وحكايات كليلة ودمنة وجحا تلاقيها في «مكتبة التراث» داخل التطبيق.</p>
 <ul>
 ${items}
 </ul>
