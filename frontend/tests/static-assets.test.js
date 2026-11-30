@@ -69,8 +69,8 @@ test('homepage carries Arabic and English search metadata', async () => {
   assert.match(html, /<meta name="description" lang="en" content="[^"]{60,}"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/hekma-pearl\.vercel\.app\/">/);
   assert.match(html, /<meta property="og:title" content="[^"]+"/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/hekma-pearl\.vercel\.app\/icon-512\.png">/);
-  assert.match(html, /<meta name="twitter:card" content="summary"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/hekma-pearl\.vercel\.app\/og-hekma-1200x630\.jpg">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
   assert.match(html, /<script type="application\/ld\+json">/);
   assert.match(html, /<noscript>/);
 });

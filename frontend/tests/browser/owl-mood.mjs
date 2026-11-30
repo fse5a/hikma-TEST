@@ -1,0 +1,25 @@
+// تفاعل المشاعر: البومة بتعبّر عن أحداث السطر الحالي (حزن/ضحك)، ومفتاح القفل بيوقفها، وأي غلطة مبتأثرش على القارئ
+import {launch, newPage, ok, summary, startServer} from './helpers.mjs';
+const stop = await startServer(); const browser = await launch();
+const {page, errs} = await newPage(browser, {w: 400, h: 800, seed: {activated: true, age: 'o16', a11y: false, skin: 'hikma', theme: 'light'}});
+await page.waitForTimeout(1500);
+const SAD = 'كان الولد حزين وبكى طوال الليل بسبب الفراق.';
+const LAUGH = 'ضحك الأصدقاء بصوت عال وقهقهوا من المفاجأة الطريفة.';
+const PLAIN = 'مشى الولد في الطريق إلى السوق في الصباح.';
+await page.evaluate(([a, b, c]) => { state.stories.unshift({id: 'mood-t', title: 'مشاعر', text: [a, b, c].join(' '), lang: 'ar', progress: 0, icon: '📖'}); save(); renderLibrary(); chooseStory('mood-t'); }, [PLAIN, SAD, LAUGH]);
+await page.waitForTimeout(1200);
+const pose = () => page.evaluate(() => document.querySelector('img[data-owl]')?.dataset.pose || 'none');
+const det = await page.evaluate(([a, b, c]) => [window.HikmaMood.detect(a)?.mood || null, window.HikmaMood.detect(b)?.mood || null, window.HikmaMood.detect(c)?.mood || null], [PLAIN, SAD, LAUGH]);
+ok(det[0] === null && det[1] === 'sad' && det[2] === 'laughing', 'detector: plain none, sad sad, laughing laughing: ' + JSON.stringify(det));
+await page.evaluate(() => window.hikmaReader.setIndex(1));
+await page.waitForTimeout(1600);
+ok((await pose()) === 'sad', 'sad line: owl reacts sad, got ' + (await pose()));
+await page.waitForTimeout(3500);
+const back = await pose();
+ok(back === 'neutral' || back === 'blink' || back === 'reading', 'owl back to normal after the reaction: ' + back);
+await page.evaluate(() => { window.HX.prefs.mood = 'off'; window.HX.save(); window.hikmaReader.setIndex(2); });
+await page.waitForTimeout(1600);
+const off = await pose();
+ok(off !== 'laughing', 'switch off: no reaction on a laughing line: ' + off);
+ok(errs.length === 0, 'no errors ' + errs.join('|'));
+await browser.close(); stop && stop(); process.exit(summary('owl-mood') ? 1 : 0);
