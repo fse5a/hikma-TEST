@@ -1252,8 +1252,10 @@
       settings.neuralDefaultV3 = true;
       settings.voiceSource = 'cloud'; settings.voiceSourcePinned = false;
     }
-    if (speechConfigured && settings.voiceSource === 'device' && !settings.voiceSourcePinned) {
-      settings.voiceSource = 'cloud';
+    // الصوت الطبيعي متاح: بنخفي اختيار «صوت الجهاز» من القايمة وأي إعداد قديم عليه يتحوّل للطبيعي. صوت الجهاز يفضل آخر حل صامت لو الصوت الطبيعي فشل.
+    if (speechConfigured) {
+      if (settings.voiceSource === 'device') { settings.voiceSource = 'cloud'; settings.voiceSourcePinned = false; }
+      select.querySelector('option[value="device"]')?.remove();
     }
     if (!select.querySelector(`option[value="${settings.voiceSource}"]`)) settings.voiceSource = 'device';
     select.value = settings.voiceSource;
