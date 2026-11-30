@@ -106,6 +106,11 @@
       'لا توجد قصص هنا بعد': '这里还没有故事', 'جرّب كلمة بحث أخرى أو أضف قصة جديدة.': '尝试其他搜索词或添加新故事。'
     }
   };
+  // اسم البراند من settings.js (مكان واحد) — وبيتطبّق على كل الترجمات
+  const BRAND = globalThis.HikmaSettings?.brand || {ar: 'حكمة', en: 'Hekma', titleAr: 'حكمة | قصص وقراءة عربية للأطفال والكبار', titleEn: 'Hekma | Arabic stories and read-aloud reading'};
+  for (const dictionary of Object.values(dictionaries)) {
+    for (const [source, translated] of Object.entries(dictionary)) dictionary[source] = translated.replace(/Hikma/g, BRAND.en);
+  }
   const nodeSources = new WeakMap();
   const skipSelector = 'script,style,textarea,input,.story-desc,.reading-text,.active-word,.gate-error';
   let activeLanguage = 'ar';
@@ -213,7 +218,8 @@
     const root = document.documentElement;
     root.lang = activeLanguage;
     root.dir = activeLanguage === 'ar' ? 'rtl' : 'ltr';
-    document.title = activeLanguage === 'ar' ? 'حكمة | قصص وقراءة عربية للأطفال والكبار' : 'Hekma | Arabic stories and read-aloud reading';
+    // عنوان الصفحة محايد قبل الدخول وبعده، ومش بيقول مكتبتك قبل ما يكون فيه مكتبة
+    document.title = activeLanguage === 'ar' ? BRAND.titleAr : BRAND.titleEn;
     translateTree();
     document.dispatchEvent(new CustomEvent('hikma:languagechange', {detail: {language: activeLanguage}}));
     return activeLanguage;

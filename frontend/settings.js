@@ -26,6 +26,15 @@
     return Number.isFinite(rate) ? Math.max(0.5, Math.min(2, rate)) : defaults.rate;
   }
 
+  // اسم البراند في مكان واحد: غيّر السطر ده بس لو اخترتوا Hikma بدل Hekma.
+  // Brand name lives here: change en/titleEn only, the rest of the app follows.
+  const brand = Object.freeze({
+    ar: 'حكمة',
+    en: 'Hekma',
+    titleAr: 'حكمة | قصص وقراءة عربية للأطفال والكبار',
+    titleEn: 'Hekma | Arabic stories and read-aloud reading'
+  });
+
   // بيحصر النبرة في الحد المسموح
   function clampPitch(value) {
     const pitch = Number(value);
@@ -48,5 +57,5 @@
     return migrated;
   }
 
-  globalThis.HikmaSettings = Object.freeze({defaults, clampRate, clampPitch, normalize});
+  globalThis.HikmaSettings = Object.freeze({defaults, clampRate, clampPitch, normalize, brand});
 })();

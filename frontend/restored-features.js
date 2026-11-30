@@ -652,7 +652,12 @@
     } else {
       content = `<p>خط أكبر وتباين أوضح وقراءة صوتية لعناصر التطبيق.</p><div class="gate-actions"><button class="button primary" data-a11y="on"><span aria-hidden="true">♿</span> أحتاج مساعدة</button><button class="button secondary" data-a11y="off"><span aria-hidden="true">▶</span> ابدأ بشكل عادي</button></div>`;
     }
-    gate.innerHTML = `<section class="gate-panel"><div class="gate-brand"><span>${skinImg(settings.skin in skins ? settings.skin : 'hikma')}</span>حِكمة</div><h1>${heading}</h1>${content}</section>`;
+    // لغة البوابة واتجاهها بيتبعوا لغة الواجهة، والنص العربي اللي جواها معلّم بـ lang="ar" عشان قارئ الشاشة
+    const uiLanguage = window.HikmaI18n?.language || 'ar';
+    gate.setAttribute('lang', uiLanguage);
+    gate.setAttribute('dir', uiLanguage === 'ar' ? 'rtl' : 'ltr');
+    const body = uiLanguage === 'ar' ? content : `<div lang="ar" dir="rtl">${content}</div>`;
+    gate.innerHTML = `<section class="gate-panel"><div class="gate-brand" lang="ar"><span>${skinImg(settings.skin in skins ? settings.skin : 'hikma')}</span>حِكمة</div><h1>${heading}</h1>${body}</section>`;
     syncResponsiveControls();
   }
 

@@ -6,7 +6,20 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 export const SITE_ORIGIN = 'https://hekma-pearl.vercel.app';
-export const SITE_NAME = 'حكمة | Hekma';
+
+// اسم البراند بييجي من frontend/settings.js (مكان واحد للاسم الإنجليزي)
+let cachedBrand = null;
+export function brand() {
+  if (cachedBrand) return cachedBrand;
+  try {
+    const sandbox = {};
+    vm.runInNewContext(readFileSync('frontend/settings.js', 'utf8'), sandbox);
+    cachedBrand = sandbox.HikmaSettings?.brand || null;
+  } catch {}
+  cachedBrand ||= {ar: 'حكمة', en: 'Hekma'};
+  return cachedBrand;
+}
+export const siteName = () => `${brand().ar} | ${brand().en}`;
 
 const GROUP_NAMES = {
   kalila: 'كليلة ودمنة',
@@ -95,9 +108,9 @@ export function renderStoryPage(story, {origin = SITE_ORIGIN} = {}) {
     headline: story.title,
     description,
     inLanguage: 'ar',
-    isPartOf: {'@type': 'WebSite', name: SITE_NAME, url: `${origin}/`},
+    isPartOf: {'@type': 'WebSite', name: siteName(), url: `${origin}/`},
     mainEntityOfPage: {'@type': 'WebPage', '@id': url},
-    publisher: {'@type': 'Organization', name: SITE_NAME, url: `${origin}/`}
+    publisher: {'@type': 'Organization', name: siteName(), url: `${origin}/`}
   }).replace(/</g, '\\u003c'); // عشان نص فيه </script> ما يقفلش الوسم
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -109,7 +122,7 @@ export function renderStoryPage(story, {origin = SITE_ORIGIN} = {}) {
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:site_name" content="${siteName()}">
 <meta property="og:title" content="${escapeHtml(story.title)} | حكمة">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${url}">
