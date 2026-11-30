@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const IDS = new Set(['cart-naruto', 'cart-doraemon', 'lol-swain', 'myth-icarus', 'myth-thor', 'myth-isis', 'her-dove', 'her-hare', 'her-turtle', 'her-monkey', 'her-juha-nail', 'her-juha-donkey', 'her-juha-key', 'bk-twain-fence', 'bk-babylon', 'bk-rich-dad', 'bk-kotler', 'bk-idris']);
-  const url = id => `assets/scenes-story/scene-${id}.webp`;
+  const url = id => `assets/scenes-story/scene-${id}.webp?v=2`;
   const mk = (cls, id, eager) => { const i = new Image(); i.className = cls; i.alt = ''; i.decoding = 'async'; i.loading = eager ? 'eager' : 'lazy'; i.src = url(id); i.onerror = () => i.remove(); return i; };
   function apply() {
     document.querySelectorAll('.story-card').forEach(c => {
