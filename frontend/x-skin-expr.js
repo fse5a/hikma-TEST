@@ -8,7 +8,7 @@
   const SKINS = [...SKINS4, ...SKINS8];
   // تعبيرات المشاعر (حزين، خايف، زعلان، بيضحك، متفاجئ): بتتعرض من x-mood.js لما السطر الحالي فيه حدث قوي. ليها صور expr8p.
   const MOODS = ['sad', 'scared', 'angry', 'laughing', 'surprised'];
-  const MOOD_SKINS = ['doraemon', 'felix', 'mickey'];
+  const MOOD_SKINS = ['doraemon', 'felix', 'mickey', 'anbu', 'uchiha', 'zelda'];
   const OLD = {greet: 'happy', think: 'thinking', right: 'happy', celebrate: 'celebrate', wrong: 'tryagain', listen: 'thinking', sleep: 'thinking', cheer: 'happy'};
   // لكل شخصية: الحالة اللي بتتعرض لكل موقف ('p' = تعبير شخصيتها، 'o' = المجموعة القديمة)، ومدة الظهور وتأخير الرد
   const PERS = {

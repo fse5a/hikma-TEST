@@ -30,6 +30,18 @@ const brokenSrc = await d.page.evaluate(exprSrc);
 ok(!/sad-typo/.test(brokenSrc), 'missing expression file falls back to the base picture');
 ok(d.errs.length === 0, 'no errors doraemon ' + d.errs.join('|'));
 await d.page.context().close();
+// باقي الشخصيات الستة: تقبل المشاعر وتعرض صورتها، والملفات موجودة
+import fs from 'node:fs';
+for (const s of ['felix', 'mickey', 'anbu', 'uchiha', 'zelda']) {
+  const x = await open(s);
+  ok(await x.page.evaluate(() => window.HikmaSkinExpr.mood('scared', 1500)) === true, s + ' accepts a mood');
+  await x.page.waitForTimeout(800);
+  const src = await x.page.evaluate(exprSrc);
+  ok(src.includes(`expr8p/${s}-scared.webp`), s + ' shows the scared picture');
+  ok(x.errs.length === 0, 'no errors ' + s + ' ' + x.errs.join('|'));
+  await x.page.context().close();
+}
+for (const s of ['doraemon', 'felix', 'mickey', 'anbu', 'uchiha', 'zelda']) for (const m of ['sad', 'scared', 'angry', 'laughing', 'surprised']) ok(fs.existsSync(new URL(`../../assets/mascots/expr8p/${s}-${m}.webp`, import.meta.url)), 'file ' + s + '-' + m);
 // البومة: بترفض عشان البومة نفسها بترد
 const h = await open('hikma');
 ok(await h.page.evaluate(() => window.HikmaSkinExpr.mood('sad', 2000)) === false, 'hikma skin passes the mood to the owl');
