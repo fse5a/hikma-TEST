@@ -43,6 +43,19 @@ export default async function handler(request, response) {
     pdf: integrationStatus('pdf', process.env.PDF_WORKER_URL)
   };
 
+  // Optional: with HEALTH_SECRET set, callers without the matching x-health-key header get a reduced answer.
+  // Unset keeps the full answer, so default behavior is unchanged. The reduced answer keeps everything the app itself reads
+  // (mode, language hint, supabase/speech/diacritization/showcaseVoice status, speech provider name) and hides the rest.
+  const secret = process.env.HEALTH_SECRET;
+  if (secret && request?.headers?.['x-health-key'] !== secret) {
+    const speechProvider = (process.env.SPEECH_PROVIDER === 'google' && process.env.GOOGLE_TTS_API_KEY) || (process.env.SPEECH_PROVIDER === 'gemini' && process.env.GEMINI_API_KEY) ? process.env.SPEECH_PROVIDER : (process.env.SPEECH_WORKER_URL ? 'worker' : (createEdgeSpeechProvider() ? 'edge' : 'device'));
+    return sendJson(response, 200, {
+      ok: true, requestId, mode, recommendedLanguage: recommendedLanguage(request),
+      integrations: {supabase: integrations.supabase, speech: integrations.speech, diacritization: integrations.diacritization, showcaseVoice: integrations.showcaseVoice},
+      providers: {speech: speechProvider}
+    });
+  }
+
   const payload = {
     ok: true,
     requestId,

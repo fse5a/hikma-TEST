@@ -552,3 +552,21 @@ test('speech returns paid audio uncached when private storage fails', async () =
     for (const k of SPEECH_KEYS) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
   }
 });
+
+test('health: default is unchanged; with HEALTH_SECRET the app fields stay and the rest is hidden', async () => {
+  const saved = process.env.HEALTH_SECRET;
+  try {
+    delete process.env.HEALTH_SECRET;
+    const open = responseRecorder(); await health({method: 'GET', headers: {}}, open);
+    assert.ok(open.payload.features && open.payload.limits && open.payload.integrations.render, 'full answer by default');
+    process.env.HEALTH_SECRET = 'test-health-secret';
+    const hidden = responseRecorder(); await health({method: 'GET', headers: {}}, hidden);
+    assert.equal(hidden.payload.ok, true);
+    assert.ok(hidden.payload.mode && 'recommendedLanguage' in hidden.payload);
+    for (const k of ['supabase', 'speech', 'diacritization', 'showcaseVoice']) assert.ok(k in hidden.payload.integrations, 'app still reads ' + k);
+    assert.equal(hidden.payload.providers.speech, open.payload.providers.speech);
+    assert.ok(!hidden.payload.features && !hidden.payload.limits && !hidden.payload.deployment && !hidden.payload.integrations.render && !hidden.payload.integrations.ocr);
+    const full = responseRecorder(); await health({method: 'GET', headers: {'x-health-key': 'test-health-secret'}}, full);
+    assert.ok(full.payload.features && full.payload.limits);
+  } finally { if (saved === undefined) delete process.env.HEALTH_SECRET; else process.env.HEALTH_SECRET = saved; }
+});
