@@ -7,6 +7,7 @@
   // قواميس الترجمة لكل لغة
   const dictionaries = {
     en: {
+      'سياسة الخصوصية': 'Privacy policy', 'الشروط': 'Terms',
       'نقرأها سوا': 'Read together', 'إعدادات الصوت': 'Voice settings', 'قصة جديدة': 'New story',
       'كل قصة، عالم جديد.': 'Every story, a new world.', 'اختار حكايتك وخلي حكمة تقرأها معاك، أو أضف نصك الخاص.': 'Choose a story for Hikma to read, or add your own.',
       'مكتبتك': 'Your library', 'ابحث في القصص': 'Search stories', 'ابحث عن قصة...': 'Search stories...', 'فلترة القصص': 'Filter stories',
@@ -30,6 +31,7 @@
       'لا توجد قصص هنا بعد': 'No stories here yet', 'جرّب كلمة بحث أخرى أو أضف قصة جديدة.': 'Try another search or add a story.'
     },
     fr: {
+      'سياسة الخصوصية': 'Politique de confidentialité', 'الشروط': 'Conditions',
       'نقرأها سوا': 'Lisons ensemble', 'إعدادات الصوت': 'Réglages audio', 'قصة جديدة': 'Nouvelle histoire',
       'كل قصة، عالم جديد.': 'Chaque histoire, un nouveau monde.', 'اختار حكايتك وخلي حكمة تقرأها معاك، أو أضف نصك الخاص.': 'Choisissez une histoire ou ajoutez votre texte.',
       'مكتبتك': 'Votre bibliothèque', 'ابحث في القصص': 'Rechercher des histoires', 'ابحث عن قصة...': 'Rechercher une histoire...', 'فلترة القصص': 'Filtrer les histoires',
@@ -49,6 +51,7 @@
       'لا توجد قصص هنا بعد': 'Aucune histoire ici', 'جرّب كلمة بحث أخرى أو أضف قصة جديدة.': 'Essayez une autre recherche ou ajoutez une histoire.'
     },
     de: {
+      'سياسة الخصوصية': 'Datenschutz', 'الشروط': 'Nutzungsbedingungen',
       'نقرأها سوا': 'Gemeinsam lesen', 'إعدادات الصوت': 'Spracheinstellungen', 'قصة جديدة': 'Neue Geschichte',
       'كل قصة، عالم جديد.': 'Jede Geschichte, eine neue Welt.', 'اختار حكايتك وخلي حكمة تقرأها معاك، أو أضف نصك الخاص.': 'Wähle eine Geschichte oder füge eigenen Text hinzu.',
       'مكتبتك': 'Deine Bibliothek', 'ابحث في القصص': 'Geschichten suchen', 'ابحث عن قصة...': 'Geschichte suchen...', 'فلترة القصص': 'Geschichten filtern',
@@ -68,6 +71,7 @@
       'لا توجد قصص هنا بعد': 'Noch keine Geschichten', 'جرّب كلمة بحث أخرى أو أضف قصة جديدة.': 'Suche erneut oder füge eine Geschichte hinzu.'
     },
     es: {
+      'سياسة الخصوصية': 'Política de privacidad', 'الشروط': 'Términos',
       'نقرأها سوا': 'Leamos juntos', 'إعدادات الصوت': 'Ajustes de voz', 'قصة جديدة': 'Nueva historia',
       'كل قصة، عالم جديد.': 'Cada historia, un mundo nuevo.', 'اختار حكايتك وخلي حكمة تقرأها معاك، أو أضف نصك الخاص.': 'Elige una historia o añade tu propio texto.',
       'مكتبتك': 'Tu biblioteca', 'ابحث في القصص': 'Buscar historias', 'ابحث عن قصة...': 'Buscar una historia...', 'فلترة القصص': 'Filtrar historias',
@@ -87,6 +91,7 @@
       'لا توجد قصص هنا بعد': 'Aún no hay historias', 'جرّب كلمة بحث أخرى أو أضف قصة جديدة.': 'Prueba otra búsqueda o añade una historia.'
     },
     zh: {
+      'سياسة الخصوصية': '隐私政策', 'الشروط': '条款',
       'نقرأها سوا': '一起阅读', 'إعدادات الصوت': '语音设置', 'قصة جديدة': '新故事',
       'كل قصة، عالم جديد.': '每个故事，都是新世界。', 'اختار حكايتك وخلي حكمة تقرأها معاك، أو أضف نصك الخاص.': '选择一个故事，或添加自己的文本。',
       'مكتبتك': '你的书库', 'ابحث في القصص': '搜索故事', 'ابحث عن قصة...': '搜索故事…', 'فلترة القصص': '筛选故事',

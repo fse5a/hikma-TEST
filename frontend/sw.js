@@ -8,8 +8,8 @@ const BUILD_ID = '__BUILD_ID__';
 const SHELL_CACHE = `hikma-shell-${BUILD_ID}`;
 const CODE_CACHE = `hikma-code-${BUILD_ID}`;
 const MEDIA_CACHE = 'hikma-media-v1';
-const MAX_MEDIA_ENTRIES = 400;
-const TRIM_MEDIA_TO = 320;
+const MAX_MEDIA_ENTRIES = 1200;
+const TRIM_MEDIA_TO = 1000;
 
 const APP_SHELL = ['./index.html', './style.css', './settings.js', './public-data.js', './api-client.js', './i18n.js', './pdf-import.js', './app.js', './auto-update.js', './skins.js', './features-styles.js', './restored-features.js', './x-speak.js', './x-piper.js', './scanner.js', './x-extras.css', './x-data.js', './x-core.js', './x-reading.js', './x-access.js', './x-audio.js', './vendor/qrcode.js', './x-content.js', './x-progress.js', './x-polish.js', './x-web.js', './x-web2.js', './x-free.js', './x-smart.js', './x-care.js', './x-scene.js', './x-story-scenes.js', './x-icons.js', './x-mascot.js', './x-owl.js', './x-skin-expr.js', './x-elder.js', './x-games.js', 'x-ai.js', 'x-safe.js', 'x-voice.js', 'x-teacher.js', 'x-pen.js', './x-i18n-extra.js', 'x-i18n-ui.js', 'x-i18n-more.js', './x-auto.js', './x-motion.js', './mascot-buddy.js', './privacy.html', './terms.html', './manifest.webmanifest', './icon.svg', './favicon.png', './icon-192.png', './icon-512.png', './assets/owl/logo.webp', './voices.json', './test-sentences.json'];
 
@@ -67,7 +67,7 @@ function staleWhileRevalidate(event, cacheName) {
     return response;
   });
   event.waitUntil(network.catch(() => {}));
-  event.respondWith((async () => (await (await cacheReady).match(request)) || (await network.catch(() => null)) || Response.error())());
+  event.respondWith((async () => (await (await cacheReady).match(request)) || (await caches.match(request)) || (await network.catch(() => null)) || Response.error())());
 }
 
 // الصفحات: الشبكة الأول (عشان النسخة الجديدة) والتخزين وقت انقطاع الإنترنت
