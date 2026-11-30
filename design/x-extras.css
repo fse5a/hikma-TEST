@@ -242,3 +242,20 @@ body:has(#readerOverlay.open) .hx-fab { inset-inline-start: auto !important; rig
 body:has(#readerOverlay.open) .hx-fab b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 600px) { body:has(#readerOverlay.open) .hx-fab { top: 20px !important; left: 150px !important; min-height: 36px !important; width: 36px; } }
 @media (max-width: 600px) { #readerOverlay .dialog-head h2 { margin-left: 52px; font-size: 16px; } }
+
+/* ===== إصلاحات واجهة الموبايل (30 نوفمبر): بطاقات الشخصية، مربعات الاختيار، الزر العائم، النص الكبير ===== */
+/* أسماء الشخصيات ما تتقطعش في نص الكلمة حتى مع الخط الكبير؛ والبطاقات بتنزل صف واحد لو المساحة ضيقة */
+.feature-settings .skin-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5em), 1fr)); }
+.feature-settings .skin-choice, .feature-settings .skin-choice span { overflow-wrap: normal; word-break: normal; hyphens: none; min-width: 0; }
+.feature-settings .skin-choice span { flex: 1 1 auto; }
+/* مربع الاختيار: حجم معقول جنب النص، ولون واضح للتشغيل والإيقاف */
+.feature-setting-block label:has(> input[type=checkbox]) { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.feature-setting-block input[type=checkbox], .hx-switch input[type=checkbox] { width: 26px; height: 26px; min-height: 0; flex: none; margin: 0; padding: 0; accent-color: var(--green, #1f7a4d); cursor: pointer; }
+.feature-setting-block input[type=checkbox]:not(:checked) { outline: 2px solid var(--line); outline-offset: -2px; border-radius: 4px; }
+/* الحروف العربية بتتوصل ببعض: ممنوع تباعد الحروف. التباعد بين الكلمات والأسطر بس */
+:root[data-dyslexia=on] .reading-text, .welcome h1 { letter-spacing: 0; }
+/* الزر العائم "اقرأ لي الصفحة" على الموبايل: أيقونة بس عشان ما يغطيش النص، والاسم لقارئ الشاشة */
+@media (max-width: 600px) {
+  .hx-fab { inset-inline-start: auto; inset-inline-end: 10px; min-height: 52px; min-width: 52px; padding: 8px 12px; justify-content: center; opacity: .94; }
+  .hx-fab b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
