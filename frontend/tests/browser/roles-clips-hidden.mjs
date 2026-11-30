@@ -1,0 +1,20 @@
+// زر «قراءة بالأدوار» بيختفي في القصص اللي ليها تسجيلات صوتية جاهزة (التسجيل نفسه فيه أصوات الشخصيات)، وبيفضل موجود في قصص النص من غير تسجيلات
+import {launch, newPage, ok, summary, startServer} from './helpers.mjs';
+const stop = await startServer(); const browser = await launch();
+const {page, errs} = await newPage(browser, {w: 400, h: 800, seed: {activated: true, age: 'o16', a11y: false, skin: 'hikma', theme: 'light'}});
+await page.waitForTimeout(2000);
+const hasRoles = () => page.evaluate(() => !!document.querySelector('#readerContent [data-hx-tool="roles"]'));
+await page.evaluate(() => chooseStory('cart-naruto'));
+await page.waitForTimeout(1200);
+ok(!(await hasRoles()), 'roles button hidden for a story with recorded clips');
+await page.evaluate(() => closeModal && closeModal('readerOverlay')).catch(() => {});
+await page.waitForTimeout(600);
+await page.evaluate(() => { state.stories.unshift({id: 'roles-t', title: 'اختبار', text: 'ذهب سامي إلى السوق. قال سامي: «أريد تفاحا». عاد سامي إلى البيت.', lang: 'ar', progress: 0, icon: '📖'}); save(); renderLibrary(); chooseStory('roles-t'); });
+await page.waitForTimeout(1200);
+const second = await page.evaluate(() => ({title: document.querySelector('#readerTitle')?.textContent || '', open: !!document.querySelector('#readerOverlay.open')}));
+ok(second.open, 'second story reader opens ' + JSON.stringify(second));
+ok(await hasRoles(), 'roles button kept for a text-only story');
+const viaApi = await page.evaluate(() => window.HX.storyHasClips('cart-naruto') === true && window.HX.storyHasClips('roles-t') === false && window.HX.storyHasClips('no-such-story') === false);
+ok(viaApi, 'clip lookup answers correctly');
+ok(errs.length === 0, 'no errors ' + errs.join('|'));
+await browser.close(); stop && stop(); process.exit(summary('roles-clips-hidden') ? 1 : 0);

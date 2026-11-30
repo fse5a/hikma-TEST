@@ -157,7 +157,7 @@
     if (my === rolesToken) { rolesOn = false; HX.refreshBar(); if (r.index >= HX.lines().length - 1) window.dispatchEvent(new CustomEvent('hikma:finished')); }
   }
   function stopRoles() { if (!rolesOn) return; rolesOn = false; rolesToken++; try { window.HikmaSpeak.stop(); } catch {} }
-  HX.addReaderTool({id: 'roles', icon: '🎭', label: () => rolesOn ? 'إيقاف الأدوار' : 'قراءة بالأدوار', order: 31, onClick: () => { if (rolesOn) { stopRoles(); HX.refreshBar(); } else playRoles(); }});
+  HX.addReaderTool({id: 'roles', icon: '🎭', label: () => rolesOn ? 'إيقاف الأدوار' : 'قراءة بالأدوار', order: 31, visible: s => !(s && window.HX.storyHasClips && window.HX.storyHasClips(s.id)), onClick: () => { if (rolesOn) { stopRoles(); HX.refreshBar(); } else playRoles(); }});
 
   // ---------- قاموس النطق (كلمات زي Zelda) ----------
   const defaults = {Zelda: 'زيلدا', Doraemon: 'دورايمون', Mickey: 'بوباي', Hikma: 'حِكمة'};

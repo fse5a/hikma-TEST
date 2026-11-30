@@ -1643,7 +1643,10 @@
   const DIALOGUE_VOICE = {'cart-naruto': 'Puck', 'lol-swain': 'Charon', 'myth-icarus': 'Orus', 'her-hare': 'Puck'};
   // قصص بصوت جاهز: لو الفقرة مطابقة لملف مسجّل بنشغّل الملفات بالترتيب من غير أي طلب للسيرفر
   let storyClipMap = null; const clipByChunk = new Map();
-  fetch('assets/voice/stories.json').then(r => r.ok ? r.json() : null).then(j => { storyClipMap = j; }).catch(() => {});
+  fetch('assets/voice/stories.json').then(r => r.ok ? r.json() : null).then(j => { storyClipMap = j; if (j && document.getElementById('readerOverlay')?.classList.contains('open')) window.HX?.refreshBar?.(); }).catch(() => {});
+  // قصة ليها تسجيلات جاهزة؟ زر «قراءة بالأدوار» بيختفي ليها لأن التسجيل نفسه فيه أصوات الشخصيات
+  const exposeClipsApi = () => { if (window.HX) window.HX.storyHasClips = id => !!(id && storyClipMap && storyClipMap[id]); };
+  if (window.HX) exposeClipsApi(); else document.addEventListener('DOMContentLoaded', exposeClipsApi);
   const squash = t => String(t || '').replace(/[\s«»"]/g, '');
   function storyClipSegs(storyId, text) {
     if (lang !== 'ar' || !storyClipMap || !storyClipMap[storyId]) return null;

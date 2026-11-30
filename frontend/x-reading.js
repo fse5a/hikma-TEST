@@ -20,6 +20,7 @@
     bar.setAttribute('aria-label', 'أدوات إضافية للقصة');
     anchor.insertAdjacentElement('afterend', bar);
     tools.slice().sort((a, b) => (a.order || 50) - (b.order || 50)).forEach(t => {
+      if (typeof t.visible === 'function') { let v = true; try { v = t.visible(window.hikmaReader?.story) !== false; } catch {} if (!v) return; }
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'hx-tool';
