@@ -438,7 +438,7 @@
     $('#a11yTextScale').value = Math.max(100, Math.min(200, Number(settings.textScale || 100)));
     $('#a11yTextScaleValue').value = `${$('#a11yTextScale').value}%`;
     $('#a11yTextScale').setAttribute('aria-valuetext', `${$('#a11yTextScale').value}%`);
-    $('#a11yLineSpacing').value = String(settings.lineSpacing || 2.1);
+    { const ls = $('#a11yLineSpacing'); const want = Number(settings.lineSpacing || 2.1); ls.value = String(want); if (ls.selectedIndex < 0) { const near = [...ls.options].reduce((a, b) => Math.abs(Number(b.value) - want) < Math.abs(Number(a.value) - want) ? b : a); ls.value = near.value; } }
     $('#a11yHighContrast').checked = !!settings.highContrast;
     $('#a11yDyslexiaFont').checked = !!settings.dyslexiaFont;
     $('#a11yReducedMotion').checked = !!settings.reducedMotion;

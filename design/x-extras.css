@@ -259,3 +259,7 @@ body:has(#readerOverlay.open) .hx-fab b { position: absolute; width: 1px; height
   .hx-fab { inset-inline-start: auto; inset-inline-end: 10px; min-height: 52px; min-width: 52px; padding: 8px 12px; justify-content: center; opacity: .94; }
   .hx-fab b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* تحديد السطر: مايغطّيش على السطر اللي جنبه لما الخط يكبر أو التباعد يضيق */
+:root[data-highlight-style=outline] #readingText .active { outline-width: 2px; outline-offset: 0; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:root[data-focus-mode=on] .reading-text [data-line].active { box-shadow: 0 0 0 2px var(--green); }
