@@ -3,7 +3,7 @@
 // ============================================================
 import {timingSafeEqual} from 'node:crypto';
 import {sendError, sendJson, getRequestId} from '../lib/response.js';
-import {pushConfigured, sendEmptyPush, dueSlot} from '../lib/push.js';
+import {pushConfigured, sendEmptyPush, dueSlot, isAllowedPushEndpoint} from '../lib/push.js';
 
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 
@@ -18,6 +18,8 @@ export default async function handler(request, response, deps = {}) {
   if (!list.ok) return sendError(response, 'store_failed', 'Could not read subscriptions.', requestId, 502);
   let sent = 0, removed = 0, failed = 0;
   for (const sub of await list.json()) {
+    // عنوان مش من خدمات الإشعارات المعروفة: بنمسحه من غير ما نبعتله حاجة
+    if (!isAllowedPushEndpoint(sub.endpoint)) { await doFetch(`${base}?id=eq.${sub.id}`, {method: 'DELETE', headers: h}); removed++; continue; }
     const due = dueSlot(sub, now); if (!due) continue;
     let status = 0;
     try { status = await sendEmptyPush(sub.endpoint, env, doFetch); } catch { status = 0; }

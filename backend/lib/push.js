@@ -40,3 +40,15 @@ export function dueSlot(sub, now = new Date()) {
   if (h >= sub.evening_hour && h < sub.evening_hour + 4 && sub.last_evening !== day) return {slot: 'evening', day};
   return null;
 }
+
+// بنقبل بس عناوين خدمات الإشعارات الحقيقية للمتصفحات (Chrome/Edge/Opera وFirefox وSafari وEdge القديم)، https من غير بورت ولا يوزر ولا IP.
+const PUSH_HOSTS = new Set(['fcm.googleapis.com', 'android.googleapis.com', 'jmt17.google.com', 'updates.push.services.mozilla.com', 'web.push.apple.com']);
+const PUSH_SUFFIXES = ['.push.services.mozilla.com', '.push.apple.com', '.notify.windows.com'];
+export function isAllowedPushEndpoint(endpoint) {
+  let url;
+  try { url = new URL(String(endpoint)); } catch { return false; }
+  if (url.protocol !== 'https:' || url.port !== '' || url.username || url.password) return false;
+  const host = url.hostname.toLowerCase();
+  if (!host || /^[\d.]+$/.test(host) || host.includes(':')) return false;
+  return PUSH_HOSTS.has(host) || PUSH_SUFFIXES.some(suffix => host.endsWith(suffix) && host.length > suffix.length);
+}

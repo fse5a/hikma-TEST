@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync, createPublicKey, createVerify} from 'node:crypto';
-import {vapidAuthorization, dueSlot, pushConfigured} from '../lib/push.js';
+import {vapidAuthorization, dueSlot, pushConfigured, isAllowedPushEndpoint} from '../lib/push.js';
 import tick from '../handlers/push-tick.js';
 import subscribe from '../handlers/push-subscribe.js';
 
@@ -37,7 +37,7 @@ test('dueSlot respects device timezone and once-per-day', () => {
 
 test('tick rejects wrong secret, sends once, drops dead endpoints', async () => {
   const env = keys(); const calls = [];
-  const subs = [{id: 'a', endpoint: 'https://push.example/a', tz_offset_min: -120, morning_hour: 6, evening_hour: 17, last_morning: null, last_evening: null}, {id: 'b', endpoint: 'https://push.example/b', tz_offset_min: -120, morning_hour: 6, evening_hour: 17, last_morning: null, last_evening: null}];
+  const subs = [{id: 'a', endpoint: 'https://fcm.googleapis.com/fcm/send/a', tz_offset_min: -120, morning_hour: 6, evening_hour: 17, last_morning: null, last_evening: null}, {id: 'b', endpoint: 'https://fcm.googleapis.com/fcm/send/b', tz_offset_min: -120, morning_hour: 6, evening_hour: 17, last_morning: null, last_evening: null}];
   const f = async (url, init = {}) => {
     calls.push([init.method || 'GET', String(url)]);
     if (String(url).includes('push_subscriptions')) return {ok: true, json: async () => subs, status: 200};
@@ -59,6 +59,11 @@ test('subscribe says not configured without keys, serves public key with them, r
     assert.ok(pushConfigured());
     const r2 = rec(); await subscribe({method: 'GET', headers: {}}, r2); assert.equal(r2.payload.publicKey, process.env.VAPID_PUBLIC_KEY);
     const r3 = rec(); await subscribe({method: 'POST', headers: {}, body: {endpoint: 'http://evil.example/x'}}, r3); assert.equal(r3.statusCode, 400);
+    for (const bad of ['https://169.254.169.254/latest', 'http://fcm.googleapis.com/fcm/send/x', 'https://push.example.com/x', 'https://fcm.googleapis.com.evil.example/x', 'https://fcm.googleapis.com@evil.example/x', 'https://fcm.googleapis.com:8443/x', 'https://notify.windows.com/x', 'https://127.0.0.1/x']) { const r = rec(); await subscribe({method: 'POST', headers: {}, body: {endpoint: bad}}, r, {quota: async () => true, fetch: async () => { throw new Error('must not reach storage'); }}); assert.equal(r.statusCode, 400, bad); }
+    for (const good of ['https://fcm.googleapis.com/fcm/send/abc', 'https://updates.push.services.mozilla.com/wpush/v2/abc', 'https://web.push.apple.com/QAbc', 'https://wns2-par02p.notify.windows.com/w/?token=x']) { assert.ok(isAllowedPushEndpoint(good), good); }
+    const calls = []; const ok = rec(); await subscribe({method: 'POST', headers: {}, body: {endpoint: 'https://fcm.googleapis.com/fcm/send/abc'}}, ok, {quota: async () => true, fetch: async (u, i) => { calls.push(i.method); return {ok: true, status: 200, headers: {get: () => '0-0/3'}}; }}); assert.equal(ok.statusCode, 200); assert.ok(calls.includes('POST'));
+    const full = rec(); await subscribe({method: 'POST', headers: {}, body: {endpoint: 'https://fcm.googleapis.com/fcm/send/abc'}}, full, {quota: async () => true, fetch: async () => ({ok: true, status: 200, headers: {get: () => '0-0/2000'}})}); assert.equal(full.statusCode, 503);
+    const limited = rec(); await subscribe({method: 'POST', headers: {}, body: {endpoint: 'https://fcm.googleapis.com/fcm/send/abc'}}, limited, {quota: async () => false, fetch: async () => { throw new Error('no'); }}); assert.notEqual(limited.statusCode, 200);
   } finally { for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k]; Object.assign(process.env, saved); }
 });
 
