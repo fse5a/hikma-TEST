@@ -1,12 +1,21 @@
 // ============================================================
-// العمل دون إنترنت (Service Worker): تخزين ملفات التطبيق. غيّر رقم النسخة عند أي تعديل في الملفات.
+// العمل دون إنترنت (Service Worker): تخزين ملفات التطبيق.
+// تلات خزانات: قشرة التطبيق وكود النسخة الحالية (بيتجددوا مع كل نشر)،
+// وملفات الميديا (صور وأصوات) اللي بتفضل بين النشرات عشان ما تتحملش تاني.
+// مكتبات PDF مش في القشرة عن قصد: بتتحمل أول مرة حد يفتح PDF بس (حوالي 1.7 ميجا).
 // ============================================================
-const CACHE_NAME = 'hikma-shell-__BUILD_ID__';
-const APP_SHELL = ['./index.html', './style.css', './settings.js', './public-data.js', './api-client.js', './i18n.js', './pdf-import.js', './vendor/pdf.min.mjs', './vendor/pdf.worker.min.mjs', './app.js', './auto-update.js', './skins.js', './features-styles.js', './restored-features.js', './x-speak.js', './x-piper.js', './scanner.js', './x-extras.css', './x-data.js', './x-core.js', './x-reading.js', './x-access.js', './x-audio.js', './vendor/qrcode.js', './x-content.js', './x-progress.js', './x-polish.js', './x-web.js', './x-web2.js', './x-free.js', './x-smart.js', './x-care.js', './x-scene.js', './x-story-scenes.js', './x-icons.js', './x-mascot.js', './x-owl.js', './x-skin-expr.js', './x-elder.js', './x-games.js', 'x-ai.js', 'x-safe.js', 'x-voice.js', 'x-teacher.js', 'x-pen.js', './x-i18n-extra.js', 'x-i18n-ui.js', 'x-i18n-more.js', './x-auto.js', './x-motion.js', './mascot-buddy.js', './privacy.html', './terms.html', './manifest.webmanifest', './icon.svg', './favicon.png', './icon-192.png', './icon-512.png', './assets/owl/logo.webp', './voices.json', './test-sentences.json'];
+const BUILD_ID = '__BUILD_ID__';
+const SHELL_CACHE = `hikma-shell-${BUILD_ID}`;
+const CODE_CACHE = `hikma-code-${BUILD_ID}`;
+const MEDIA_CACHE = 'hikma-media-v1';
+const MAX_MEDIA_ENTRIES = 1200;
+const TRIM_MEDIA_TO = 1000;
+
+const APP_SHELL = ['./index.html', './style.css', './settings.js', './public-data.js', './api-client.js', './i18n.js', './pdf-import.js', './app.js', './auto-update.js', './skins.js', './features-styles.js', './restored-features.js', './x-speak.js', './x-piper.js', './scanner.js', './x-extras.css', './x-data.js', './x-core.js', './x-reading.js', './x-access.js', './x-audio.js', './vendor/qrcode.js', './x-content.js', './x-progress.js', './x-polish.js', './x-web.js', './x-web2.js', './x-free.js', './x-smart.js', './x-care.js', './x-scene.js', './x-story-scenes.js', './x-icons.js', './x-mascot.js', './x-owl.js', './x-skin-expr.js', './x-elder.js', './x-games.js', 'x-ai.js', 'x-safe.js', 'x-voice.js', 'x-teacher.js', 'x-pen.js', './x-i18n-extra.js', 'x-i18n-ui.js', 'x-i18n-more.js', './x-auto.js', './x-motion.js', './mascot-buddy.js', './privacy.html', './terms.html', './manifest.webmanifest', './icon.svg', './favicon.png', './icon-192.png', './icon-512.png', './assets/owl/logo.webp', './voices.json', './test-sentences.json'];
 
 // بيخزّن ملفات التطبيق أول مرة
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then(async (cache) => {
+  event.waitUntil(caches.open(SHELL_CACHE).then(async (cache) => {
     await Promise.all(APP_SHELL.map(async (asset) => {
       try {
         const response = await fetch(asset, {cache: 'reload'});
@@ -21,40 +30,72 @@ self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
-// بيمسح التخزين القديم
+// بيمسح نسخ القشرة والكود القديمة بس، وبيسيب الميديا (الصور والأصوات) زي ما هي
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const current = [SHELL_CACHE, CODE_CACHE];
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => /^hikma-(shell|code)-/.test(key) && !current.includes(key)).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-// بيرد على الطلبات: الشبكة أولًا للصفحات والسكربتات، ثم التخزين عند انقطاع الإنترنت
+// بيخزّن الرد بهدوء؛ لو التخزين اتملى أو رفض الطلب مش بنكسر الصفحة
+function putSafely(cache, request, response) {
+  return cache.put(request, response).catch(() => {});
+}
+
+// بيحافظ على حجم تخزين الميديا: أول ما يزيد عن الحد بيمسح الأقدم
+async function trimMedia(cache) {
+  const keys = await cache.keys();
+  if (keys.length <= MAX_MEDIA_ENTRIES) return;
+  await Promise.all(keys.slice(0, keys.length - TRIM_MEDIA_TO).map((key) => cache.delete(key)));
+}
+
+// بيرد من التخزين على طول (سرعة) وبيحدّث النسخة في الخلفية
+function staleWhileRevalidate(event, cacheName) {
+  const {request} = event;
+  const cacheReady = caches.open(cacheName);
+  const network = fetch(request).then(async (response) => {
+    if (response.ok && response.status === 200) {
+      try {
+        const cache = await cacheReady;
+        await putSafely(cache, request, response.clone());
+        if (cacheName === MEDIA_CACHE) await trimMedia(cache);
+      } catch {} // لو التخزين رفض، الرد نفسه يكمل عادي
+    }
+    return response;
+  });
+  event.waitUntil(network.catch(() => {}));
+  event.respondWith((async () => (await (await cacheReady).match(request)) || (await caches.match(request)) || (await network.catch(() => null)) || Response.error())());
+}
+
+// الصفحات: الشبكة الأول (عشان النسخة الجديدة) والتخزين وقت انقطاع الإنترنت
+function networkFirstPage(event) {
+  const {request} = event;
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        try { putSafely(await caches.open(SHELL_CACHE), request, response.clone()); } catch {}
+      }
+      return response;
+    } catch {
+      return (await caches.match(request)) || (await caches.match('./index.html')) || Response.error();
+    }
+  })());
+}
+
+// بيرد على الطلبات: الصفحات من الشبكة الأول، والباقي من التخزين فورًا مع تحديث في الخلفية
 self.addEventListener('fetch', (event) => {
   const {request} = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
-  const isStaticAsset = url.pathname.startsWith('/vendor/') || url.pathname.startsWith('/fonts/');
-  const networkFirst = !isStaticAsset;
-  if (networkFirst) {
-    event.respondWith(fetch(request).then((response) => {
-      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
-      return response;
-    }).catch(async () => (await caches.match(request)) || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
-    return;
-  }
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok && request.url.startsWith(self.location.origin)) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => cached);
-    })
-  );
+  if (request.headers.has('range')) return; // أجزاء الصوت والفيديو (range) مش بتتخزن
+  if (request.mode === 'navigate') return networkFirstPage(event);
+  if (url.pathname.startsWith('/assets/')) return staleWhileRevalidate(event, MEDIA_CACHE);
+  return staleWhileRevalidate(event, CODE_CACHE);
 });
 
 // تنبيه الأذكار: الإشعار بيوصل فاضي والنص بيتكتب هنا حسب وقت جهاز المستخدم. نص بس، من غير صوت.

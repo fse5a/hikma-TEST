@@ -437,6 +437,7 @@
     $('#settingsA11y').setAttribute('aria-pressed', String(!!settings.a11y));
     $('#a11yTextScale').value = Math.max(100, Math.min(200, Number(settings.textScale || 100)));
     $('#a11yTextScaleValue').value = `${$('#a11yTextScale').value}%`;
+    $('#a11yTextScale').setAttribute('aria-valuetext', `${$('#a11yTextScale').value}%`);
     $('#a11yLineSpacing').value = String(settings.lineSpacing || 2.1);
     $('#a11yHighContrast').checked = !!settings.highContrast;
     $('#a11yDyslexiaFont').checked = !!settings.dyslexiaFont;
@@ -444,6 +445,7 @@
     $('#a11yVoiceGuidance').checked = settings.voiceGuidance !== false;
     $('#a11yAnnouncementRate').value = SPEECH_SETTINGS.clampRate(settings.announcementRate);
     $('#a11yAnnouncementRateValue').value = `${settings.announcementRate || 1}x`;
+    $('#a11yAnnouncementRate').setAttribute('aria-valuetext', `${settings.announcementRate || 1} مرة`);
     $('#a11ySimpleMode').checked = !!settings.simpleMode;
     $('#a11yHaptics').checked = !!settings.haptics;
     $('#a11yHighlightStyle').value = settings.highlightStyle || 'yellow';
@@ -650,7 +652,12 @@
     } else {
       content = `<p>خط أكبر وتباين أوضح وقراءة صوتية لعناصر التطبيق.</p><div class="gate-actions"><button class="button primary" data-a11y="on"><span aria-hidden="true">♿</span> أحتاج مساعدة</button><button class="button secondary" data-a11y="off"><span aria-hidden="true">▶</span> ابدأ بشكل عادي</button></div>`;
     }
-    gate.innerHTML = `<section class="gate-panel"><div class="gate-brand"><span>${skinImg(settings.skin in skins ? settings.skin : 'hikma')}</span>حِكمة</div><h1>${heading}</h1>${content}</section>`;
+    // لغة البوابة واتجاهها بيتبعوا لغة الواجهة، والنص العربي اللي جواها معلّم بـ lang="ar" عشان قارئ الشاشة
+    const uiLanguage = window.HikmaI18n?.language || 'ar';
+    gate.setAttribute('lang', uiLanguage);
+    gate.setAttribute('dir', uiLanguage === 'ar' ? 'rtl' : 'ltr');
+    const body = uiLanguage === 'ar' ? content : `<div lang="ar" dir="rtl">${content}</div>`;
+    gate.innerHTML = `<section class="gate-panel"><div class="gate-brand" lang="ar"><span>${skinImg(settings.skin in skins ? settings.skin : 'hikma')}</span>حِكمة</div><h1>${heading}</h1>${body}</section>`;
     syncResponsiveControls();
   }
 
@@ -1100,8 +1107,8 @@
     const field = fields[event.target.id];
     if (!field) return;
     settings[field[0]] = field[1](event.target.value);
-    if (event.target.id === 'a11yTextScale') $('#a11yTextScaleValue').value = `${settings.textScale}%`;
-    if (event.target.id === 'a11yAnnouncementRate') $('#a11yAnnouncementRateValue').value = `${settings.announcementRate}x`;
+    if (event.target.id === 'a11yTextScale') { $('#a11yTextScaleValue').value = `${settings.textScale}%`; event.target.setAttribute('aria-valuetext', `${settings.textScale}%`); }
+    if (event.target.id === 'a11yAnnouncementRate') { $('#a11yAnnouncementRateValue').value = `${settings.announcementRate}x`; event.target.setAttribute('aria-valuetext', `${settings.announcementRate} مرة`); }
     save();
     applySkin();
   });
