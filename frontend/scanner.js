@@ -3,6 +3,7 @@
 // ============================================================
 // مسح الكتب: قراءة رمز QR وتصوير صفحة كتاب وتحويلها لنص (OCR). كل شيء يبدأ بضغطة من المستخدم.
 // ============================================================
+const escapeOption = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 (() => {
   // رابط مكتبة قراءة النص من الصور
   const TESSERACT_URL = new URL('vendor/tesseract/tesseract.min.js', document.baseURI).href; // self-hosted, no third-party requests
@@ -258,7 +259,7 @@
     const select = $('#appendToStory');
     if (field && select) {
       select.innerHTML = '<option value="">قصة جديدة</option>' + (state.stories || [])
-        .map(item => `<option value="${item.id}">${item.title || 'قصة بدون عنوان'}</option>`).join('');
+        .map(item => `<option value="${escapeOption(item.id)}">${escapeOption(item.title || 'قصة بدون عنوان')}</option>`).join('');
       field.hidden = !(state.stories || []).length;
     }
     openModal('addOverlay');

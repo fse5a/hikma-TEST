@@ -162,7 +162,7 @@
   async function openMem() {
     const ok = !!(navigator.mediaDevices && window.MediaRecorder && window.indexedDB);
     let list = []; try { list = ok ? await HX.memories.all() : []; } catch {}
-    HX.dialog('hxMem', 'ذكريات العيلة', ok ? `<p class="hx-muted">سجّل حكاية أو ذكرى بصوت حد من العيلة. بتفضل على الجهاز ومش بتتبعت لأي حد.</p><label for="hxMemName">اسم الذكرى (مثلًا: حدوتة جدو)</label><input id="hxMemName"><div class="modal-actions"><button class="button primary" id="hxMemGo" type="button">⏺ سجّل</button><button class="button" id="hxMemStop" type="button" disabled>⏹ وقّف واحفظ</button></div><p id="hxMemMsg" role="status" class="hx-muted"></p><ul class="hx-list">${list.map(m => `<li>${esc(m.name)} <button class="button" data-hx-mplay="${m.id}" type="button">▶</button> <button class="button" data-hx-mdel="${m.id}" type="button">🗑</button></li>`).join('') || '<li>لسه مفيش ذكريات.</li>'}</ul>` : '<p>الجهاز ده مش بيدعم التسجيل.</p>');
+    HX.dialog('hxMem', 'ذكريات العيلة', ok ? `<p class="hx-muted">سجّل حكاية أو ذكرى بصوت حد من العيلة. بتفضل على الجهاز ومش بتتبعت لأي حد.</p><label for="hxMemName">اسم الذكرى (مثلًا: حدوتة جدو)</label><input id="hxMemName"><div class="modal-actions"><button class="button primary" id="hxMemGo" type="button">⏺ سجّل</button><button class="button" id="hxMemStop" type="button" disabled>⏹ وقّف واحفظ</button></div><p id="hxMemMsg" role="status" class="hx-muted"></p><ul class="hx-list">${list.map(m => `<li>${esc(m.name)} <button class="button" data-hx-mplay="${esc(m.id)}" type="button">▶</button> <button class="button" data-hx-mdel="${esc(m.id)}" type="button">🗑</button></li>`).join('') || '<li>لسه مفيش ذكريات.</li>'}</ul>` : '<p>الجهاز ده مش بيدعم التسجيل.</p>');
     HX.open('hxMem');
   }
   document.addEventListener('click', async e => {
@@ -312,6 +312,8 @@
   const nickOptions = () => BNICKS.map((n, i) => `<option value="${i}">${n}</option>`).join('');
   function boardAsk() {
     if (bd().asked || document.getElementById('hxBoardAsk')) return;
+    const og = document.getElementById('onboarding');
+    if (og && !og.hidden) { setTimeout(boardAsk, 4000); return; }
     const d = document.createElement('div'); d.id = 'hxBoardAsk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'لوحة الصدارة');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:84px;z-index:9000;background:var(--paper,#fff);color:var(--ink,#111);border:2px solid currentColor;border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:440px;margin-inline:auto';
     d.innerHTML = `<strong>تحب تدخل لوحة الصدارة؟</strong><p class="hx-muted">هتتنافس مع كل اللي بيقرأوا في حكمة. بنعرض لقب من قايمة (زي أسد 1234) ونجومك وأيام القراءة ومستواك بس. من غير اسم ولا إيميل. ومفيش حاجة بتتبعت قبل ما تقول أيوه. تقدر تخرج أي وقت من الإعدادات.</p><label for="hxBoardNick">اختار لقبك</label><select id="hxBoardNick">${nickOptions()}</select><div class="hx-row"><button class="hx-btn" id="hxBoardYes" type="button">أيوه، ادخلني</button><button class="hx-btn" id="hxBoardNo" type="button">لا، شكرًا</button></div><p id="hxBoardMsg" role="status" aria-live="polite"></p>`;

@@ -215,7 +215,7 @@
     if (!a) return;
     const fig = document.createElement('figure');
     fig.className = 'hx-art';
-    fig.innerHTML = `<img src="${a.src}" alt="${esc(a.alt || '')}">`;
+    fig.innerHTML = `<img src="${esc(a.src)}" alt="${esc(a.alt || '')}">`;
     (main.querySelector('.reader-details') || main.firstChild).insertAdjacentElement('afterend', fig);
   }
   HX.on('barmounted', renderArtInReader);
