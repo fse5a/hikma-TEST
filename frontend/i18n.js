@@ -213,7 +213,7 @@
     const root = document.documentElement;
     root.lang = activeLanguage;
     root.dir = activeLanguage === 'ar' ? 'rtl' : 'ltr';
-    document.title = activeLanguage === 'ar' ? 'حِكمة | مكتبة القراءة' : `${mapFor(activeLanguage)['مكتبتك'] || 'Library'} | Hikma`;
+    document.title = activeLanguage === 'ar' ? 'حكمة | قصص وقراءة عربية للأطفال والكبار' : 'Hekma | Arabic stories and read-aloud reading';
     translateTree();
     document.dispatchEvent(new CustomEvent('hikma:languagechange', {detail: {language: activeLanguage}}));
     return activeLanguage;

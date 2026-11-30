@@ -437,6 +437,7 @@
     $('#settingsA11y').setAttribute('aria-pressed', String(!!settings.a11y));
     $('#a11yTextScale').value = Math.max(100, Math.min(200, Number(settings.textScale || 100)));
     $('#a11yTextScaleValue').value = `${$('#a11yTextScale').value}%`;
+    $('#a11yTextScale').setAttribute('aria-valuetext', `${$('#a11yTextScale').value}%`);
     $('#a11yLineSpacing').value = String(settings.lineSpacing || 2.1);
     $('#a11yHighContrast').checked = !!settings.highContrast;
     $('#a11yDyslexiaFont').checked = !!settings.dyslexiaFont;
@@ -444,6 +445,7 @@
     $('#a11yVoiceGuidance').checked = settings.voiceGuidance !== false;
     $('#a11yAnnouncementRate').value = SPEECH_SETTINGS.clampRate(settings.announcementRate);
     $('#a11yAnnouncementRateValue').value = `${settings.announcementRate || 1}x`;
+    $('#a11yAnnouncementRate').setAttribute('aria-valuetext', `${settings.announcementRate || 1} مرة`);
     $('#a11ySimpleMode').checked = !!settings.simpleMode;
     $('#a11yHaptics').checked = !!settings.haptics;
     $('#a11yHighlightStyle').value = settings.highlightStyle || 'yellow';
@@ -1100,8 +1102,8 @@
     const field = fields[event.target.id];
     if (!field) return;
     settings[field[0]] = field[1](event.target.value);
-    if (event.target.id === 'a11yTextScale') $('#a11yTextScaleValue').value = `${settings.textScale}%`;
-    if (event.target.id === 'a11yAnnouncementRate') $('#a11yAnnouncementRateValue').value = `${settings.announcementRate}x`;
+    if (event.target.id === 'a11yTextScale') { $('#a11yTextScaleValue').value = `${settings.textScale}%`; event.target.setAttribute('aria-valuetext', `${settings.textScale}%`); }
+    if (event.target.id === 'a11yAnnouncementRate') { $('#a11yAnnouncementRateValue').value = `${settings.announcementRate}x`; event.target.setAttribute('aria-valuetext', `${settings.announcementRate} مرة`); }
     save();
     applySkin();
   });

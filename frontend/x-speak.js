@@ -55,7 +55,7 @@
 
   // Piper: صوت احتياطي من جوه المتصفح (لو المستخدم نزّله). بيرجع true لو اشتغل.
   const piperAllowed = () => (settings().voiceSource || 'cloud') !== 'device' && Boolean(window.HikmaPiper?.ready?.());
-  async function speakPiper(text, {rate = 1, pitchShift = 1, onend, queue = false} = {}) {
+  async function speakPiper(text, {rate = 1, onend, queue = false} = {}) {
     try {
       if (!queue) { /* الإيقاف بيتم من stop() قبل كده */ }
       const my = queue ? token : token;
@@ -64,8 +64,9 @@
       audioUrl = URL.createObjectURL(blob);
       const a = new Audio(audioUrl);
       audio = a;
-      a.preservesPitch = pitchShift === 1;
-      a.playbackRate = Math.min(2, Math.max(0.5, (rate || 1) * pitchShift));
+      // الصوت المسجّل بيتغير بالسرعة بس، والنغمة بتفضل طبيعية (preservesPitch) عشان مفيش تشويه
+      a.preservesPitch = true;
+      a.playbackRate = Math.min(2, Math.max(0.5, rate || 1));
       a.volume = Math.min(1, capFn());
       await new Promise((resolve, reject) => { a.onended = () => { onend?.(); resolve(); }; a.onerror = () => reject(new Error('audio-error')); a.play().catch(reject); });
       return true;

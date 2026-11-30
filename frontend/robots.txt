@@ -1,0 +1,6 @@
+# حكمة | Hekma — https://hekma-pearl.vercel.app
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://hekma-pearl.vercel.app/sitemap.xml
