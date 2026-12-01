@@ -16,7 +16,7 @@
 /* 3) Phone: floating "اقرأ لي الصفحة" button is a small round button above the bottom nav, away from content rows */
 @media (max-width:760px){
   .hx-fab{width:44px;min-width:44px;min-height:44px;height:44px;padding:0;justify-content:center;
-    bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:auto;inset-inline-end:8px;opacity:.92}
+    bottom:calc(224px + env(safe-area-inset-bottom));inset-inline-start:auto;inset-inline-end:8px;opacity:.92}
   .hx-fab b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 
